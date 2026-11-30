@@ -1,0 +1,75 @@
+{
+  "app" : "Mobilità e Core",
+  "esportataIl" : "2026-11-18T18:30:00Z",
+  "formato" : "mobilita-e-core.scheda",
+  "scheda" : {
+    "descrizione" : "Esempio importabile: core e stabilità in dieci minuti, senza attrezzi.",
+    "esercizi" : [
+      {
+        "attrezzo" : "corpoLibero",
+        "distretto" : "core",
+        "fase" : "riscaldamento",
+        "icona" : "figure.cooldown",
+        "idEsercizio" : "core-dead-bug",
+        "modalita" : "reps",
+        "nome" : "Dead bug",
+        "note" : "Movimento lento, zona lombare a terra.",
+        "pesoKg" : 0,
+        "recupero" : 15,
+        "ripetizioni" : 8,
+        "secondi" : 0,
+        "serie" : 1
+      },
+      {
+        "attrezzo" : "corpoLibero",
+        "distretto" : "core",
+        "fase" : "lavoro",
+        "icona" : "figure.core.training",
+        "idEsercizio" : "core-plank",
+        "modalita" : "durata",
+        "nome" : "Plank frontale",
+        "note" : "",
+        "pesoKg" : 0,
+        "recupero" : 25,
+        "ripetizioni" : 0,
+        "secondi" : 30,
+        "serie" : 3
+      },
+      {
+        "attrezzo" : "corpoLibero",
+        "distretto" : "core",
+        "fase" : "lavoro",
+        "icona" : "figure.pilates",
+        "idEsercizio" : "core-bird-dog",
+        "modalita" : "reps",
+        "nome" : "Bird dog",
+        "note" : "",
+        "pesoKg" : 0,
+        "recupero" : 20,
+        "ripetizioni" : 10,
+        "secondi" : 0,
+        "serie" : 2
+      },
+      {
+        "attrezzo" : "corpoLibero",
+        "distretto" : "glutei",
+        "fase" : "stretching",
+        "icona" : "figure.yoga",
+        "idEsercizio" : "str-piriforme",
+        "modalita" : "durata",
+        "nome" : "Stretching piriforme",
+        "note" : "Cambia lato a metà.",
+        "pesoKg" : 0,
+        "recupero" : 5,
+        "ripetizioni" : 0,
+        "secondi" : 40,
+        "serie" : 1
+      }
+    ],
+    "focus" : "Core e bacino",
+    "obiettivo" : "core",
+    "sport" : null,
+    "titolo" : "Core in dieci minuti"
+  },
+  "versione" : 1
+}

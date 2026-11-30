@@ -3,24 +3,44 @@
 //  Mobilità e Core
 //
 
+import SwiftData
 import SwiftUI
 
 struct ContentView: View {
+    @Environment(\.modelContext) private var modelContext
+    @Environment(\.scenePhase) private var scenePhase
+    @State private var didBootstrap = false
+
     var body: some View {
-        VStack {
-            Image(systemName: "checkmark.seal.fill")
-                .imageScale(.large)
-                .foregroundStyle(.tint)
-                .font(.title)
-                .padding()
-            Text("Hello, world!")
-                .font(.title)
-                .padding()
+        TabView {
+            WorkoutsView()
+                .tabItem {
+                    Label("Schede", systemImage: "square.stack.3d.up.fill")
+                }
+            LibraryView()
+                .tabItem {
+                    Label("Libreria", systemImage: "books.vertical.fill")
+                }
+            HistoryView()
+                .tabItem {
+                    Label("Storico", systemImage: "clock.arrow.circlepath")
+                }
         }
-        .padding()
+        .tint(Palette.accent)
+        .onAppear {
+            guard !didBootstrap else { return }
+            didBootstrap = true
+            LibraryImporter.bootstrap(context: modelContext)
+            LibraryImporter.deduplicate(context: modelContext)
+        }
+        .onChange(of: scenePhase) { _, phase in
+            guard phase == .active else { return }
+            LibraryImporter.deduplicate(context: modelContext)
+        }
     }
 }
 
 #Preview {
     ContentView()
+        .modelContainer(for: [Exercise.self, Workout.self, WorkoutSession.self], inMemory: true)
 }

@@ -27,10 +27,11 @@
 		0A0000000000000000000003 /* Mobilità e Core.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "Mobilità e Core.app"; sourceTree = BUILT_PRODUCTS_DIR; };
 		0A0000000000000000000023 /* Mobilità e CoreTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = "Mobilità e CoreTests.xctest"; sourceTree = BUILT_PRODUCTS_DIR; };
 		0A0000000000000000000033 /* Mobilità e CoreUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = "Mobilità e CoreUITests.xctest"; sourceTree = BUILT_PRODUCTS_DIR; };
+		6337F354E48C8E3764E38192 /* Mobilità e Core.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; name = "Mobilità e Core.entitlements"; path = "Mobilità e Core/Mobilità e Core.entitlements"; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
-		0A0000000000000000000011 /* Exceptions for "Mobilità e Core" folder in "Mobilità e Core" target */ = {
+		0A0000000000000000000011 /* PBXFileSystemSynchronizedBuildFileExceptionSet */ = {
 			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
 			membershipExceptions = (
 				Info.plist,
@@ -43,7 +44,7 @@
 		0A0000000000000000000005 /* Mobilità e Core */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
 			exceptions = (
-				0A0000000000000000000011 /* Exceptions for "Mobilità e Core" folder in "Mobilità e Core" target */,
+				0A0000000000000000000011 /* PBXFileSystemSynchronizedBuildFileExceptionSet */,
 			);
 			path = "Mobilità e Core";
 			sourceTree = "<group>";
@@ -92,6 +93,7 @@
 				0A0000000000000000000025 /* Mobilità e CoreTests */,
 				0A0000000000000000000035 /* Mobilità e CoreUITests */,
 				0A0000000000000000000004 /* Products */,
+				6337F354E48C8E3764E38192 /* Mobilità e Core.entitlements */,
 			);
 			sourceTree = "<group>";
 		};
@@ -199,7 +201,7 @@
 					};
 				};
 			};
-			buildConfigurationList = 0A000000000000000000000A /* Build configuration list for PBXProject "Mobilità e Core" */;
+			buildConfigurationList = 0A000000000000000000000A /* Build configuration list for PBXProject "Mobilità e Core" */;
 			developmentRegion = en;
 			hasScannedForEncodings = 0;
 			knownRegions = (
@@ -406,6 +408,7 @@
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = "Mobilità e Core/Mobilità e Core.entitlements";
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
 				ENABLE_PREVIEWS = YES;
@@ -439,6 +442,7 @@
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = "Mobilità e Core/Mobilità e Core.entitlements";
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
 				ENABLE_PREVIEWS = YES;
@@ -540,7 +544,7 @@
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
-		0A000000000000000000000A /* Build configuration list for PBXProject "Mobilità e Core" */ = {
+		0A000000000000000000000A /* Build configuration list for PBXProject "Mobilità e Core" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
 				0A000000000000000000000B /* Debug */,
