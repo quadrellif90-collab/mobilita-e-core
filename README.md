@@ -31,6 +31,7 @@ Nata per chi vuole un lavoro fatto bene sul movimento — non massa — con atte
 - Ricerca: barra in Libreria e in Schede. Nella Libreria filtra gli esercizi per nome e per istruzioni insieme ai filtri, in Schede cerca il titolo delle schede e anche le schede che contengono un esercizio scritto nella ricerca; quando non c'è nessun risultato il messaggio mostra il testo cercato e il comando per togliere la ricerca.
 - Schede personalizzate: editor completo con fasi, riordino dei blocchi, serie/ripetizioni/durata, recuperi, attrezzi e carichi.
 - Modalità circuito: interruttore nell'editor con 2–6 giri e recupero tra i giri; il player esegue tutti gli esercizi di un giro di seguito, una serie ciascuno, mostrando «Giro 2 di 3» e il recupero solo tra i giri.
+- Schede preferite: stella dal tocco prolungato sulla scheda e dal dettaglio, sezione «Preferite» in cima alla lista e filtro dedicato accanto ai pacchetti per sport; la stella resta sul dispositivo e viaggia con la sincronizzazione.
 
 **Storico e progressi**
 - Storico per giorno con dettaglio di ogni sessione: esercizi, serie, ripetizioni, secondi lavorati, attrezzi e carichi.

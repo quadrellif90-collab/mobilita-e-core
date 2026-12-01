@@ -18,6 +18,7 @@ final class Workout {
     var rounds: Int = 3
     var roundRestSeconds: Int = 60
     var isPreset: Bool = false
+    var isFavorite: Bool = false
     var createdAt: Date = Date()
     var updatedAt: Date = Date()
     var blocksData: Data = Data()
@@ -29,6 +30,7 @@ final class Workout {
         focus: String,
         goal: TrainingGoal,
         isPreset: Bool,
+        isFavorite: Bool = false,
         blocks: [BlockPlan],
         sport: Sport? = nil,
         isCircuit: Bool = false,
@@ -45,6 +47,7 @@ final class Workout {
         self.rounds = min(6, max(2, rounds))
         self.roundRestSeconds = min(180, max(0, roundRestSeconds))
         self.isPreset = isPreset
+        self.isFavorite = isFavorite
         self.createdAt = Date()
         self.updatedAt = Date()
         self.blocksData = (try? JSONEncoder().encode(blocks)) ?? Data()

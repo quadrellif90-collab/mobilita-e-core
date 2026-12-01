@@ -13,6 +13,7 @@ struct WorkoutsView: View {
     @Query(sort: \WorkoutSession.startedAt, order: .reverse) private var sessions: [WorkoutSession]
     @State private var activeSheet: ActiveSheet?
     @State private var sportFilter: Sport?
+    @State private var onlyFavorites = false
     @State private var search = ""
     @State private var showImporter = false
     @State private var importError: String?
@@ -77,12 +78,22 @@ struct WorkoutsView: View {
         }
     }
 
+    /// Con il filtro «Preferiti» restano solo le schede con la stella.
+    private var filteredWorkouts: [Workout] {
+        onlyFavorites ? matchingWorkouts.filter { $0.isFavorite } : matchingWorkouts
+    }
+
+    /// Le preferite stanno in cima alla lista, tolte dalle altre sezioni.
+    private var favoriteWorkouts: [Workout] {
+        filteredWorkouts.filter { $0.isFavorite }
+    }
+
     private var customWorkouts: [Workout] {
-        matchingWorkouts.filter { !$0.isPreset }
+        filteredWorkouts.filter { !$0.isPreset && !$0.isFavorite }
     }
 
     private var presetWorkouts: [Workout] {
-        let presets = matchingWorkouts.filter { $0.isPreset }
+        let presets = filteredWorkouts.filter { $0.isPreset && !$0.isFavorite }
         guard let sportFilter else { return presets }
         return presets.filter { $0.sport == sportFilter }
     }
@@ -156,7 +167,17 @@ struct WorkoutsView: View {
                             message: "Nessuna scheda ha questo testo nel titolo o fra gli esercizi. Prova con il nome di un esercizio, oppure togli la ricerca.",
                             onClear: { search = "" }
                         )
+                    } else if onlyFavorites && favoriteWorkouts.isEmpty {
+                        EmptyStateView(
+                            title: "Nessuna scheda preferita",
+                            message: "Tocca a lungo una scheda e scegli «Aggiungi ai preferiti», oppure usa la stella nel dettaglio.",
+                            symbol: "star"
+                        )
                     } else {
+                        if !favoriteWorkouts.isEmpty {
+                            favoriteSection
+                        }
+
                         if !customWorkouts.isEmpty {
                             sectionLabel("Le tue schede")
                             ForEach(customWorkouts) { workout in
@@ -457,6 +478,14 @@ struct WorkoutsView: View {
         .buttonStyle(.plain)
         .contextMenu {
             Button {
+                toggleFavorite(workout)
+            } label: {
+                Label(
+                    workout.isFavorite ? "Rimuovi dai preferiti" : "Aggiungi ai preferiti",
+                    systemImage: workout.isFavorite ? "star.slash" : "star"
+                )
+            }
+            Button {
                 activeSheet = .edit(workout)
             } label: {
                 Label("Modifica", systemImage: "slider.horizontal.3")
@@ -566,8 +595,12 @@ struct WorkoutsView: View {
     private var sportFilterRow: some View {
         ScrollView(.horizontal, showsIndicators: false) {
             HStack(spacing: 8) {
-                FilterChip(text: "Tutti", isSelected: sportFilter == nil) {
+                FilterChip(text: "Preferiti", isSelected: onlyFavorites, tint: Palette.amber) {
+                    onlyFavorites.toggle()
+                }
+                FilterChip(text: "Tutti", isSelected: sportFilter == nil && !onlyFavorites) {
                     sportFilter = nil
+                    onlyFavorites = false
                 }
                 ForEach(Sport.allCases) { sport in
                     FilterChip(text: sport.title, isSelected: sportFilter == sport, tint: sport.tint) {
@@ -587,6 +620,33 @@ struct WorkoutsView: View {
             .padding(.top, 4)
     }
 
+    private var favoriteSection: some View {
+        VStack(alignment: .leading, spacing: 10) {
+            HStack(spacing: 8) {
+                Image(systemName: "star.fill")
+                    .font(.caption.weight(.bold))
+                Text("Preferite")
+                    .font(.headline)
+                Spacer()
+                Text("\(favoriteWorkouts.count)")
+                    .font(.caption)
+                    .foregroundStyle(.secondary)
+            }
+            .foregroundStyle(Palette.amber)
+
+            ForEach(favoriteWorkouts) { workout in
+                card(workout)
+            }
+        }
+    }
+
+    private func toggleFavorite(_ workout: Workout) {
+        withAnimation(.snappy) {
+            workout.isFavorite.toggle()
+        }
+        try? modelContext.save()
+    }
+
     private func duplicate(_ workout: Workout) {
         let copy = Workout(
             title: workout.title + " copia",
@@ -594,6 +654,7 @@ struct WorkoutsView: View {
             focus: workout.focus,
             goal: workout.goal,
             isPreset: false,
+            isFavorite: workout.isFavorite,
             blocks: workout.blocks,
             isCircuit: workout.isCircuit,
             rounds: workout.rounds,
@@ -687,6 +748,11 @@ struct WorkoutCard: View {
                         .font(.caption2.weight(.bold))
                         .kerning(0.8)
                         .foregroundStyle(.secondary)
+                }
+                if workout.isFavorite {
+                    Image(systemName: "star.fill")
+                        .font(.caption.weight(.bold))
+                        .foregroundStyle(Palette.amber)
                 }
                 Spacer()
                 Text("circa \(workout.estimatedMinutes) min")

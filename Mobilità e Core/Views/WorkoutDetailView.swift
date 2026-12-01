@@ -50,6 +50,18 @@ struct WorkoutDetailView: View {
         .navigationBarTitleDisplayMode(.inline)
         .toolbar {
             ToolbarItem(placement: .topBarTrailing) {
+                Button {
+                    withAnimation(.snappy) {
+                        workout.isFavorite.toggle()
+                    }
+                    try? modelContext.save()
+                } label: {
+                    Image(systemName: workout.isFavorite ? "star.fill" : "star")
+                        .foregroundStyle(workout.isFavorite ? Palette.amber : Color.secondary)
+                }
+                .accessibilityLabel(workout.isFavorite ? "Rimuovi dai preferiti" : "Aggiungi ai preferiti")
+            }
+            ToolbarItem(placement: .topBarTrailing) {
                 Menu {
                     Button {
                         activeSheet = .editor
