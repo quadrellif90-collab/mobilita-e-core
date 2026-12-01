@@ -2,3 +2,16 @@
 xcuserdata/
 build/
 DerivedData/
+Payload/
+.swiftpm/
+*.ipa
+*.xcarchive
+*.xcuserstate
+*.mobileprovision
+*.p12
+*.cer
+*.key
+*.pem
+.env
+.env.*
+secrets*

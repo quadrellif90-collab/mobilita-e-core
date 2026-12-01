@@ -59,7 +59,7 @@ Nata per chi vuole un lavoro fatto bene sul movimento — non massa — con atte
 - Esportazione delle sessioni in un file di testo condivisibile.
 
 **Altro**
-- Integrazioni: da Impostazioni una schermata che collega **Apple Salute** in sola lettura (battito a riposo, variabilità cardiaca, sonno e allenamenti) e **Intervals.icu** con la chiave API personale (variabilità, battito a riposo, sonno, forma e fatica, con le attività di Strava e Garmin che Intervals importa), e calcola carico acuto e cronico, punteggio di recupero e la prossima seduta consigliata; Strava, Garmin, Whoop e Oura sono elencati con quello che darebbero e richiedono un accesso OAuth con l'app registrata sul loro sito, ma i loro dati arrivano già da Salute e da Intervals.
+- Integrazioni: da Impostazioni una schermata che collega **Apple Salute** in sola lettura (battito a riposo, variabilità cardiaca, sonno e allenamenti) e **Intervals.icu** incollando la chiave API personale (variabilità, battito a riposo, sonno, forma e fatica, con le attività di Strava e Garmin che Intervals importa), e calcola carico acuto e cronico, punteggio di recupero e la prossima seduta consigliata; la chiave resta nel portachiavi dell'iPhone, mai nei sorgenti né nel backup. Strava, Garmin, Whoop e Oura sono elencati con quello che darebbero e richiedono un accesso OAuth con l'app registrata sul loro sito, ma i loro dati arrivano già da Salute e da Intervals.
 - Sincronizzazione con il database privato di iCloud (SwiftData + CloudKit) con indicatore di stato nelle impostazioni.
 - Esporta e importa una scheda come file leggibile, con anteprima e riepilogo degli esercizi mancanti prima di confermare.
 - Backup completo su file: esercizi con GIF e video, schede personalizzate e storico in un unico file, con ripristino che aggiunge o sostituisce e salta i doppioni.
@@ -93,7 +93,7 @@ Nata per chi vuole un lavoro fatto bene sul movimento — non massa — con atte
 | `Engine/` | Macchina a stati del player (`WorkoutPlayer`, `PlanBuilder`) e feedback (suoni di sistema e vibrazioni). |
 | `Views/` | Tutte le schermate: Schede, dettaglio scheda, editor, player, libreria, esercizi, storico, calendario, record, statistiche, impostazioni, promemoria, importazione. |
 | `Resources/` | Libreria degli esercizi in JSON. |
-| `Utils/` | `ApiKeyManager` del template (non usato per chiavi esterne). |
+| `Utils/` | `ApiKeyManager`: le chiavi delle integrazioni nel portachiavi del dispositivo, mai nei sorgenti. |
 
 ### Formato del file di scheda
 
@@ -173,3 +173,11 @@ Nel simulatore la sincronizzazione non è verificabile: serve un dispositivo con
 - Gli esercizi, le schede e i pacchetti sport sono scritti a mano: conviene rileggerli e adattarli al proprio programma.
 - L'app non include GIF dimostrative: ogni esercizio mostra «Nessuna GIF» finché non ne alleghi una.
 - Il contenuto delle schede è a scopo informativo; in caso di infortunio o dolore senti un professionista.
+
+---
+
+## Licenza
+
+Il codice e i contenuti sono **tutti i diritti riservati**: pubblicati solo per consultazione, senza
+permesso di uso, copia, modifica o distribuzione. Il testo completo è in [`LICENSE`](LICENSE), le
+regole su dati e segnalazioni in [`SECURITY.md`](SECURITY.md).

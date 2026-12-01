@@ -13,6 +13,10 @@ struct IntegrationsView: View {
     private let health = HealthStore.shared
     private let intervals = IntervalsService.shared
 
+    /// Chiave e identificativo atleta scritti a mano, tenuti solo nel portachiavi.
+    @State private var keyDraft = ""
+    @State private var athleteDraft = ""
+
     private struct ServiceItem: Identifiable {
         let name: String
         let symbol: String
@@ -107,6 +111,8 @@ struct IntegrationsView: View {
             }
             if intervals.isConfigured {
                 await intervals.refresh()
+            } else if athleteDraft.isEmpty {
+                athleteDraft = ApiKeyManager.shared.get(key: "INTERVALS_ATHLETE_ID") ?? ""
             }
         }
     }
@@ -379,10 +385,39 @@ struct IntegrationsView: View {
                     }
                 }
             } else {
-                Text("La chiave di Intervals non è ancora nell'app: la crei sul sito alla voce Settings → Developer e la aggiungo al prossimo avvio.")
-                    .font(.footnote)
-                    .foregroundStyle(Palette.orange)
-                    .fixedSize(horizontal: false, vertical: true)
+                VStack(alignment: .leading, spacing: 10) {
+                    SecureField("Chiave API di Intervals", text: $keyDraft)
+                        .textInputAutocapitalization(.never)
+                        .autocorrectionDisabled()
+                        .textContentType(.password)
+                        .padding(12)
+                        .background(Palette.inset, in: RoundedRectangle(cornerRadius: 14, style: .continuous))
+
+                    TextField("Identificativo atleta (facoltativo)", text: $athleteDraft)
+                        .textInputAutocapitalization(.never)
+                        .autocorrectionDisabled()
+                        .keyboardType(.numbersAndPunctuation)
+                        .padding(12)
+                        .background(Palette.inset, in: RoundedRectangle(cornerRadius: 14, style: .continuous))
+
+                    Button {
+                        saveIntervalsCredentials()
+                    } label: {
+                        Label("Salva la chiave", systemImage: "lock")
+                            .font(.subheadline.weight(.semibold))
+                            .frame(maxWidth: .infinity)
+                    }
+                    .buttonStyle(.borderedProminent)
+                    .controlSize(.large)
+                    .buttonBorderShape(.capsule)
+                    .tint(Palette.accent)
+                    .disabled(keyDraft.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty)
+
+                    Text("La chiave la crei su Intervals alla voce Settings → Developer. Resta nel portachiavi di questo iPhone: non finisce nei sorgenti, nel file di backup né in un server.")
+                        .font(.footnote)
+                        .foregroundStyle(.secondary)
+                        .fixedSize(horizontal: false, vertical: true)
+                }
             }
 
             if let error = intervals.errorMessage {
@@ -395,6 +430,27 @@ struct IntegrationsView: View {
         .padding(18)
         .frame(maxWidth: .infinity, alignment: .leading)
         .background(Palette.card, in: RoundedRectangle(cornerRadius: 22, style: .continuous))
+    }
+
+    // MARK: - Chiave di Intervals
+
+    /// Scrive chiave e identificativo atleta nel portachiavi e rilegge i dati.
+    private func saveIntervalsCredentials() {
+        let key = keyDraft.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard !key.isEmpty else { return }
+
+        ApiKeyManager.shared.save(key: "INTERVALS_API_KEY", value: key)
+
+        let athlete = athleteDraft.trimmingCharacters(in: .whitespacesAndNewlines)
+        if athlete.isEmpty {
+            ApiKeyManager.shared.remove(key: "INTERVALS_ATHLETE_ID")
+        } else {
+            ApiKeyManager.shared.save(key: "INTERVALS_ATHLETE_ID", value: athlete)
+        }
+
+        keyDraft = ""
+        athleteDraft = ""
+        Task { await intervals.refresh() }
     }
 
     private var intervalsMetrics: some View {
