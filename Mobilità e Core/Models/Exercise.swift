@@ -12,6 +12,7 @@ final class Exercise {
     var name: String = ""
     var districtRaw: String = MuscleDistrict.fullBody.rawValue
     var categoryRaw: String = ExerciseCategory.mobilita.rawValue
+    var equipmentRaw: String = Equipment.corpoLibero.rawValue
     var goalRaws: [String] = []
     var instructions: String = ""
     var symbol: String = "figure.flexibility"
@@ -31,6 +32,7 @@ final class Exercise {
         name: String,
         district: MuscleDistrict,
         category: ExerciseCategory,
+        equipment: Equipment = .corpoLibero,
         goals: [TrainingGoal],
         instructions: String,
         symbol: String,
@@ -48,6 +50,7 @@ final class Exercise {
         self.name = name
         self.districtRaw = district.rawValue
         self.categoryRaw = category.rawValue
+        self.equipmentRaw = equipment.rawValue
         self.goalRaws = goals.map(\.rawValue)
         self.instructions = instructions
         self.symbol = symbol
@@ -71,6 +74,11 @@ final class Exercise {
     var category: ExerciseCategory {
         get { ExerciseCategory(rawValue: categoryRaw) ?? .mobilita }
         set { categoryRaw = newValue.rawValue }
+    }
+
+    var equipment: Equipment {
+        get { Equipment(rawValue: equipmentRaw) ?? .corpoLibero }
+        set { equipmentRaw = newValue.rawValue }
     }
 
     var mode: ExerciseMode {

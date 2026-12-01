@@ -15,9 +15,25 @@ struct SettingsView: View {
     @AppStorage("reminderDaysMask") private var reminderDaysMask = 21
     @AppStorage("reminderHour") private var reminderHour = 18
     @AppStorage("reminderMinute") private var reminderMinute = 30
+    @AppStorage("ownedEquipmentMask") private var ownedEquipment = OwnedEquipment.allMask
 
     @State private var showReminders = false
     @State private var showBackup = false
+
+    /// Accende o spegne un attrezzo fra quelli che hai.
+    private func binding(for equipment: Equipment) -> Binding<Bool> {
+        Binding(
+            get: { OwnedEquipment.owns(equipment, mask: ownedEquipment) },
+            set: { isOn in
+                let bit = 1 << OwnedEquipment.index(of: equipment)
+                if isOn {
+                    ownedEquipment |= bit
+                } else {
+                    ownedEquipment &= ~bit
+                }
+            }
+        )
+    }
 
     private var reminderSummary: String {
         guard reminderEnabled, reminderDaysMask != 0 else { return "Disattivato" }
@@ -106,6 +122,34 @@ struct SettingsView: View {
                         .font(.footnote)
                     Label("L'audio segue l'interruttore del silenzioso.", systemImage: "speaker.slash")
                         .font(.footnote)
+                }
+
+                Section {
+                    HStack(spacing: 12) {
+                        Image(systemName: Equipment.corpoLibero.symbol)
+                            .font(.subheadline)
+                            .foregroundStyle(Palette.accent)
+                            .frame(width: 26)
+
+                        VStack(alignment: .leading, spacing: 2) {
+                            Text("Corpo libero")
+                                .font(.subheadline)
+                            Text("Sempre disponibile")
+                                .font(.caption)
+                                .foregroundStyle(.secondary)
+                        }
+                    }
+                    .padding(.vertical, 2)
+
+                    ForEach(Equipment.allCases) { equipment in
+                        if equipment != .corpoLibero {
+                            Toggle(equipment.title, isOn: binding(for: equipment))
+                        }
+                    }
+                } header: {
+                    Text("I miei attrezzi")
+                } footer: {
+                    Text("Servono al filtro «I miei attrezzi» della Libreria e al dettaglio delle schede, che segna le voci da fare con un attrezzo che non hai.")
                 }
 
                 Section("Promemoria") {

@@ -14,6 +14,8 @@ struct LibraryView: View {
     @State private var category: ExerciseCategory?
     @State private var district: MuscleDistrict?
     @State private var onlyFavorites = false
+    @State private var onlyOwned = false
+    @AppStorage("ownedEquipmentMask") private var ownedEquipment = OwnedEquipment.allMask
     @State private var activeSheet: ActiveSheet?
 
     private enum ActiveSheet: Identifiable {
@@ -43,10 +45,12 @@ struct LibraryView: View {
         exercises.filter { exercise in
             let matchesCategory = category == nil || exercise.category == category
             let matchesDistrict = district == nil || exercise.district == district
+            let matchesEquipment = !onlyOwned
+                || OwnedEquipment.owns(exercise.equipment, mask: ownedEquipment)
             let matchesSearch = query.isEmpty
                 || exercise.name.localizedStandardContains(query)
                 || exercise.instructions.localizedStandardContains(query)
-            return matchesCategory && matchesDistrict && matchesSearch
+            return matchesCategory && matchesDistrict && matchesEquipment && matchesSearch
         }
     }
 
@@ -94,7 +98,10 @@ struct LibraryView: View {
             NavigationLink {
                 ExerciseDetailView(exercise: exercise)
             } label: {
-                ExerciseRow(exercise: exercise)
+                ExerciseRow(
+                    exercise: exercise,
+                    missingEquipment: OwnedEquipment.missing(exercise.equipment)
+                )
             }
             .buttonStyle(.plain)
 
@@ -156,12 +163,16 @@ struct LibraryView: View {
 
                     ScrollView(.horizontal, showsIndicators: false) {
                         HStack(spacing: 8) {
-                            FilterChip(text: "Tutte", isSelected: category == nil && !onlyFavorites) {
+                            FilterChip(text: "Tutte", isSelected: category == nil && !onlyFavorites && !onlyOwned) {
                                 category = nil
                                 onlyFavorites = false
+                                onlyOwned = false
                             }
                             FilterChip(text: "Preferiti", isSelected: onlyFavorites, tint: Palette.amber) {
                                 onlyFavorites.toggle()
+                            }
+                            FilterChip(text: "I miei attrezzi", isSelected: onlyOwned, tint: Palette.green) {
+                                onlyOwned.toggle()
                             }
                             ForEach(ExerciseCategory.allCases) { item in
                                 FilterChip(text: item.title, isSelected: category == item, tint: item.tint) {
@@ -368,6 +379,7 @@ struct LibraryView: View {
 
 struct ExerciseRow: View {
     let exercise: Exercise
+    var missingEquipment: Equipment? = nil
 
     var body: some View {
         HStack(spacing: 14) {
@@ -380,6 +392,11 @@ struct ExerciseRow: View {
                 Text(exercise.subtitleText)
                     .font(.caption)
                     .foregroundStyle(.secondary)
+                if let missingEquipment {
+                    Text("Serve \(missingEquipment.title.lowercased())")
+                        .font(.caption2.weight(.semibold))
+                        .foregroundStyle(Palette.orange)
+                }
             }
             Spacer()
             VStack(alignment: .trailing, spacing: 3) {

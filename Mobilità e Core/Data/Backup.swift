@@ -11,6 +11,7 @@ struct BackupExercise: Codable {
     var name: String
     var district: String
     var category: String
+    var equipment: String?
     var goals: [String]
     var instructions: String
     var symbol: String
@@ -29,6 +30,7 @@ struct BackupExercise: Codable {
         case name = "nome"
         case district = "distretto"
         case category = "categoria"
+        case equipment = "attrezzo"
         case goals = "obiettivi"
         case instructions = "istruzioni"
         case symbol = "icona"
@@ -48,6 +50,7 @@ struct BackupExercise: Codable {
         name = exercise.name
         district = exercise.districtRaw
         category = exercise.categoryRaw
+        equipment = exercise.equipmentRaw
         goals = exercise.goalRaws
         instructions = exercise.instructions
         symbol = exercise.symbol
@@ -68,6 +71,7 @@ struct BackupExercise: Codable {
             name: name,
             district: MuscleDistrict(rawValue: district) ?? .fullBody,
             category: ExerciseCategory(rawValue: category) ?? .mobilita,
+            equipment: Equipment(rawValue: equipment ?? "") ?? .corpoLibero,
             goals: goals.compactMap { TrainingGoal(rawValue: $0) },
             instructions: instructions,
             symbol: symbol,

@@ -15,6 +15,7 @@ struct ExerciseEditorView: View {
     @State private var name: String
     @State private var district: MuscleDistrict
     @State private var category: ExerciseCategory
+    @State private var equipment: Equipment
     @State private var goals: Set<TrainingGoal>
     @State private var mode: ExerciseMode
     @State private var seconds: Int
@@ -31,6 +32,7 @@ struct ExerciseEditorView: View {
         _name = State(initialValue: exercise?.name ?? "")
         _district = State(initialValue: exercise?.district ?? .fullBody)
         _category = State(initialValue: exercise?.category ?? .mobilita)
+        _equipment = State(initialValue: exercise?.equipment ?? .corpoLibero)
         _goals = State(initialValue: Set(exercise?.goals ?? [.mobilita]))
         _mode = State(initialValue: exercise?.mode ?? .durata)
         _seconds = State(initialValue: exercise?.defaultSeconds ?? 40)
@@ -61,6 +63,14 @@ struct ExerciseEditorView: View {
                     }
                     Picker("Categoria", selection: $category) {
                         ForEach(ExerciseCategory.allCases) { item in
+                            Text(item.title).tag(item)
+                        }
+                    }
+                }
+
+                Section("Attrezzo") {
+                    Picker("Attrezzo", selection: $equipment) {
+                        ForEach(Equipment.allCases) { item in
                             Text(item.title).tag(item)
                         }
                     }
@@ -185,6 +195,7 @@ struct ExerciseEditorView: View {
             existing.name = trimmed
             existing.district = district
             existing.category = category
+            existing.equipment = equipment
             existing.goalRaws = orderedGoals.map(\.rawValue)
             existing.mode = mode
             existing.defaultSeconds = max(5, seconds)
@@ -199,6 +210,7 @@ struct ExerciseEditorView: View {
                 name: trimmed,
                 district: district,
                 category: category,
+                equipment: equipment,
                 goals: orderedGoals,
                 instructions: trimmedInstructions,
                 symbol: symbol,

@@ -14,6 +14,7 @@ struct WorkoutDetailView: View {
     @State private var showPlayer = false
     @State private var activeSheet: ActiveSheet?
     @State private var exportURL: URL?
+    @AppStorage("ownedEquipmentMask") private var ownedEquipment = OwnedEquipment.allMask
 
     private enum ActiveSheet: Identifiable {
         case block(BlockPlan)
@@ -193,6 +194,11 @@ struct WorkoutDetailView: View {
                 Text(block.detailText)
                     .font(.caption)
                     .foregroundStyle(.secondary)
+                if let missing = OwnedEquipment.missing(block.equipment) {
+                    Text("Serve \(missing.title.lowercased())")
+                        .font(.caption2.weight(.semibold))
+                        .foregroundStyle(Palette.orange)
+                }
             }
             Spacer()
             Image(systemName: "info.circle")

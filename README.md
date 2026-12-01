@@ -28,6 +28,7 @@ Nata per chi vuole un lavoro fatto bene sul movimento — non massa — con atte
 - 5 pacchetti per sport (corsa, calcio, tennis, nuoto, sci) con riscaldamento, lavoro, defaticamento e stretching sui distretti sollecitati.
 - Esercizi personali: creazione, modifica, eliminazione, icona e GIF.
 - Esercizi preferiti: stella nella libreria, sezione «Preferiti» in cima e filtro dedicato, con la stella anche nel dettaglio.
+- I miei attrezzi: nelle impostazioni scegli corpo libero, elastici leggeri, medi o forti e manubri; nella Libreria il filtro «I miei attrezzi» mostra solo gli esercizi eseguibili con quello che hai, gli altri portano scritto l'attrezzo mancante e nel dettaglio delle schede le voci da fare con un attrezzo che non hai sono segnate prima di iniziare.
 - Ricerca: barra in Libreria e in Schede. Nella Libreria filtra gli esercizi per nome e per istruzioni insieme ai filtri, in Schede cerca il titolo delle schede e anche le schede che contengono un esercizio scritto nella ricerca; quando non c'è nessun risultato il messaggio mostra il testo cercato e il comando per togliere la ricerca.
 - Schede personalizzate: editor completo con fasi, riordino dei blocchi, serie/ripetizioni/durata, recuperi, attrezzi e carichi.
 - Modalità circuito: interruttore nell'editor con 2–6 giri e recupero tra i giri; il player esegue tutti gli esercizi di un giro di seguito, una serie ciascuno, mostrando «Giro 2 di 3» e il recupero solo tra i giri.
