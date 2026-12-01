@@ -17,6 +17,7 @@ struct SettingsView: View {
     @AppStorage("reminderMinute") private var reminderMinute = 30
 
     @State private var showReminders = false
+    @State private var showBackup = false
 
     private var reminderSummary: String {
         guard reminderEnabled, reminderDaysMask != 0 else { return "Disattivato" }
@@ -135,6 +136,62 @@ struct SettingsView: View {
                     }
                 }
 
+                Section("Backup") {
+                    Button {
+                        showBackup = true
+                    } label: {
+                        HStack(spacing: 12) {
+                            Image(systemName: "archivebox")
+                                .font(.subheadline)
+                                .foregroundStyle(Palette.accent)
+                                .frame(width: 26)
+
+                            VStack(alignment: .leading, spacing: 2) {
+                                Text("Backup completo")
+                                    .font(.subheadline)
+                                    .foregroundStyle(.primary)
+                                Text("Esporta o ripristina esercizi, schede e storico")
+                                    .font(.caption)
+                                    .foregroundStyle(.secondary)
+                            }
+
+                            Spacer()
+
+                            Image(systemName: "chevron.right")
+                                .font(.caption.weight(.semibold))
+                                .foregroundStyle(.tertiary)
+                        }
+                    }
+                }
+
+                Section("Integrazioni") {
+                    NavigationLink {
+                        IntegrationsView()
+                    } label: {
+                        HStack(spacing: 12) {
+                            Image(systemName: "heart.text.square")
+                                .font(.subheadline)
+                                .foregroundStyle(Palette.accent)
+                                .frame(width: 26)
+
+                            VStack(alignment: .leading, spacing: 2) {
+                                Text("Integrazioni")
+                                    .font(.subheadline)
+                                    .foregroundStyle(.primary)
+                                Text("Apple Salute, carico e prossima seduta")
+                                    .font(.caption)
+                                    .foregroundStyle(.secondary)
+                            }
+
+                            Spacer()
+
+                            Image(systemName: "chevron.right")
+                                .font(.caption.weight(.semibold))
+                                .foregroundStyle(.tertiary)
+                        }
+                    }
+                }
+
                 Section("iCloud") {
                     HStack(alignment: .top, spacing: 12) {
                         Image(systemName: syncSymbol)
@@ -172,6 +229,9 @@ struct SettingsView: View {
             .navigationBarTitleDisplayMode(.inline)
             .sheet(isPresented: $showReminders) {
                 ReminderView()
+            }
+            .sheet(isPresented: $showBackup) {
+                BackupView()
             }
             .toolbar {
                 ToolbarItem(placement: .topBarTrailing) {

@@ -34,6 +34,9 @@ enum WorkoutTransfer {
         var focus: String
         var goal: String
         var sport: String?
+        var circuit: Bool?
+        var rounds: Int?
+        var roundRest: Int?
         var blocks: [BlockPayload]
 
         enum CodingKeys: String, CodingKey {
@@ -42,6 +45,9 @@ enum WorkoutTransfer {
             case focus
             case goal = "obiettivo"
             case sport
+            case circuit = "circuito"
+            case rounds = "giri"
+            case roundRest = "recuperoGiri"
             case blocks = "esercizi"
         }
     }
@@ -100,6 +106,9 @@ enum WorkoutTransfer {
         let focus: String
         let goal: TrainingGoal
         let sport: Sport?
+        let isCircuit: Bool
+        let rounds: Int
+        let roundRest: Int
         let blocks: [BlockPlan]
         let skippedNames: [String]
         let totalBlocks: Int
@@ -131,6 +140,9 @@ enum WorkoutTransfer {
             focus: workout.focus,
             goal: workout.goal.rawValue,
             sport: workout.sport?.rawValue,
+            circuit: workout.isCircuit,
+            rounds: workout.rounds,
+            roundRest: workout.roundRestSeconds,
             blocks: workout.blocks.map { BlockPayload(block: $0) }
         )
 
@@ -225,6 +237,9 @@ enum WorkoutTransfer {
             focus: document.workout.focus,
             goal: TrainingGoal(rawValue: document.workout.goal) ?? .mobilita,
             sport: document.workout.sport.flatMap { Sport(rawValue: $0) },
+            isCircuit: document.workout.circuit ?? false,
+            rounds: min(6, max(2, document.workout.rounds ?? 3)),
+            roundRest: min(180, max(0, document.workout.roundRest ?? 60)),
             blocks: blocks,
             skippedNames: skipped,
             totalBlocks: max(document.workout.blocks.count, blocks.count + skipped.count)

@@ -11,8 +11,20 @@ struct WorkoutDraft {
     var subtitle: String
     var goal: TrainingGoal
     var blocks: [BlockPlan]
+    var isCircuit: Bool = false
+    var rounds: Int = 3
+    var roundRest: Int = 60
 
     var estimatedMinutes: Int {
+        if isCircuit {
+            let work = blocks.reduce(0) { total, block in
+                let seconds = block.mode == .reps ? max(15, block.reps * 3) : max(10, block.workSeconds)
+                return total + 5 + seconds
+            }
+            let seconds = rounds * work + max(0, rounds - 1) * roundRest
+            return max(5, Int((Double(seconds) / 60.0).rounded()))
+        }
+
         let seconds = blocks.reduce(0) { $0 + 5 + $1.estimatedSeconds }
         return max(5, Int((Double(seconds) / 60.0).rounded()))
     }
@@ -41,7 +53,10 @@ struct WorkoutEditorView: View {
                     title: workout.title,
                     subtitle: workout.subtitle,
                     goal: workout.goal,
-                    blocks: workout.blocks
+                    blocks: workout.blocks,
+                    isCircuit: workout.isCircuit,
+                    rounds: workout.rounds,
+                    roundRest: workout.roundRestSeconds
                 )
             )
         } else {
@@ -56,6 +71,7 @@ struct WorkoutEditorView: View {
                 VStack(alignment: .leading, spacing: 16) {
                     titleCard
                     goalChips
+                    circuitCard
 
                     ForEach(Phase.allCases) { phase in
                         phaseCard(phase, blocks: blocks(for: phase))
@@ -148,6 +164,31 @@ struct WorkoutEditorView: View {
                 .font(.subheadline)
                 .lineLimit(1...3)
                 .foregroundStyle(.secondary)
+        }
+        .padding(18)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .background(Palette.card, in: RoundedRectangle(cornerRadius: 22, style: .continuous))
+    }
+
+    private var circuitCard: some View {
+        VStack(alignment: .leading, spacing: 12) {
+            Toggle(isOn: $draft.isCircuit.animation(.snappy)) {
+                VStack(alignment: .leading, spacing: 3) {
+                    Text("Circuito")
+                        .font(.headline)
+                        .foregroundStyle(.primary)
+                    Text("Tutti gli esercizi di un giro, poi il recupero tra i giri")
+                        .font(.caption)
+                        .foregroundStyle(.secondary)
+                        .fixedSize(horizontal: false, vertical: true)
+                }
+            }
+            .tint(Palette.accent)
+
+            if draft.isCircuit {
+                Stepper("Giri: \(draft.rounds)", value: $draft.rounds, in: 2...6)
+                Stepper("Recupero tra i giri: \(draft.roundRest) s", value: $draft.roundRest, in: 0...180, step: 15)
+            }
         }
         .padding(18)
         .frame(maxWidth: .infinity, alignment: .leading)
@@ -409,6 +450,9 @@ struct WorkoutEditorView: View {
             existing.subtitle = finalSubtitle
             existing.focus = draft.goal.tagline
             existing.goalRaw = draft.goal.rawValue
+            existing.isCircuit = draft.isCircuit
+            existing.rounds = draft.rounds
+            existing.roundRestSeconds = draft.roundRest
             existing.blocks = draft.blocks
             existing.updatedAt = Date()
         } else {
@@ -418,7 +462,10 @@ struct WorkoutEditorView: View {
                 focus: draft.goal.tagline,
                 goal: draft.goal,
                 isPreset: false,
-                blocks: draft.blocks
+                blocks: draft.blocks,
+                isCircuit: draft.isCircuit,
+                rounds: draft.rounds,
+                roundRestSeconds: draft.roundRest
             )
             modelContext.insert(workout)
         }

@@ -1,0 +1,44 @@
+name: IPA
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+
+jobs:
+  ipa:
+    runs-on: macos-26
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Versioni di Xcode disponibili
+        run: ls /Applications | grep -i xcode || true
+
+      - name: Compila per iPhone, senza firma
+        run: |
+          set -o pipefail
+          xcodebuild \
+            -project "Mobilità e Core.xcodeproj" \
+            -scheme "Mobilità e Core" \
+            -configuration Release \
+            -sdk iphoneos \
+            -destination 'generic/platform=iOS' \
+            -derivedDataPath build \
+            CODE_SIGNING_ALLOWED=NO \
+            CODE_SIGNING_REQUIRED=NO \
+            CODE_SIGN_IDENTITY="" \
+            EXPANDED_CODE_SIGN_IDENTITY="" \
+            build
+
+      - name: Crea l'IPA da firmare con Sideloadly o AltStore
+        run: |
+          mkdir -p Payload
+          ditto "build/Build/Products/Release-iphoneos/Mobilità e Core.app" "Payload/Mobilità e Core.app"
+          ditto -c -k --sequesterRsrc --keepParent Payload "MobilitaECore.ipa"
+          ls -lh "MobilitaECore.ipa"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: MobilitaECore
+          path: MobilitaECore.ipa
+          retention-days: 30

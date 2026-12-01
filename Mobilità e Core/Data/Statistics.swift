@@ -203,6 +203,16 @@ enum TrainingStatistics {
                 "Durata: \(session.durationSeconds.clockString) · Serie: \(session.completedSets) · Ripetizioni: \(session.completedReps)"
             )
 
+            if session.effort > 0 {
+                lines.append("Sforzo: \(session.effort)/10")
+            }
+            if let district = session.focusDistrict {
+                lines.append("Distretto più sollecitato: \(district.title)")
+            }
+            if !session.note.isEmpty {
+                lines.append("Note: \(session.note)")
+            }
+
             if !session.entries.isEmpty {
                 lines.append("Esercizi:")
                 for entry in session.entries {

@@ -29,13 +29,126 @@ struct PlanStep: Identifiable, Hashable {
     var weightKg: Double
     var nextName: String?
     var nextExerciseID: String?
+    var roundIndex: Int = 1
+    var totalRounds: Int = 1
 
     var isCountUp: Bool { kind == .work && mode == .reps }
 }
 
 enum PlanBuilder {
     /// Trasforma i blocchi della scheda nella sequenza esatta di passi del player.
-    static func steps(for blocks: [BlockPlan], countdown: Int) -> [PlanStep] {
+    static func steps(
+        for blocks: [BlockPlan],
+        countdown: Int,
+        circuitRounds: Int = 0,
+        circuitRest: Int = 0
+    ) -> [PlanStep] {
+        guard circuitRounds >= 2, !blocks.isEmpty else {
+            return classicSteps(for: blocks, countdown: countdown)
+        }
+
+        return circuitSteps(
+            for: blocks,
+            countdown: countdown,
+            rounds: min(6, max(2, circuitRounds)),
+            rest: circuitRest
+        )
+    }
+
+    /// Un giro di circuito: tutti gli esercizi di seguito, una serie ciascuno,
+    /// poi il recupero tra i giri.
+    private static func circuitSteps(for blocks: [BlockPlan], countdown: Int, rounds: Int, rest: Int) -> [PlanStep] {
+        var steps: [PlanStep] = []
+        let first = blocks[0]
+
+        for round in 1...rounds {
+            steps.append(
+                PlanStep(
+                    id: UUID(),
+                    kind: .countdown,
+                    phase: first.phase,
+                    exerciseID: first.exerciseID,
+                    name: first.name,
+                    symbol: first.symbol,
+                    district: first.district,
+                    setIndex: 1,
+                    totalSets: 1,
+                    mode: first.mode,
+                    targetReps: first.reps,
+                    duration: max(3, countdown),
+                    equipment: first.equipment,
+                    weightKg: first.weightKg,
+                    nextName: first.name,
+                    nextExerciseID: first.exerciseID,
+                    roundIndex: round,
+                    totalRounds: rounds
+                )
+            )
+
+            for (index, block) in blocks.enumerated() {
+                let next: BlockPlan?
+                if index + 1 < blocks.count {
+                    next = blocks[index + 1]
+                } else if round < rounds {
+                    next = first
+                } else {
+                    next = nil
+                }
+
+                steps.append(
+                    PlanStep(
+                        id: UUID(),
+                        kind: .work,
+                        phase: block.phase,
+                        exerciseID: block.exerciseID,
+                        name: block.name,
+                        symbol: block.symbol,
+                        district: block.district,
+                        setIndex: 1,
+                        totalSets: 1,
+                        mode: block.mode,
+                        targetReps: block.reps,
+                        duration: block.mode == .durata ? max(5, block.workSeconds) : 0,
+                        equipment: block.equipment,
+                        weightKg: block.weightKg,
+                        nextName: next?.name,
+                        nextExerciseID: next?.exerciseID,
+                        roundIndex: round,
+                        totalRounds: rounds
+                    )
+                )
+            }
+
+            if round < rounds, rest > 0 {
+                steps.append(
+                    PlanStep(
+                        id: UUID(),
+                        kind: .rest,
+                        phase: first.phase,
+                        exerciseID: first.exerciseID,
+                        name: "Recupero tra i giri",
+                        symbol: "arrow.triangle.2.circlepath",
+                        district: first.district,
+                        setIndex: 1,
+                        totalSets: 1,
+                        mode: first.mode,
+                        targetReps: first.reps,
+                        duration: rest,
+                        equipment: first.equipment,
+                        weightKg: first.weightKg,
+                        nextName: "Giro \(round + 1) di \(rounds)",
+                        nextExerciseID: first.exerciseID,
+                        roundIndex: round,
+                        totalRounds: rounds
+                    )
+                )
+            }
+        }
+
+        return steps
+    }
+
+    private static func classicSteps(for blocks: [BlockPlan], countdown: Int) -> [PlanStep] {
         var steps: [PlanStep] = []
 
         for (offset, block) in blocks.enumerated() {
@@ -161,6 +274,10 @@ final class WorkoutPlayer {
     let goal: TrainingGoal
     let soundEnabled: Bool
     let hapticsEnabled: Bool
+    /// Vero quando la sessione è la versione alleggerita della settimana di scarico.
+    let isDeload: Bool
+    /// Quante serie sono state tolte rispetto alla scheda intera.
+    let reducedSets: Int
 
     private(set) var steps: [PlanStep] = []
     private(set) var index: Int = 0
@@ -183,18 +300,42 @@ final class WorkoutPlayer {
         blocks: [BlockPlan],
         countdown: Int,
         sound: Bool,
-        haptics: Bool
+        haptics: Bool,
+        circuitRounds: Int = 0,
+        circuitRest: Int = 0,
+        deload: Bool = false
     ) {
+        let prepared: [BlockPlan]
+
+        if deload {
+            prepared = blocks.map { block in
+                var light = block
+                light.sets = Swift.max(1, block.sets - 1)
+                return light
+            }
+        } else {
+            prepared = blocks
+        }
+
         self.workoutID = workoutID
         self.title = title
         self.goal = goal
         self.soundEnabled = sound
         self.hapticsEnabled = haptics
-        self.steps = PlanBuilder.steps(for: blocks, countdown: countdown)
+        self.isDeload = deload
+        self.reducedSets = deload
+            ? blocks.reduce(0) { $0 + $1.sets } - prepared.reduce(0) { $0 + $1.sets }
+            : 0
+        self.steps = PlanBuilder.steps(
+            for: prepared,
+            countdown: countdown,
+            circuitRounds: circuitRounds,
+            circuitRest: circuitRest
+        )
         prepareCurrentStep(playFeedback: false)
     }
 
-    convenience init(workout: Workout) {
+    convenience init(workout: Workout, deload: Bool = false) {
         let defaults = UserDefaults.standard
         let countdown = defaults.object(forKey: "playerCountdown") as? Int ?? 5
         let sound = defaults.object(forKey: "playerSound") as? Bool ?? true
@@ -206,7 +347,10 @@ final class WorkoutPlayer {
             blocks: workout.blocks,
             countdown: countdown,
             sound: sound,
-            haptics: haptics
+            haptics: haptics,
+            circuitRounds: workout.isCircuit ? workout.rounds : 0,
+            circuitRest: workout.roundRestSeconds,
+            deload: deload
         )
     }
 

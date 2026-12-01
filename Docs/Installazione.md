@@ -1,0 +1,44 @@
+# Installare l'app sull'iPhone
+
+L'app non passa dall'App Store: si installa sul telefono e si aggiorna sopra la versione che hai già, senza disinstallarla e senza perdere i dati (schede, esercizi personali, storico, misure, foto, chiave di Intervals).
+
+Ci sono due strade.
+
+## A. Link di installazione Milq (consigliata)
+
+1. Registra il tuo iPhone su [account.milq.ai](https://account.milq.ai?view=publishing).
+2. Chiedi il link: la build viene compilata e firmata con il tuo account e arriva un link da aprire dall'iPhone.
+3. Apri il link dal telefono e conferma l'installazione.
+
+Per aggiornare: ogni nuova versione ha un nuovo link; aprendolo si installa sopra la precedente, con lo stesso identificativo dell'app, e i dati restano dove sono.
+
+## B. Sideload con Sideloadly o AltStore
+
+Serve un computer (Mac o Windows) e il tuo Apple ID. La firma avviene sul computer, mai qui in chat.
+
+### Ottenere il file .ipa
+
+- Dal repository su GitHub: scheda **Actions** → **IPA** → **Run workflow**, poi, quando la build è verde, scarica l'artefatto **MobilitaECore** e scompattalo: contiene `MobilitaECore.ipa`.
+- Con un Mac e Xcode: `Product → Archive`, poi `Distribute App → Custom → Copy` e dal pacchetto `Products/Applications` crei la cartella `Payload` con dentro `Mobilità e Core.app`, e la comprimi in `.zip` rinominandola `.ipa`.
+
+Il file prodotto dalla build automatica **non è firmato**: la firma la mette Sideloadly o AltStore con il tuo Apple ID.
+
+### Firmare e installare
+
+1. Installa Sideloadly (sideloadly.io) o AltStore (altstore.io) sul computer e collega l'iPhone via cavo.
+2. Trascina `MobilitaECore.ipa`, inserisci il tuo Apple ID e avvia: al primo utilizzo bisogna autorizzare il computer sull'iPhone in **Impostazioni → Generali → VPN e gestione dispositivo**.
+3. L'app compare sulla schermata Home.
+
+Per aggiornare: ripeti l'installazione con il nuovo `.ipa` sopra quella che hai già, con lo stesso Apple ID e lo stesso identificativo dell'app: i dati restano. AltStore ha anche **Refresh** che rinnova la firma senza reinstallare l'app.
+
+### Cosa cambia con un Apple ID gratuito
+
+- La firma dura **7 giorni**: dopo, l'app non si apre finché non la firmi di nuovo (AltStore la rinnova da solo se aperto periodicamente).
+- Le capacità **iCloud** e **Apple Salute** non si possono firmare con un account personale gratuito. Per installare così serve una variante senza quei due: l'app funziona, con i dati solo sul telefono e senza lettura di Salute, e la schermata Integrazioni lo segnala.
+- Con un **Apple Developer Program** a pagamento si firmano anche iCloud e Salute, e l'app è completa come su Milq.
+
+## Note
+
+- I dati stanno nell'archivio dell'app: finché l'identificativo dell'app resta lo stesso e si installa sopra, non si perdono.
+- Se iCloud è attivo, al primo avvio l'app allinea libreria, schede e storico con il tuo database privato.
+- Le chiavi esterne (per esempio Intervals) stanno nel portachiavi dell'app e restano tra un aggiornamento e l'altro.

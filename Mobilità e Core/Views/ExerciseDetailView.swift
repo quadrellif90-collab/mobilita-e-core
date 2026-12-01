@@ -3,6 +3,7 @@
 //  Mobilità e Core
 //
 
+import Charts
 import SwiftData
 import SwiftUI
 
@@ -14,12 +15,17 @@ struct ExerciseDetailView: View {
     @State private var showEditor = false
     @State private var confirmDelete = false
 
+    @Query(sort: \WorkoutSession.startedAt, order: .reverse) private var sessions: [WorkoutSession]
+
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 20) {
                 header
                 mediaSection
+                youtubeSection
+                videoSection
                 parameters
+                progressCard
                 instructions
                 goals
             }
@@ -49,6 +55,19 @@ struct ExerciseDetailView: View {
                     }
                 }
             }
+
+            ToolbarItem(placement: .topBarTrailing) {
+                Button {
+                    withAnimation(.snappy) {
+                        exercise.isFavorite.toggle()
+                    }
+                    try? modelContext.save()
+                } label: {
+                    Image(systemName: exercise.isFavorite ? "star.fill" : "star")
+                        .foregroundStyle(exercise.isFavorite ? Palette.amber : Color.secondary)
+                }
+                .accessibilityLabel(exercise.isFavorite ? "Rimuovi dai preferiti" : "Aggiungi ai preferiti")
+            }
         }
         .sheet(isPresented: $showEditor) {
             ExerciseEditorView(exercise: exercise)
@@ -74,7 +93,14 @@ struct ExerciseDetailView: View {
 
             ExerciseMediaView(exercise: exercise, height: 180)
 
+            Text("Scegli una GIF dal dispositivo, oppure incolla il link di una GIF animata: resta nell'esercizio e si vede anche nel player.")
+                .font(.footnote)
+                .foregroundStyle(.secondary)
+                .fixedSize(horizontal: false, vertical: true)
+
             GifPickerField(gifData: gifBinding)
+
+            GifLinkField(gifData: gifBinding)
         }
         .padding(18)
         .frame(maxWidth: .infinity, alignment: .leading)
@@ -119,6 +145,87 @@ struct ExerciseDetailView: View {
         .background(Palette.card, in: RoundedRectangle(cornerRadius: 22, style: .continuous))
     }
 
+    // MARK: - YouTube
+
+    private var youtubeSection: some View {
+        VStack(alignment: .leading, spacing: 12) {
+            HStack {
+                Text("Video da YouTube")
+                    .font(.headline)
+
+                Spacer()
+
+                if exercise.hasYouTube {
+                    TagChip(text: "YOUTUBE", tint: Palette.red)
+                }
+            }
+
+            if let videoID = exercise.youtubeID {
+                YouTubeVideoView(videoID: videoID)
+                    .id(exercise.uid)
+            } else {
+                Text("Incolla il link del video: qui compare la copertina e si guarda dentro l'app.")
+                    .font(.footnote)
+                    .foregroundStyle(.secondary)
+                    .fixedSize(horizontal: false, vertical: true)
+            }
+
+            YouTubeLinkField(link: youtubeBinding)
+        }
+        .padding(18)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .background(Palette.card, in: RoundedRectangle(cornerRadius: 20, style: .continuous))
+    }
+
+    private var youtubeBinding: Binding<String> {
+        Binding(
+            get: { exercise.youtubeURLString },
+            set: { newValue in
+                exercise.youtubeURLString = newValue
+                try? modelContext.save()
+            }
+        )
+    }
+
+    private var videoSection: some View {
+        VStack(alignment: .leading, spacing: 12) {
+            HStack {
+                Text("Video dal dispositivo")
+                    .font(.headline)
+                Spacer()
+                if exercise.hasVideo {
+                    TagChip(text: "VIDEO", tint: Palette.accent)
+                }
+            }
+
+            if exercise.hasVideo {
+                ExerciseVideoView(exercise: exercise, height: 200)
+                    .id(exercise.uid)
+            }
+
+            VideoPickerField(videoData: videoBinding)
+
+            Text("Facoltativo: serve per un filmato tuo salvato su File, in alternativa alla GIF o al link di YouTube.")
+                .font(.footnote)
+                .foregroundStyle(.secondary)
+                .fixedSize(horizontal: false, vertical: true)
+        }
+        .padding(18)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .background(Palette.card, in: RoundedRectangle(cornerRadius: 20, style: .continuous))
+    }
+
+    private var videoBinding: Binding<Data?> {
+        Binding(
+            get: { exercise.videoData },
+            set: { newValue in
+                exercise.videoData = newValue
+                ExerciseVideoCache.clear(uid: exercise.uid)
+                try? modelContext.save()
+            }
+        )
+    }
+
     private var parameters: some View {
         VStack(spacing: 0) {
             row(title: "Modalità", value: exercise.mode.title, icon: exercise.mode.symbol)
@@ -133,6 +240,129 @@ struct ExerciseDetailView: View {
         }
         .padding(.horizontal, 14)
         .background(Palette.card, in: RoundedRectangle(cornerRadius: 20, style: .continuous))
+    }
+
+    // MARK: - Progressi
+
+    private var progress: ExerciseProgress? {
+        SessionAnalytics.progress(for: exercise, sessions: sessions)
+    }
+
+    private var progressCard: some View {
+        let progress = self.progress
+
+        return VStack(alignment: .leading, spacing: 14) {
+            HStack(alignment: .firstTextBaseline, spacing: 8) {
+                Text("I tuoi progressi")
+                    .font(.headline)
+
+                Spacer(minLength: 0)
+
+                if let progress {
+                    Text(progress.isDuration ? "secondi per volta" : "ripetizioni per volta")
+                        .font(.caption)
+                        .foregroundStyle(.secondary)
+                }
+            }
+
+            if let progress {
+                progressChart(progress)
+
+                HStack(spacing: 10) {
+                    StatTile(value: progress.bestText, label: "meglio", tint: Palette.accent)
+
+                    StatTile(
+                        value: progress.totalText,
+                        label: progress.isDuration ? "tempo totale" : "totale",
+                        tint: .primary
+                    )
+
+                    StatTile(
+                        value: progress.changeText,
+                        label: "\(progress.unit) sull'ultima",
+                        tint: changeTint(progress)
+                    )
+                }
+
+                Text(progressFooter(progress))
+                    .font(.caption)
+                    .foregroundStyle(.secondary)
+                    .fixedSize(horizontal: false, vertical: true)
+            } else {
+                Text("Fai questo esercizio in una scheda: qui trovi l'andamento delle ultime otto volte, il meglio, il totale e la variazione rispetto alla volta precedente.")
+                    .font(.footnote)
+                    .foregroundStyle(.secondary)
+                    .fixedSize(horizontal: false, vertical: true)
+            }
+        }
+        .padding(18)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .background(Palette.card, in: RoundedRectangle(cornerRadius: 20, style: .continuous))
+    }
+
+    private func progressChart(_ progress: ExerciseProgress) -> some View {
+        Chart {
+            ForEach(Array(progress.attempts.enumerated()), id: \.offset) { index, attempt in
+                BarMark(
+                    x: .value("Volta", index),
+                    y: .value("Valore", attempt.value)
+                )
+                .foregroundStyle(
+                    index == progress.attempts.count - 1
+                        ? Palette.accent
+                        : Palette.accent.opacity(0.28)
+                )
+                .cornerRadius(4)
+                .annotation(position: .top, spacing: 3) {
+                    Text(valueLabel(attempt.value, isDuration: progress.isDuration))
+                        .font(.system(size: 9, weight: .semibold))
+                        .foregroundStyle(.secondary)
+                }
+            }
+        }
+        .chartXAxis(.hidden)
+        .chartYAxis {
+            AxisMarks(position: .leading) { _ in
+                AxisGridLine()
+                    .foregroundStyle(Color.primary.opacity(0.06))
+                AxisValueLabel()
+                    .font(.caption2)
+                    .foregroundStyle(.secondary)
+            }
+        }
+        .frame(height: 150)
+        .padding(.top, 8)
+    }
+
+    private func valueLabel(_ value: Int, isDuration: Bool) -> String {
+        guard isDuration else { return "\(value)" }
+        return value >= 60 ? value.clockString : "\(value)s"
+    }
+
+    private func changeTint(_ progress: ExerciseProgress) -> Color {
+        guard let change = progress.change else { return .secondary }
+        if change > 0 { return Palette.green }
+        if change < 0 { return Palette.orange }
+        return .secondary
+    }
+
+    private func progressFooter(_ progress: ExerciseProgress) -> String {
+        let shown = progress.attempts.count
+        var parts: [String] = []
+
+        if shown < progress.count {
+            parts.append("Ultime \(shown) delle \(progress.count) volte in storico")
+        } else if progress.count == 1 {
+            parts.append("Una volta in storico")
+        } else {
+            parts.append("\(progress.count) volte in storico")
+        }
+
+        if let first = progress.firstDateText, let last = progress.lastDateText {
+            parts.append(first == last ? first : "dal \(first) al \(last)")
+        }
+
+        return parts.joined(separator: " · ")
     }
 
     private var instructions: some View {

@@ -20,8 +20,11 @@ final class Exercise {
     var defaultReps: Int = 10
     var defaultRest: Int = 20
     var isCustom: Bool = false
+    var isFavorite: Bool = false
     var createdAt: Date = Date()
+    var youtubeURLString: String = ""
     @Attribute(.externalStorage) var gifData: Data?
+    @Attribute(.externalStorage) var videoData: Data?
 
     init(
         uid: String,
@@ -36,7 +39,10 @@ final class Exercise {
         reps: Int,
         rest: Int,
         isCustom: Bool = false,
-        gifData: Data? = nil
+        isFavorite: Bool = false,
+        gifData: Data? = nil,
+        videoData: Data? = nil,
+        youtubeURL: String = ""
     ) {
         self.uid = uid
         self.name = name
@@ -50,8 +56,11 @@ final class Exercise {
         self.defaultReps = reps
         self.defaultRest = rest
         self.isCustom = isCustom
+        self.isFavorite = isFavorite
         self.createdAt = Date()
         self.gifData = gifData
+        self.videoData = videoData
+        self.youtubeURLString = youtubeURL
     }
 
     var district: MuscleDistrict {
@@ -83,5 +92,14 @@ final class Exercise {
 
     var subtitleText: String {
         "\(district.title) · \(category.title)"
+    }
+
+    /// Identificativo del video di YouTube, ricavato dal link.
+    var youtubeID: String? {
+        YouTubeLink.videoID(from: youtubeURLString)
+    }
+
+    var hasYouTube: Bool {
+        youtubeID != nil
     }
 }

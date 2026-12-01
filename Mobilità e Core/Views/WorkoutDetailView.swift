@@ -133,6 +133,9 @@ struct WorkoutDetailView: View {
                 if let sport = workout.sport {
                     TagChip(text: "Pacchetto \(sport.title.lowercased())", tint: sport.tint)
                 }
+                if let circuit = workout.circuitText {
+                    TagChip(text: circuit, tint: Palette.orange)
+                }
             }
 
             Text("Focus: \(workout.focus)")
@@ -225,7 +228,10 @@ struct WorkoutDetailView: View {
             focus: workout.focus,
             goal: workout.goal,
             isPreset: false,
-            blocks: workout.blocks
+            blocks: workout.blocks,
+            isCircuit: workout.isCircuit,
+            rounds: workout.rounds,
+            roundRestSeconds: workout.roundRestSeconds
         )
         modelContext.insert(copy)
         try? modelContext.save()

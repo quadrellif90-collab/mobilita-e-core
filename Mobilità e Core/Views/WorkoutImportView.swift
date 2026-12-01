@@ -336,7 +336,10 @@ struct WorkoutImportView: View {
             goal: result.goal,
             isPreset: false,
             blocks: result.blocks,
-            sport: result.sport
+            sport: result.sport,
+            isCircuit: result.isCircuit,
+            rounds: result.rounds,
+            roundRestSeconds: result.roundRest
         )
 
         modelContext.insert(workout)

@@ -11,28 +11,51 @@ Nata per chi vuole un lavoro fatto bene sul movimento — non massa — con atte
 **Allenamento**
 - Player a schermo intero con countdown prima di ogni esercizio, intervalli lavoro/riposo, serie, ripetizioni o durata, pausa, salto, beep e vibrazione nei secondi finali.
 - Schermo sempre acceso durante la sessione.
-- GIF di esecuzione per ogni esercizio, mostrata nel player con il timer (la GIF si allega dall'app).
+- GIF di esecuzione per ogni esercizio, mostrata nel player con il timer: si sceglie dal dispositivo oppure si scarica incollando il link di una GIF animata (https, sotto i 12 MB).
+- Video da YouTube per ogni esercizio: si incolla il link, nel dettaglio compare la copertina con il play, il video si guarda dentro l'app e nel player va in riproduzione automatica (muto, in loop) al posto della GIF. Il link resta nell'esercizio e nel backup completo.
+- Video dal dispositivo facoltativo (mp4 da File, massimo 30 secondi), in alternativa: nel dettaglio si riproduce con un pulsante play, nel player va in loop muto con il timer e non viene salvato nel file della scheda.
 - Riepilogo finale e salvataggio della sessione in storico.
 - Allenamento libero: scegli gli esercizi al volo, imposta serie e recuperi, parti subito — senza creare una scheda.
+- Timer a intervalli: lavoro, recupero e giri senza esercizi, con lo stesso player (beep, vibrazione, schermo acceso) e la sessione «Timer intervalli» nello storico.
+- Respiro guidato: schemi 4-4-4-4, 4-7-8 e 6-6 con cerchio che si allarga e si stringe, vibrazione a ogni cambio di fase e sessione «Respiro» nello storico.
+- Programma settimanale: una scheda per ogni giorno della settimana, con riposo possibile; la scheda di oggi compare in cima a Schede con «Inizia».
+- Ripeti una sessione dallo storico: stessi esercizi, parametri, attrezzi e recuperi, senza salvare nessuna scheda.
+- Settimana di scarico: ogni quarta settimana dalla prima sessione salvata, in cima a Schede compare la card «Settimana di scarico» con «Inizia leggero», che avvia la scheda di oggi con una serie in meno per ogni esercizio, e «Rimanda», che sposta l'avviso alla settimana dopo; nel player una riga «Scarico · N serie in meno» resta in cima per tutta la sessione.
 
 **Contenuti**
 - Libreria di 114 esercizi in italiano con distretto, categoria, obiettivi, istruzioni, icona e parametri predefiniti.
 - 7 schede predefinite, una per obiettivo: mobilità, stabilità, core, recupero infortuni, prevenzione, tonificazione, cut.
 - 5 pacchetti per sport (corsa, calcio, tennis, nuoto, sci) con riscaldamento, lavoro, defaticamento e stretching sui distretti sollecitati.
 - Esercizi personali: creazione, modifica, eliminazione, icona e GIF.
+- Esercizi preferiti: stella nella libreria, sezione «Preferiti» in cima e filtro dedicato, con la stella anche nel dettaglio.
+- Ricerca: barra in Libreria e in Schede. Nella Libreria filtra gli esercizi per nome e per istruzioni insieme ai filtri, in Schede cerca il titolo delle schede e anche le schede che contengono un esercizio scritto nella ricerca; quando non c'è nessun risultato il messaggio mostra il testo cercato e il comando per togliere la ricerca.
 - Schede personalizzate: editor completo con fasi, riordino dei blocchi, serie/ripetizioni/durata, recuperi, attrezzi e carichi.
+- Modalità circuito: interruttore nell'editor con 2–6 giri e recupero tra i giri; il player esegue tutti gli esercizi di un giro di seguito, una serie ciascuno, mostrando «Giro 2 di 3» e il recupero solo tra i giri.
 
 **Storico e progressi**
 - Storico per giorno con dettaglio di ogni sessione: esercizi, serie, ripetizioni, secondi lavorati, attrezzi e carichi.
+- Note e sensazioni a fine sessione: nota facoltativa, sforzo da 1 a 10 e distretto più sollecitato, nel dettaglio della sessione e nell'export.
+- Diario del dolore: fastidio da 0 a 10 per distretto a fine sessione, con medie per distretto, grafico delle ultime quattro settimane e avviso medico.
+- Avviso di recupero: quando il fastidio delle ultime tre sessioni è alto (media da 6 in su), in cima a Schede compare la card «Oggi meglio recuperare» che spiega e apre «Ritorno dopo infortunio» o «Mobilità quotidiana», scelta sul distretto segnato nel diario.
+- Foto dei progressi: una foto per mese davanti e di lato, da Foto o dalla fotocamera, con confronto tra due mesi; restano sul dispositivo e fuori dal backup.
+- Misure del corpo: una rilevazione al mese con peso e circonferenze di vita, torace e coscia, con la variazione rispetto al mese prima, il grafico delle ultime sei rilevazioni e la possibilità di aggiornare o eliminare una rilevazione; restano sul dispositivo e fuori dal backup.
 - Calendario mensile dei giorni allenati con totali del mese.
 - Record personali per esercizio: meglio, serie completate, tempo totale, ultima esecuzione.
+- Progressi per esercizio: nel dettaglio di un esercizio il grafico delle ultime otto volte, con ripetizioni o secondi per volta, il meglio, il totale e la variazione rispetto alla volta precedente, letti dallo storico.
 - Statistiche con grafici settimanali e mensili di minuti, serie e ripetizioni, tempo per distretto, ripartizione per obiettivo e confronto tra settimane.
+- Riepilogo dell'anno «Il tuo anno»: sessioni, ore di movimento, ripetizioni, serie e giorni attivi, distretto più allenato con la sua quota di tempo, mese migliore e i tre record principali con la data; le frecce cambiano anno e «Condividi» esporta il riepilogo come testo.
+- Obiettivi settimanali di sessioni e minuti, con anello di progresso, confronto con la settimana scorsa e le ultime quattro settimane.
+- Sfida settimanale calcolata sulle ultime quattro settimane (per esempio +10% di minuti), con accetta o ignora, anello di progresso fino a domenica e storico delle sfide raggiunte o mancate.
+- Confronto tra due sessioni: minuti, serie e ripetizioni con la variazione, esercizi in comune e quelli presenti in una sola sessione.
 - Esportazione delle sessioni in un file di testo condivisibile.
 
 **Altro**
+- Integrazioni: da Impostazioni una schermata che collega **Apple Salute** in sola lettura (battito a riposo, variabilità cardiaca, sonno e allenamenti) e **Intervals.icu** con la chiave API personale (variabilità, battito a riposo, sonno, forma e fatica, con le attività di Strava e Garmin che Intervals importa), e calcola carico acuto e cronico, punteggio di recupero e la prossima seduta consigliata; Strava, Garmin, Whoop e Oura sono elencati con quello che darebbero e richiedono un accesso OAuth con l'app registrata sul loro sito, ma i loro dati arrivano già da Salute e da Intervals.
 - Sincronizzazione con il database privato di iCloud (SwiftData + CloudKit) con indicatore di stato nelle impostazioni.
 - Esporta e importa una scheda come file leggibile, con anteprima e riepilogo degli esercizi mancanti prima di confermare.
+- Backup completo su file: esercizi con GIF e video, schede personalizzate e storico in un unico file, con ripristino che aggiunge o sostituisce e salta i doppioni.
 - Promemoria settimanali come notifiche locali (giorni e orario).
+- Installazione sul telefono: [`Docs/Installazione.md`](Docs/Installazione.md) spiega il link di installazione e, in alternativa, il sideload del file IPA creato dalla build automatica su GitHub; ogni aggiornamento si installa sopra la versione precedente senza perdere i dati.
 - Interfaccia in italiano, nessun account, nessuna dipendenza esterna.
 
 ---

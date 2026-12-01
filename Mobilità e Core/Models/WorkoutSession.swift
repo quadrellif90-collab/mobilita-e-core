@@ -6,6 +6,13 @@
 import Foundation
 import SwiftData
 
+struct PainEntry: Codable, Identifiable, Hashable {
+    var district: MuscleDistrict
+    var level: Int
+
+    var id: String { district.rawValue }
+}
+
 struct SetLog: Codable, Hashable {
     var equipment: Equipment
     var weightKg: Double
@@ -87,9 +94,13 @@ final class WorkoutSession {
     var completedReps: Int = 0
     var skippedSteps: Int = 0
     var note: String = ""
+    var effort: Int = 0
+    var focusDistrictRaw: String = ""
+    var painData: Data = Data()
     var entriesData: Data = Data()
 
     init(
+        uid: UUID = UUID(),
         workoutID: UUID,
         workoutTitle: String,
         goal: TrainingGoal,
@@ -100,9 +111,12 @@ final class WorkoutSession {
         completedReps: Int,
         skippedSteps: Int,
         entries: [ExerciseLog],
-        note: String = ""
+        note: String = "",
+        effort: Int = 0,
+        focusDistrict: MuscleDistrict? = nil,
+        pain: [PainEntry] = []
     ) {
-        self.uid = UUID()
+        self.uid = uid
         self.workoutID = workoutID
         self.workoutTitle = workoutTitle
         self.goalRaw = goal.rawValue
@@ -113,11 +127,33 @@ final class WorkoutSession {
         self.completedReps = completedReps
         self.skippedSteps = skippedSteps
         self.note = note
+        self.effort = min(10, max(0, effort))
+        self.focusDistrictRaw = focusDistrict?.rawValue ?? ""
+        self.painData = (try? JSONEncoder().encode(pain)) ?? Data()
         self.entriesData = (try? JSONEncoder().encode(entries)) ?? Data()
     }
 
     var goal: TrainingGoal {
         TrainingGoal(rawValue: goalRaw) ?? .mobilita
+    }
+
+    var focusDistrict: MuscleDistrict? {
+        MuscleDistrict(rawValue: focusDistrictRaw)
+    }
+
+    /// Vero quando c'è almeno una nota, una valutazione o un distretto scelto.
+    var hasFeedback: Bool {
+        effort > 0 || focusDistrict != nil || !note.isEmpty
+    }
+
+    var painEntries: [PainEntry] {
+        get { (try? JSONDecoder().decode([PainEntry].self, from: painData)) ?? [] }
+        set { painData = (try? JSONEncoder().encode(newValue)) ?? Data() }
+    }
+
+    /// Vero quando la sessione ha almeno un distretto con fastidio.
+    var hasPain: Bool {
+        painEntries.contains { $0.level > 0 }
     }
 
     var entries: [ExerciseLog] {

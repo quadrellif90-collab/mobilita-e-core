@@ -184,3 +184,60 @@ struct FlowLayout: Layout {
         }
     }
 }
+
+
+/// Scala del fastidio 0–10, dagli stessi colori del diario del dolore.
+enum PainScale {
+    static func tint(for level: Int) -> Color {
+        switch level {
+        case 1...3: return Palette.green
+        case 4...6: return Palette.orange
+        case 7...10: return Palette.red
+        default: return Color.secondary
+        }
+    }
+
+    /// "3,2" con la virgola italiana.
+    static func text(_ value: Double) -> String {
+        String(format: "%.1f", value).replacingOccurrences(of: ".", with: ",")
+    }
+}
+
+
+
+/// Nessun risultato per una ricerca, con il comando per azzerarla.
+struct SearchEmptyState: View {
+    let query: String
+    let message: String
+    let onClear: () -> Void
+
+    var body: some View {
+        VStack(spacing: 12) {
+            Image(systemName: "magnifyingglass")
+                .font(.system(size: 40, weight: .light))
+                .foregroundStyle(Palette.accent.opacity(0.7))
+
+            Text("Nessun risultato per «\(query)»")
+                .font(.headline)
+                .multilineTextAlignment(.center)
+
+            Text(message)
+                .font(.subheadline)
+                .foregroundStyle(.secondary)
+                .multilineTextAlignment(.center)
+                .fixedSize(horizontal: false, vertical: true)
+
+            Button(action: onClear) {
+                Label("Togli la ricerca", systemImage: "xmark")
+                    .font(.subheadline.weight(.semibold))
+            }
+            .buttonStyle(.bordered)
+            .buttonBorderShape(.capsule)
+            .tint(Palette.accent)
+            .padding(.top, 2)
+        }
+        .frame(maxWidth: .infinity)
+        .padding(24)
+        .background(Palette.card, in: RoundedRectangle(cornerRadius: 22, style: .continuous))
+    }
+}

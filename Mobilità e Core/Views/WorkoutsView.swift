@@ -13,8 +13,14 @@ struct WorkoutsView: View {
     @Query(sort: \WorkoutSession.startedAt, order: .reverse) private var sessions: [WorkoutSession]
     @State private var activeSheet: ActiveSheet?
     @State private var sportFilter: Sport?
+    @State private var search = ""
     @State private var showImporter = false
     @State private var importError: String?
+    @State private var program: [Int: UUID] = [:]
+    @State private var startedWorkout: Workout?
+    @State private var startedDeload = false
+    @State private var deloadDismissed = false
+    @State private var showPlayer = false
 
     private struct ImportPayload: Identifiable {
         let data: Data
@@ -27,6 +33,9 @@ struct WorkoutsView: View {
         case newWorkout
         case edit(Workout)
         case freeSession
+        case intervalTimer
+        case breathing
+        case program
         case importWorkout(ImportPayload)
 
         var id: String {
@@ -35,6 +44,9 @@ struct WorkoutsView: View {
             case .newWorkout: return "new"
             case .edit(let workout): return "edit-\(workout.uid.uuidString)"
             case .freeSession: return "free"
+            case .intervalTimer: return "timer"
+            case .breathing: return "breath"
+            case .program: return "program"
             case .importWorkout(let payload): return "import-\(payload.id)"
             }
         }
@@ -51,14 +63,42 @@ struct WorkoutsView: View {
         }
     }
 
+    /// Testo cercato senza spazi ai lati.
+    private var query: String {
+        search.trimmingCharacters(in: .whitespacesAndNewlines)
+    }
+
+    /// Schede con il testo nel titolo oppure fra gli esercizi che contengono.
+    private var matchingWorkouts: [Workout] {
+        guard !query.isEmpty else { return sortedWorkouts }
+        return sortedWorkouts.filter { workout in
+            workout.title.localizedStandardContains(query)
+                || workout.blocks.contains { $0.name.localizedStandardContains(query) }
+        }
+    }
+
     private var customWorkouts: [Workout] {
-        sortedWorkouts.filter { !$0.isPreset }
+        matchingWorkouts.filter { !$0.isPreset }
     }
 
     private var presetWorkouts: [Workout] {
-        let presets = sortedWorkouts.filter { $0.isPreset }
+        let presets = matchingWorkouts.filter { $0.isPreset }
         guard let sportFilter else { return presets }
         return presets.filter { $0.sport == sportFilter }
+    }
+
+    private var todayWorkout: Workout? {
+        guard let uid = program[WeeklyProgram.todayIndex()] else { return nil }
+        return workouts.first { $0.uid == uid }
+    }
+
+    private var recoveryAdvice: RecoveryAdvice? {
+        RecoveryAdvisor.advice(sessions: sessions, workouts: workouts)
+    }
+
+    /// Vero nella settimana di scarico, finché l'avviso non viene rimandato.
+    private var isDeloadWeek: Bool {
+        !deloadDismissed && DeloadWeek.isDue(sessions: sessions)
     }
 
     private var presetSectionTitle: String {
@@ -95,8 +135,13 @@ struct WorkoutsView: View {
         NavigationStack {
             ScrollView {
                 VStack(alignment: .leading, spacing: 18) {
+                    deloadCard
+                    recoveryCard
                     header
+                    todayCard
                     freeSessionCard
+                    intervalTimerCard
+                    breathingCard
                     sportFilterRow
 
                     if sortedWorkouts.isEmpty {
@@ -104,6 +149,12 @@ struct WorkoutsView: View {
                             title: "Nessuna scheda",
                             message: "Le schede predefinite compaiono dopo il primo avvio dell'app.",
                             symbol: "square.stack.3d.up.slash"
+                        )
+                    } else if matchingWorkouts.isEmpty {
+                        SearchEmptyState(
+                            query: query,
+                            message: "Nessuna scheda ha questo testo nel titolo o fra gli esercizi. Prova con il nome di un esercizio, oppure togli la ricerca.",
+                            onClear: { search = "" }
                         )
                     } else {
                         if !customWorkouts.isEmpty {
@@ -126,7 +177,15 @@ struct WorkoutsView: View {
                 .padding(.bottom, 28)
             }
             .background(Palette.background)
+            .onAppear {
+                program = WeeklyProgram.load()
+            }
             .navigationTitle("Schede")
+            .searchable(
+                text: $search,
+                placement: .navigationBarDrawer(displayMode: .always),
+                prompt: "Cerca schede"
+            )
             .toolbar {
                 ToolbarItem(placement: .topBarLeading) {
                     Menu {
@@ -147,13 +206,24 @@ struct WorkoutsView: View {
                 }
                 ToolbarItem(placement: .topBarTrailing) {
                     Button {
+                        activeSheet = .program
+                    } label: {
+                        Image(systemName: "calendar")
+                    }
+                    .accessibilityLabel("Programma settimanale")
+                }
+                ToolbarItem(placement: .topBarTrailing) {
+                    Button {
                         activeSheet = .settings
                     } label: {
                         Image(systemName: "gearshape")
                     }
                 }
             }
-            .sheet(item: $activeSheet, onDismiss: { activeSheet = nil }) { sheet in
+            .sheet(item: $activeSheet, onDismiss: {
+                activeSheet = nil
+                program = WeeklyProgram.load()
+            }) { sheet in
                 switch sheet {
                 case .settings:
                     SettingsView()
@@ -163,8 +233,19 @@ struct WorkoutsView: View {
                     WorkoutEditorView(workout: workout)
                 case .freeSession:
                     FreeSessionView()
+                case .intervalTimer:
+                    IntervalTimerView()
+                case .breathing:
+                    BreathingView()
+                case .program:
+                    WeeklyProgramView()
                 case .importWorkout(let payload):
                     WorkoutImportView(data: payload.data, fileName: payload.fileName)
+                }
+            }
+            .fullScreenCover(isPresented: $showPlayer) {
+                if let startedWorkout {
+                    PlayerView(workout: startedWorkout, isDeload: startedDeload)
                 }
             }
             .fileImporter(
@@ -182,6 +263,188 @@ struct WorkoutsView: View {
             } message: {
                 Text(importError ?? "")
             }
+        }
+    }
+
+    @ViewBuilder
+    private var deloadCard: some View {
+        if isDeloadWeek, let workout = todayWorkout {
+            VStack(alignment: .leading, spacing: 12) {
+                HStack(spacing: 12) {
+                    IconBadge(symbol: "battery.25percent", tint: Palette.blue, size: 42)
+
+                    VStack(alignment: .leading, spacing: 2) {
+                        Text("SCARICO")
+                            .font(.caption.weight(.bold))
+                            .kerning(1.1)
+                            .foregroundStyle(Palette.blue)
+                        Text("Settimana di scarico")
+                            .font(.title3.bold())
+                            .fixedSize(horizontal: false, vertical: true)
+                    }
+
+                    Spacer(minLength: 0)
+                }
+
+                Text("È la quarta settimana del tuo ciclo: conviene alleggerire. Una serie in meno per ogni esercizio e recuperi tranquilli aiutano a smaltire la stanchezza e a tornare più forti la settimana dopo.")
+                    .font(.subheadline)
+                    .foregroundStyle(.secondary)
+                    .fixedSize(horizontal: false, vertical: true)
+
+                HStack(spacing: 10) {
+                    Button {
+                        startedWorkout = workout
+                        startedDeload = true
+                        showPlayer = true
+                    } label: {
+                        Label("Inizia leggero", systemImage: "play.fill")
+                            .font(.subheadline.weight(.semibold))
+                            .frame(maxWidth: .infinity)
+                    }
+                    .buttonStyle(.borderedProminent)
+                    .controlSize(.large)
+                    .buttonBorderShape(.capsule)
+                    .tint(Palette.blue)
+
+                    Button {
+                        DeloadWeek.postpone()
+                        withAnimation(.snappy) {
+                            deloadDismissed = true
+                        }
+                    } label: {
+                        Text("Rimanda")
+                            .font(.subheadline.weight(.semibold))
+                            .frame(maxWidth: .infinity)
+                    }
+                    .buttonStyle(.bordered)
+                    .controlSize(.large)
+                    .buttonBorderShape(.capsule)
+                    .tint(Palette.blue)
+                }
+                .padding(.top, 2)
+
+                Text("Oggi: \(workout.title) · circa \(workout.estimatedMinutes) min")
+                    .font(.caption)
+                    .foregroundStyle(.secondary)
+            }
+            .padding(18)
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .background(Palette.card, in: RoundedRectangle(cornerRadius: 22, style: .continuous))
+        }
+    }
+
+    @ViewBuilder
+    private var recoveryCard: some View {
+        if let advice = recoveryAdvice {
+            let tint = PainScale.tint(for: Int(advice.average.rounded()))
+            let sessionsText = advice.sessionCount == 1 ? "sessione" : "\(advice.sessionCount) sessioni"
+
+            VStack(alignment: .leading, spacing: 12) {
+                HStack(spacing: 12) {
+                    IconBadge(symbol: "shield.lefthalf.filled", tint: tint, size: 42)
+
+                    VStack(alignment: .leading, spacing: 2) {
+                        Text("RECUPERO")
+                            .font(.caption.weight(.bold))
+                            .kerning(1.1)
+                            .foregroundStyle(tint)
+                        Text("Oggi meglio recuperare")
+                            .font(.title3.bold())
+                            .fixedSize(horizontal: false, vertical: true)
+                    }
+
+                    Spacer(minLength: 0)
+                }
+
+                Text("Nelle ultime \(sessionsText) il fastidio su \(advice.district.title.lowercased()) è stato in media \(PainScale.text(advice.average)) su 10. Oggi meglio una seduta leggera: articolazioni libere e respiro, senza carico.")
+                    .font(.subheadline)
+                    .foregroundStyle(.secondary)
+                    .fixedSize(horizontal: false, vertical: true)
+
+                NavigationLink {
+                    WorkoutDetailView(workout: advice.workout)
+                } label: {
+                    HStack(spacing: 8) {
+                        Image(systemName: "play.fill")
+                            .font(.footnote.weight(.bold))
+                        Text(advice.workout.title)
+                            .font(.subheadline.weight(.semibold))
+                            .fixedSize(horizontal: false, vertical: true)
+                        Spacer(minLength: 6)
+                        Text("circa \(advice.workout.estimatedMinutes) min")
+                            .font(.caption)
+                    }
+                    .frame(maxWidth: .infinity)
+                }
+                .buttonStyle(.borderedProminent)
+                .controlSize(.large)
+                .buttonBorderShape(.capsule)
+                .tint(tint)
+                .padding(.top, 2)
+
+                Text("L'avviso sparisce quando il fastidio medio scende sotto 6.")
+                    .font(.caption)
+                    .foregroundStyle(.secondary)
+            }
+            .padding(18)
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .background(Palette.card, in: RoundedRectangle(cornerRadius: 22, style: .continuous))
+        }
+    }
+
+    @ViewBuilder
+    private var todayCard: some View {
+        if let workout = todayWorkout {
+            VStack(alignment: .leading, spacing: 14) {
+                HStack(spacing: 8) {
+                    Image(systemName: "calendar")
+                        .font(.caption.weight(.bold))
+
+                    Text("OGGI")
+                        .font(.caption.weight(.bold))
+                        .kerning(1.1)
+
+                    Spacer(minLength: 6)
+
+                    Text(Date().formatted(.dateTime.weekday(.wide).day().month(.abbreviated)))
+                        .font(.caption)
+                        .foregroundStyle(.secondary)
+                }
+                .foregroundStyle(Palette.accent)
+
+                HStack(spacing: 14) {
+                    IconBadge(symbol: workout.goal.symbol, tint: workout.goal.tint, size: 46)
+
+                    VStack(alignment: .leading, spacing: 3) {
+                        Text(workout.title)
+                            .font(.title3.bold())
+                            .fixedSize(horizontal: false, vertical: true)
+                        Text("\(workout.exerciseCount) esercizi · circa \(workout.estimatedMinutes) min")
+                            .font(.caption)
+                            .foregroundStyle(.secondary)
+                    }
+
+                    Spacer(minLength: 6)
+                }
+
+                Button {
+                    startedWorkout = workout
+                    startedDeload = false
+                    showPlayer = true
+                } label: {
+                    Label("Inizia", systemImage: "play.fill")
+                        .font(.headline)
+                        .frame(maxWidth: .infinity)
+                        .padding(.vertical, 4)
+                }
+                .buttonStyle(.borderedProminent)
+                .controlSize(.large)
+                .buttonBorderShape(.capsule)
+                .tint(workout.goal.tint)
+            }
+            .padding(18)
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .background(Palette.card, in: RoundedRectangle(cornerRadius: 22, style: .continuous))
         }
     }
 
@@ -242,6 +505,64 @@ struct WorkoutsView: View {
         .buttonStyle(.plain)
     }
 
+    private var intervalTimerCard: some View {
+        Button {
+            activeSheet = .intervalTimer
+        } label: {
+            HStack(spacing: 14) {
+                IconBadge(symbol: "timer", tint: Palette.accent, size: 44)
+
+                VStack(alignment: .leading, spacing: 3) {
+                    Text("Timer intervalli")
+                        .font(.subheadline.weight(.semibold))
+                        .foregroundStyle(.primary)
+                    Text("Lavoro e recupero a tempo, senza esercizi")
+                        .font(.caption)
+                        .foregroundStyle(.secondary)
+                        .multilineTextAlignment(.leading)
+                }
+
+                Spacer()
+
+                Image(systemName: "chevron.right")
+                    .font(.caption.weight(.semibold))
+                    .foregroundStyle(.tertiary)
+            }
+            .padding(16)
+            .background(Palette.card, in: RoundedRectangle(cornerRadius: 20, style: .continuous))
+        }
+        .buttonStyle(.plain)
+    }
+
+    private var breathingCard: some View {
+        Button {
+            activeSheet = .breathing
+        } label: {
+            HStack(spacing: 14) {
+                IconBadge(symbol: "lungs.fill", tint: Palette.teal, size: 44)
+
+                VStack(alignment: .leading, spacing: 3) {
+                    Text("Respiro guidato")
+                        .font(.subheadline.weight(.semibold))
+                        .foregroundStyle(.primary)
+                    Text("Box, rilassamento e coerenza a tempo")
+                        .font(.caption)
+                        .foregroundStyle(.secondary)
+                        .multilineTextAlignment(.leading)
+                }
+
+                Spacer()
+
+                Image(systemName: "chevron.right")
+                    .font(.caption.weight(.semibold))
+                    .foregroundStyle(.tertiary)
+            }
+            .padding(16)
+            .background(Palette.card, in: RoundedRectangle(cornerRadius: 20, style: .continuous))
+        }
+        .buttonStyle(.plain)
+    }
+
     private var sportFilterRow: some View {
         ScrollView(.horizontal, showsIndicators: false) {
             HStack(spacing: 8) {
@@ -273,7 +594,10 @@ struct WorkoutsView: View {
             focus: workout.focus,
             goal: workout.goal,
             isPreset: false,
-            blocks: workout.blocks
+            blocks: workout.blocks,
+            isCircuit: workout.isCircuit,
+            rounds: workout.rounds,
+            roundRestSeconds: workout.roundRestSeconds
         )
         modelContext.insert(copy)
         try? modelContext.save()

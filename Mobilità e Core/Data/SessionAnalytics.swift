@@ -160,3 +160,100 @@ enum SessionAnalytics {
         sessions.reduce(0) { $0 + $1.durationSeconds } / 60
     }
 }
+
+
+// MARK: - Progressi per esercizio
+
+/// Una volta in cui un esercizio è stato fatto in una sessione di storico.
+struct ExerciseAttempt: Hashable {
+    let date: Date
+    let sets: Int
+    let reps: Int
+    let seconds: Int
+
+    /// Ripetizioni, oppure secondi per gli esercizi a tempo.
+    var value: Int {
+        reps > 0 ? reps : seconds
+    }
+}
+
+/// Andamento di un esercizio: le ultime otto volte, il meglio, i totali e la variazione.
+struct ExerciseProgress {
+    let exerciseID: String
+    let isDuration: Bool
+    /// Dal più vecchio al più recente, al massimo otto.
+    let attempts: [ExerciseAttempt]
+    let best: Int
+    let totalReps: Int
+    let totalSeconds: Int
+    let totalSets: Int
+    /// Quante volte l'esercizio compare nello storico, anche oltre le otto mostrate.
+    let count: Int
+
+    /// "min" oppure "rip".
+    var unit: String {
+        isDuration ? "min" : "rip"
+    }
+
+    var bestText: String {
+        isDuration ? best.clockString : "\(best)"
+    }
+
+    var totalText: String {
+        isDuration ? totalSeconds.clockString : "\(totalReps)"
+    }
+
+    /// Differenza fra l'ultima volta e quella prima, in ripetizioni o secondi.
+    var change: Int? {
+        guard attempts.count >= 2, let last = attempts.last else { return nil }
+        return last.value - attempts[attempts.count - 2].value
+    }
+
+    var changeText: String {
+        guard let change else { return "—" }
+        if change == 0 { return "0" }
+        return "\(change > 0 ? "+" : "−")\(abs(change))"
+    }
+
+    /// "12 nov" dell'ultima volta.
+    var lastDateText: String? {
+        attempts.last?.date.formatted(.dateTime.day().month(.abbreviated))
+    }
+
+    var firstDateText: String? {
+        attempts.first?.date.formatted(.dateTime.day().month(.abbreviated))
+    }
+}
+
+extension SessionAnalytics {
+    /// Storico di un esercizio: le ultime otto volte, il meglio, i totali e la variazione.
+    static func progress(for exercise: Exercise, sessions: [WorkoutSession]) -> ExerciseProgress? {
+        var attempts: [ExerciseAttempt] = []
+
+        for session in sessions.sorted(by: { $0.startedAt < $1.startedAt }) {
+            for entry in session.entries where entry.exerciseID == exercise.uid {
+                attempts.append(
+                    ExerciseAttempt(
+                        date: session.startedAt,
+                        sets: entry.sets,
+                        reps: entry.reps,
+                        seconds: entry.seconds
+                    )
+                )
+            }
+        }
+
+        guard !attempts.isEmpty else { return nil }
+
+        return ExerciseProgress(
+            exerciseID: exercise.uid,
+            isDuration: exercise.mode == .durata,
+            attempts: Array(attempts.suffix(8)),
+            best: attempts.map(\.value).max() ?? 0,
+            totalReps: attempts.reduce(0) { $0 + $1.reps },
+            totalSeconds: attempts.reduce(0) { $0 + $1.seconds },
+            totalSets: attempts.reduce(0) { $0 + $1.sets },
+            count: attempts.count
+        )
+    }
+}

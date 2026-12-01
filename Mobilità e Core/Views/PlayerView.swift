@@ -16,10 +16,10 @@ struct PlayerView: View {
 
     @State private var player: WorkoutPlayer
     @State private var showExitDialog = false
-    @State private var didSave = false
+    @State private var savedSession: WorkoutSession?
 
-    init(workout: Workout) {
-        _player = State(initialValue: WorkoutPlayer(workout: workout))
+    init(workout: Workout, isDeload: Bool = false) {
+        _player = State(initialValue: WorkoutPlayer(workout: workout, deload: isDeload))
     }
 
     var body: some View {
@@ -27,8 +27,8 @@ struct PlayerView: View {
             Palette.background.ignoresSafeArea()
 
             if player.isFinished {
-                SessionSummaryView(player: player) {
-                    dismiss()
+                SessionSummaryView(player: player) { note, effort, district, pain in
+                    closeSummary(note: note, effort: effort, district: district, pain: pain)
                 }
             } else {
                 session
@@ -78,8 +78,19 @@ struct PlayerView: View {
                 VStack(spacing: 16) {
                     phaseChip
 
-                    if let exercise = mediaExercise, exercise.hasMedia {
-                        ExerciseMediaView(exercise: exercise, height: 150, showsBadge: false)
+                    if let exercise = mediaExercise {
+                        if exercise.hasMedia {
+                            ExerciseMediaView(exercise: exercise, height: 150, showsBadge: false)
+                        } else if let videoID = exercise.youtubeID {
+                            YouTubePlayerView(videoID: videoID, autoplay: true)
+                                .frame(height: 170)
+                                .frame(maxWidth: .infinity)
+                                .clipShape(RoundedRectangle(cornerRadius: 18, style: .continuous))
+                                .id(exercise.uid)
+                        } else if exercise.hasVideo {
+                            ExerciseVideoView(exercise: exercise, height: 170, autoplay: true)
+                                .id(exercise.uid)
+                        }
                     }
 
                     ring
@@ -131,6 +142,20 @@ struct PlayerView: View {
                     .foregroundStyle(player.goal.tint)
                     .frame(width: 38, height: 38)
                     .background(player.goal.tint.opacity(0.12), in: Circle())
+            }
+
+            if player.isDeload {
+                HStack(spacing: 6) {
+                    Image(systemName: "battery.25percent")
+                        .font(.caption2.weight(.bold))
+                    Text("Scarico · \(player.reducedSets) serie in meno")
+                        .font(.caption2.weight(.semibold))
+                        .monospacedDigit()
+                }
+                .foregroundStyle(Palette.accent)
+                .padding(.horizontal, 10)
+                .padding(.vertical, 5)
+                .background(Palette.accent.opacity(0.12), in: Capsule())
             }
 
             ProgressView(value: player.overallProgress)
@@ -294,10 +319,27 @@ struct PlayerView: View {
     }
 
     private func saveSession() {
-        guard !didSave else { return }
-        didSave = true
-        modelContext.insert(player.makeSession())
+        guard savedSession == nil else { return }
+
+        let session = player.makeSession()
+        modelContext.insert(session)
+        savedSession = session
         try? modelContext.save()
+    }
+
+    /// Chiude il riepilogo salvando la nota, la valutazione e il distretto scelti.
+    private func closeSummary(note: String, effort: Int, district: MuscleDistrict?, pain: [PainEntry]) {
+        saveSession()
+
+        if let session = savedSession {
+            session.note = note.trimmingCharacters(in: .whitespacesAndNewlines)
+            session.effort = min(10, max(0, effort))
+            session.focusDistrictRaw = district?.rawValue ?? ""
+            session.painEntries = pain.filter { $0.level > 0 }
+            try? modelContext.save()
+        }
+
+        dismiss()
     }
 
     // MARK: - Valori derivati
@@ -319,6 +361,11 @@ struct PlayerView: View {
 
     private var phaseLabel: String {
         guard let step = player.currentStep else { return "" }
+
+        if step.totalRounds > 1 {
+            return "GIRO \(step.roundIndex) DI \(step.totalRounds)"
+        }
+
         switch step.kind {
         case .countdown: return "PREPARATI"
         case .rest: return "RECUPERO"
@@ -385,7 +432,12 @@ struct PlayerView: View {
 
 struct SessionSummaryView: View {
     let player: WorkoutPlayer
-    let onClose: () -> Void
+    let onClose: (_ note: String, _ effort: Int, _ district: MuscleDistrict?, _ pain: [PainEntry]) -> Void
+
+    @State private var note = ""
+    @State private var effort = 0
+    @State private var district: MuscleDistrict?
+    @State private var pain: [PainEntry] = []
 
     var body: some View {
         ScrollView {
@@ -442,6 +494,9 @@ struct SessionSummaryView: View {
                     .background(Palette.card, in: RoundedRectangle(cornerRadius: 18, style: .continuous))
                 }
 
+                feedbackCard
+                painCard
+
                 Text("La sessione è nello storico con serie, ripetizioni e durata.")
                     .font(.footnote)
                     .foregroundStyle(.secondary)
@@ -453,7 +508,7 @@ struct SessionSummaryView: View {
         .background(Palette.background)
         .safeAreaInset(edge: .bottom) {
             Button {
-                onClose()
+                onClose(note, effort, district, pain)
             } label: {
                 Text("Chiudi")
                     .font(.headline)
@@ -468,6 +523,121 @@ struct SessionSummaryView: View {
             .padding(.bottom, 8)
             .padding(.top, 6)
             .background(.bar)
+        }
+    }
+
+    // MARK: - Note e sensazioni
+
+    private var feedbackCard: some View {
+        VStack(alignment: .leading, spacing: 14) {
+            HStack(spacing: 10) {
+                Image(systemName: "square.and.pencil")
+                    .font(.subheadline)
+                    .foregroundStyle(Palette.accent)
+                Text("Come è andata?")
+                    .font(.headline)
+                Spacer()
+                Text("facoltativo")
+                    .font(.caption2)
+                    .foregroundStyle(.secondary)
+            }
+
+            TextField("Scrivi come è andata", text: $note, axis: .vertical)
+                .font(.subheadline)
+                .lineLimit(2...5)
+                .padding(12)
+                .background(Palette.inset, in: RoundedRectangle(cornerRadius: 14, style: .continuous))
+
+            VStack(alignment: .leading, spacing: 9) {
+                HStack {
+                    Text("Sforzo percepito")
+                        .font(.subheadline.weight(.semibold))
+                    Spacer()
+                    Text(effort == 0 ? "nessuna valutazione" : "\(effort) di 10")
+                        .font(.caption)
+                        .foregroundStyle(.secondary)
+                        .monospacedDigit()
+                }
+
+                HStack(spacing: 5) {
+                    ForEach(1...10, id: \.self) { value in
+                        Button {
+                            effort = effort == value ? 0 : value
+                        } label: {
+                            Text("\(value)")
+                                .font(.caption.weight(.semibold))
+                                .foregroundStyle(effort >= value ? Color.white : Color.primary)
+                                .monospacedDigit()
+                                .frame(maxWidth: .infinity)
+                                .frame(height: 32)
+                                .background(
+                                    effort >= value ? Palette.accent : Palette.inset,
+                                    in: RoundedRectangle(cornerRadius: 8, style: .continuous)
+                                )
+                        }
+                        .buttonStyle(.plain)
+                        .accessibilityLabel("Sforzo \(value) di 10")
+                    }
+                }
+            }
+
+            districtPicker
+        }
+        .padding(18)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .background(Palette.card, in: RoundedRectangle(cornerRadius: 20, style: .continuous))
+        .padding(.top, 2)
+    }
+
+    private var painCard: some View {
+        VStack(alignment: .leading, spacing: 12) {
+            HStack(spacing: 10) {
+                Image(systemName: "bandage")
+                    .font(.subheadline)
+                    .foregroundStyle(Palette.rose)
+                Text("Diario del dolore")
+                    .font(.headline)
+                Spacer()
+                Text("facoltativo")
+                    .font(.caption2)
+                    .foregroundStyle(.secondary)
+            }
+
+            Text("Se hai sentito fastidio, segna quanto da 0 a 10.")
+                .font(.caption)
+                .foregroundStyle(.secondary)
+
+            PainEntryEditor(entries: $pain)
+        }
+        .padding(18)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .background(Palette.card, in: RoundedRectangle(cornerRadius: 20, style: .continuous))
+    }
+
+    private var districtPicker: some View {
+        Menu {
+            Button("Nessun distretto") { district = nil }
+            Divider()
+            ForEach(MuscleDistrict.allCases) { item in
+                Button(item.title) { district = item }
+            }
+        } label: {
+            VStack(alignment: .leading, spacing: 10) {
+                Text("Distretto che ha lavorato di più")
+                    .font(.subheadline.weight(.semibold))
+                    .foregroundStyle(.primary)
+
+                HStack(spacing: 6) {
+                    Text(district?.title ?? "Nessuno")
+                        .font(.subheadline.weight(.semibold))
+                    Image(systemName: "chevron.down")
+                        .font(.caption2.weight(.bold))
+                }
+                .foregroundStyle(Palette.accent)
+                .padding(.horizontal, 12)
+                .padding(.vertical, 7)
+                .background(Palette.accent.opacity(0.12), in: Capsule())
+            }
         }
     }
 }

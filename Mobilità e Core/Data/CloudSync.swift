@@ -11,7 +11,13 @@ enum CloudSync {
     static let containerIdentifier = "iCloud.com.organizationName.Mobilit--e-Core"
 
     static var schema: Schema {
-        Schema([Exercise.self, Workout.self, WorkoutSession.self])
+        Schema([
+            Exercise.self,
+            Workout.self,
+            WorkoutSession.self,
+            ProgressPhoto.self,
+            BodyMeasurement.self
+        ])
     }
 
     /// Contenitore con il database privato di CloudKit. Se CloudKit non è

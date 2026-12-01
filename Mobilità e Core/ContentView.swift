@@ -42,5 +42,14 @@ struct ContentView: View {
 
 #Preview {
     ContentView()
-        .modelContainer(for: [Exercise.self, Workout.self, WorkoutSession.self], inMemory: true)
+        .modelContainer(
+            for: [
+                Exercise.self,
+                Workout.self,
+                WorkoutSession.self,
+                ProgressPhoto.self,
+                BodyMeasurement.self
+            ],
+            inMemory: true
+        )
 }

@@ -13,11 +13,18 @@ struct StatisticsView: View {
     @Query(sort: \Exercise.name) private var exercises: [Exercise]
 
     @State private var metric: StatisticMetric = .minutes
-    @State private var exportFile: ExportFile?
+    @State private var activeSheet: ActiveSheet?
 
-    private struct ExportFile: Identifiable {
-        let url: URL
-        var id: String { url.absoluteString }
+    private enum ActiveSheet: Identifiable {
+        case export(URL)
+        case year
+
+        var id: String {
+            switch self {
+            case .export(let url): return "export-\(url.absoluteString)"
+            case .year: return "year"
+            }
+        }
     }
 
     private var weeks: [PeriodPoint] {
@@ -52,6 +59,7 @@ struct StatisticsView: View {
                 } else {
                     metricPicker
                     comparisonCard
+                    yearCard
                     chartCard(title: "Ultime 8 settimane", points: weeks)
                     chartCard(title: "Ultimi 6 mesi", points: months)
                     districtsCard
@@ -66,8 +74,13 @@ struct StatisticsView: View {
         .background(Palette.background)
         .navigationTitle("Statistiche")
         .navigationBarTitleDisplayMode(.inline)
-        .sheet(item: $exportFile) { file in
-            ShareSheet(items: [file.url])
+        .sheet(item: $activeSheet) { sheet in
+            switch sheet {
+            case .export(let url):
+                ShareSheet(items: [url])
+            case .year:
+                YearSummaryView()
+            }
         }
     }
 
@@ -123,6 +136,37 @@ struct StatisticsView: View {
         .padding(18)
         .frame(maxWidth: .infinity, alignment: .leading)
         .background(Palette.card, in: RoundedRectangle(cornerRadius: 20, style: .continuous))
+    }
+
+    // MARK: - Riepilogo dell'anno
+
+    private var yearCard: some View {
+        Button {
+            activeSheet = .year
+        } label: {
+            HStack(spacing: 14) {
+                IconBadge(symbol: "calendar", tint: Palette.accent, size: 44)
+
+                VStack(alignment: .leading, spacing: 2) {
+                    Text("Il tuo anno")
+                        .font(.subheadline.weight(.semibold))
+                        .foregroundStyle(.primary)
+                    Text("Sessioni, distretto e record dell'anno")
+                        .font(.caption)
+                        .foregroundStyle(.secondary)
+                        .multilineTextAlignment(.leading)
+                }
+
+                Spacer(minLength: 6)
+
+                Image(systemName: "chevron.right")
+                    .font(.caption.weight(.semibold))
+                    .foregroundStyle(.tertiary)
+            }
+            .padding(16)
+            .background(Palette.card, in: RoundedRectangle(cornerRadius: 20, style: .continuous))
+        }
+        .buttonStyle(.plain)
     }
 
     // MARK: - Grafici
@@ -285,7 +329,7 @@ struct StatisticsView: View {
 
         do {
             try data.write(to: url, options: .atomic)
-            exportFile = ExportFile(url: url)
+            activeSheet = .export(url)
         } catch {
             return
         }

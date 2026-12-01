@@ -13,6 +13,7 @@ struct LibraryView: View {
     @State private var search = ""
     @State private var category: ExerciseCategory?
     @State private var district: MuscleDistrict?
+    @State private var onlyFavorites = false
     @State private var activeSheet: ActiveSheet?
 
     private enum ActiveSheet: Identifiable {
@@ -33,23 +34,117 @@ struct LibraryView: View {
         var id: String { category.rawValue }
     }
 
+    /// Testo cercato senza spazi ai lati.
+    private var query: String {
+        search.trimmingCharacters(in: .whitespacesAndNewlines)
+    }
+
     private var filtered: [Exercise] {
         exercises.filter { exercise in
             let matchesCategory = category == nil || exercise.category == category
             let matchesDistrict = district == nil || exercise.district == district
-            let matchesSearch = search.isEmpty
-                || exercise.name.localizedCaseInsensitiveContains(search)
-                || exercise.instructions.localizedCaseInsensitiveContains(search)
-                || exercise.district.title.localizedCaseInsensitiveContains(search)
+            let matchesSearch = query.isEmpty
+                || exercise.name.localizedStandardContains(query)
+                || exercise.instructions.localizedStandardContains(query)
             return matchesCategory && matchesDistrict && matchesSearch
         }
     }
 
     private var groups: [CategoryGroup] {
         ExerciseCategory.allCases.compactMap { current in
-            let items = filtered.filter { $0.category == current }
+            let items = filtered.filter { $0.category == current && !$0.isFavorite }
             return items.isEmpty ? nil : CategoryGroup(category: current, items: items)
         }
+    }
+
+    private var favoriteGroup: [Exercise] {
+        filtered.filter { $0.isFavorite }
+    }
+
+    private var favoritesSection: some View {
+        VStack(alignment: .leading, spacing: 10) {
+            HStack(spacing: 8) {
+                Image(systemName: "star.fill")
+                    .font(.caption.weight(.bold))
+                Text("Preferiti")
+                    .font(.headline)
+                Spacer()
+                Text("\(favoriteGroup.count)")
+                    .font(.caption)
+                    .foregroundStyle(.secondary)
+            }
+            .foregroundStyle(Palette.amber)
+
+            VStack(spacing: 0) {
+                ForEach(Array(favoriteGroup.enumerated()), id: \.element.uid) { index, exercise in
+                    exerciseLink(exercise)
+
+                    if index < favoriteGroup.count - 1 {
+                        Divider()
+                            .padding(.leading, 56)
+                    }
+                }
+            }
+            .background(Palette.card, in: RoundedRectangle(cornerRadius: 20, style: .continuous))
+        }
+    }
+
+    private func exerciseLink(_ exercise: Exercise) -> some View {
+        HStack(spacing: 2) {
+            NavigationLink {
+                ExerciseDetailView(exercise: exercise)
+            } label: {
+                ExerciseRow(exercise: exercise)
+            }
+            .buttonStyle(.plain)
+
+            favoriteButton(exercise)
+        }
+        .padding(.trailing, 10)
+        .contextMenu {
+            Button {
+                toggleFavorite(exercise)
+            } label: {
+                Label(
+                    exercise.isFavorite ? "Rimuovi dai preferiti" : "Aggiungi ai preferiti",
+                    systemImage: exercise.isFavorite ? "star.slash" : "star"
+                )
+            }
+
+            if exercise.isCustom {
+                Button {
+                    activeSheet = .edit(exercise)
+                } label: {
+                    Label("Modifica", systemImage: "slider.horizontal.3")
+                }
+                Button(role: .destructive) {
+                    delete(exercise)
+                } label: {
+                    Label("Elimina", systemImage: "trash")
+                }
+            }
+        }
+    }
+
+    private func favoriteButton(_ exercise: Exercise) -> some View {
+        Button {
+            toggleFavorite(exercise)
+        } label: {
+            Image(systemName: exercise.isFavorite ? "star.fill" : "star")
+                .font(.system(size: 17, weight: .semibold))
+                .foregroundStyle(exercise.isFavorite ? Palette.amber : Color.secondary.opacity(0.4))
+                .frame(width: 38, height: 38)
+                .contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
+        .accessibilityLabel(exercise.isFavorite ? "Rimuovi dai preferiti" : "Aggiungi ai preferiti")
+    }
+
+    private func toggleFavorite(_ exercise: Exercise) {
+        withAnimation(.snappy) {
+            exercise.isFavorite.toggle()
+        }
+        try? modelContext.save()
     }
 
     var body: some View {
@@ -61,8 +156,12 @@ struct LibraryView: View {
 
                     ScrollView(.horizontal, showsIndicators: false) {
                         HStack(spacing: 8) {
-                            FilterChip(text: "Tutte", isSelected: category == nil) {
+                            FilterChip(text: "Tutte", isSelected: category == nil && !onlyFavorites) {
                                 category = nil
+                                onlyFavorites = false
+                            }
+                            FilterChip(text: "Preferiti", isSelected: onlyFavorites, tint: Palette.amber) {
+                                onlyFavorites.toggle()
                             }
                             ForEach(ExerciseCategory.allCases) { item in
                                 FilterChip(text: item.title, isSelected: category == item, tint: item.tint) {
@@ -76,12 +175,28 @@ struct LibraryView: View {
 
                     districtFilter
 
+                    if !favoriteGroup.isEmpty {
+                        favoritesSection
+                    }
+
                     if groups.isEmpty {
-                        EmptyStateView(
-                            title: "Nessun esercizio",
-                            message: "Prova a cambiare filtro o cerca un altro distretto.",
-                            symbol: "magnifyingglass"
-                        )
+                        if favoriteGroup.isEmpty {
+                            if query.isEmpty {
+                                EmptyStateView(
+                                    title: onlyFavorites ? "Nessun preferito" : "Nessun esercizio",
+                                    message: onlyFavorites
+                                        ? "Tocca la stella di un esercizio per ritrovarlo qui in cima."
+                                        : "Prova a cambiare filtro o cerca un altro distretto.",
+                                    symbol: onlyFavorites ? "star" : "magnifyingglass"
+                                )
+                            } else {
+                                SearchEmptyState(
+                                    query: query,
+                                    message: "Nessun esercizio ha questo testo nel nome o nelle istruzioni. Prova con un'altra parola, oppure togli i filtri.",
+                                    onClear: { search = "" }
+                                )
+                            }
+                        }
                     } else {
                         ForEach(groups) { group in
                             VStack(alignment: .leading, spacing: 10) {
@@ -99,26 +214,7 @@ struct LibraryView: View {
 
                                 VStack(spacing: 0) {
                                     ForEach(Array(group.items.enumerated()), id: \.element.uid) { index, exercise in
-                                        NavigationLink {
-                                            ExerciseDetailView(exercise: exercise)
-                                        } label: {
-                                            ExerciseRow(exercise: exercise)
-                                        }
-                                        .buttonStyle(.plain)
-                                        .contextMenu {
-                                            if exercise.isCustom {
-                                                Button {
-                                                    activeSheet = .edit(exercise)
-                                                } label: {
-                                                    Label("Modifica", systemImage: "slider.horizontal.3")
-                                                }
-                                                Button(role: .destructive) {
-                                                    delete(exercise)
-                                                } label: {
-                                                    Label("Elimina", systemImage: "trash")
-                                                }
-                                            }
-                                        }
+                                        exerciseLink(exercise)
 
                                         if index < group.items.count - 1 {
                                             Divider()
@@ -137,7 +233,11 @@ struct LibraryView: View {
             }
             .background(Palette.background)
             .navigationTitle("Libreria")
-            .searchable(text: $search, prompt: "Cerca esercizi")
+            .searchable(
+                text: $search,
+                placement: .navigationBarDrawer(displayMode: .always),
+                prompt: "Cerca esercizi"
+            )
             .toolbar {
                 ToolbarItem(placement: .topBarTrailing) {
                     Button {

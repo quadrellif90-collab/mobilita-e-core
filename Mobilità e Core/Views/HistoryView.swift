@@ -58,9 +58,39 @@ struct HistoryView: View {
 
                     Section {
                         NavigationLink {
+                            WeeklyGoalsView()
+                        } label: {
+                            goalsLink
+                        }
+
+                        NavigationLink {
                             SessionCalendarView()
                         } label: {
                             calendarLink
+                        }
+
+                        NavigationLink {
+                            SessionComparisonView()
+                        } label: {
+                            comparisonLink
+                        }
+
+                        NavigationLink {
+                            PainDiaryView()
+                        } label: {
+                            painDiaryLink
+                        }
+
+                        NavigationLink {
+                            ProgressPhotosView()
+                        } label: {
+                            photosLink
+                        }
+
+                        NavigationLink {
+                            BodyMeasurementsView()
+                        } label: {
+                            measurementsLink
                         }
 
                         NavigationLink {
@@ -137,6 +167,81 @@ struct HistoryView: View {
         .padding(18)
         .frame(maxWidth: .infinity, alignment: .leading)
         .background(Palette.card, in: RoundedRectangle(cornerRadius: 22, style: .continuous))
+    }
+
+    private var photosLink: some View {
+        HStack(spacing: 14) {
+            IconBadge(symbol: "photo.on.rectangle", tint: Palette.purple, size: 40)
+            VStack(alignment: .leading, spacing: 2) {
+                Text("Foto dei progressi")
+                    .font(.subheadline.weight(.semibold))
+                Text("Davanti e di lato, mese per mese")
+                    .font(.caption)
+                    .foregroundStyle(.secondary)
+            }
+            Spacer()
+        }
+        .padding(.vertical, 4)
+    }
+
+    private var measurementsLink: some View {
+        HStack(spacing: 14) {
+            IconBadge(symbol: "ruler", tint: Palette.blue, size: 40)
+            VStack(alignment: .leading, spacing: 2) {
+                Text("Misure del corpo")
+                    .font(.subheadline.weight(.semibold))
+                Text("Peso e circonferenze, mese per mese")
+                    .font(.caption)
+                    .foregroundStyle(.secondary)
+            }
+            Spacer()
+        }
+        .padding(.vertical, 4)
+    }
+
+    private var painDiaryLink: some View {
+        HStack(spacing: 14) {
+            IconBadge(symbol: "bandage", tint: Palette.rose, size: 40)
+            VStack(alignment: .leading, spacing: 2) {
+                Text("Diario del dolore")
+                    .font(.subheadline.weight(.semibold))
+                Text("Fastidio per distretto nelle ultime settimane")
+                    .font(.caption)
+                    .foregroundStyle(.secondary)
+            }
+            Spacer()
+        }
+        .padding(.vertical, 4)
+    }
+
+    private var comparisonLink: some View {
+        HStack(spacing: 14) {
+            IconBadge(symbol: "arrow.left.arrow.right", tint: Palette.indigo, size: 40)
+            VStack(alignment: .leading, spacing: 2) {
+                Text("Confronto")
+                    .font(.subheadline.weight(.semibold))
+                Text("Due sessioni affiancate, esercizio per esercizio")
+                    .font(.caption)
+                    .foregroundStyle(.secondary)
+            }
+            Spacer()
+        }
+        .padding(.vertical, 4)
+    }
+
+    private var goalsLink: some View {
+        HStack(spacing: 14) {
+            IconBadge(symbol: "target", tint: Palette.teal, size: 40)
+            VStack(alignment: .leading, spacing: 2) {
+                Text("Obiettivi")
+                    .font(.subheadline.weight(.semibold))
+                Text("Sessioni e minuti che vuoi fare ogni settimana")
+                    .font(.caption)
+                    .foregroundStyle(.secondary)
+            }
+            Spacer()
+        }
+        .padding(.vertical, 4)
     }
 
     private var calendarLink: some View {
