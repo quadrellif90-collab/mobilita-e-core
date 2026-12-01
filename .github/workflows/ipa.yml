@@ -65,7 +65,7 @@ jobs:
         run: |
           VER=$(/usr/libexec/PlistBuddy -c 'Print :CFBundleVersion' "Payload/Mobilità e Core.app/Info.plist")
           TAG="ipa-build-$VER"
-          gh release view "$TAG" >/dev/null 2>&1 && gh release delete "$TAG" --yes --cleanup-tag
+          if gh release view "$TAG" >/dev/null 2>&1; then gh release delete "$TAG" --yes --cleanup-tag; fi
           gh release create "$TAG" "MobilitaECore.ipa" \
             --title "Mobilità e Core · build $VER" \
             --notes "IPA senza firma, aggiornato alla build $VER: aprilo in SideStore, AltStore o Sideloadly e firmalo con il tuo Apple ID."
