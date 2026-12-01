@@ -24,7 +24,7 @@
 		</dict>
 	</array>
 	<key>CFBundleVersion</key>
-	<string>4</string>
+	<string>5</string>
 	<key>NSCameraUsageDescription</key>
 	<string>Serve per scattare le foto dei progressi, davanti e di lato.</string>
 	<key>NSHealthShareUsageDescription</key>
