@@ -3,10 +3,13 @@
 //  Mobilità e Core
 //
 
+import SwiftData
 import SwiftUI
 
 struct SettingsView: View {
     @Environment(\.dismiss) private var dismiss
+
+    @Query private var workouts: [Workout]
 
     @AppStorage("playerSound") private var sound = true
     @AppStorage("playerHaptics") private var haptics = true
@@ -16,9 +19,39 @@ struct SettingsView: View {
     @AppStorage("reminderHour") private var reminderHour = 18
     @AppStorage("reminderMinute") private var reminderMinute = 30
     @AppStorage("ownedEquipmentMask") private var ownedEquipment = OwnedEquipment.allMask
+    @AppStorage("programReminderEnabled") private var programReminder = false
+    @AppStorage("programReminderHour") private var programReminderHour = 18
+    @AppStorage("programReminderMinute") private var programReminderMinute = 30
 
     @State private var showReminders = false
     @State private var showBackup = false
+
+    /// L'orario scelto per il promemoria dei giorni di allenamento.
+    private var programReminderTime: Binding<Date> {
+        Binding(
+            get: {
+                var components = DateComponents()
+                components.hour = programReminderHour
+                components.minute = programReminderMinute
+                return Calendar.current.date(from: components) ?? Date()
+            },
+            set: { date in
+                let components = Calendar.current.dateComponents([.hour, .minute], from: date)
+                programReminderHour = components.hour ?? 18
+                programReminderMinute = components.minute ?? 30
+            }
+        )
+    }
+
+    private var programReminderTimeText: String {
+        String(format: "%02d:%02d", programReminderHour, programReminderMinute)
+    }
+
+    /// Riscrive gli avvisi con le schede del programma.
+    private func updateProgramReminders() {
+        let program = WeeklyProgram.load()
+        Task { await ProgramReminders.schedule(workouts: workouts, program: program) }
+    }
 
     /// Accende o spegne un attrezzo fra quelli che hai.
     private func binding(for equipment: Equipment) -> Binding<Bool> {
@@ -180,6 +213,18 @@ struct SettingsView: View {
                     }
                 }
 
+                Section {
+                    Toggle("Promemoria della scheda del giorno", isOn: $programReminder)
+
+                    if programReminder {
+                        DatePicker("Orario", selection: programReminderTime, displayedComponents: .hourAndMinute)
+                    }
+                } header: {
+                    Text("Giorni di allenamento")
+                } footer: {
+                    Text("Un avviso alle \(programReminderTimeText) nei giorni del programma, con la scheda del giorno («Oggi: Core solido · 28 min»); nei giorni di riposo non arriva niente.")
+                }
+
                 Section("Backup") {
                     Button {
                         showBackup = true
@@ -271,6 +316,21 @@ struct SettingsView: View {
             }
             .navigationTitle("Impostazioni")
             .navigationBarTitleDisplayMode(.inline)
+            .onAppear {
+                updateProgramReminders()
+            }
+            .onChange(of: programReminder) { _, _ in
+                updateProgramReminders()
+            }
+            .onChange(of: programReminderHour) { _, _ in
+                updateProgramReminders()
+            }
+            .onChange(of: programReminderMinute) { _, _ in
+                updateProgramReminders()
+            }
+            .onChange(of: workouts.count) { _, _ in
+                updateProgramReminders()
+            }
             .sheet(isPresented: $showReminders) {
                 ReminderView()
             }

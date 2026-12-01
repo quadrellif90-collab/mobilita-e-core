@@ -37,6 +37,15 @@ struct ExerciseDetailView: View {
         .navigationTitle("Esercizio")
         .navigationBarTitleDisplayMode(.inline)
         .toolbar {
+            ToolbarItem(placement: .topBarLeading) {
+                NavigationLink {
+                    ExerciseComparisonView(initialFirst: exercise)
+                } label: {
+                    Image(systemName: "arrow.left.and.right")
+                }
+                .accessibilityLabel("Confronta con un altro esercizio")
+            }
+
             if exercise.isCustom {
                 ToolbarItem(placement: .topBarTrailing) {
                     Menu {

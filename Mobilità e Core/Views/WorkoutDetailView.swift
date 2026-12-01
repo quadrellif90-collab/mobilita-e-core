@@ -12,6 +12,7 @@ struct WorkoutDetailView: View {
     @Environment(\.modelContext) private var modelContext
     @Query(sort: \Exercise.name) private var exercises: [Exercise]
     @State private var showPlayer = false
+    @State private var warmupWorkout: Workout?
     @State private var activeSheet: ActiveSheet?
     @State private var exportURL: URL?
     @AppStorage("ownedEquipmentMask") private var ownedEquipment = OwnedEquipment.allMask
@@ -34,6 +35,7 @@ struct WorkoutDetailView: View {
         ScrollView {
             VStack(alignment: .leading, spacing: 22) {
                 headerCard
+                warmupCard
 
                 ForEach(Phase.allCases) { phase in
                     let blocks = workout.blocks.filter { $0.phase == phase }
@@ -86,7 +88,11 @@ struct WorkoutDetailView: View {
         }
         .safeAreaInset(edge: .bottom) { startBar }
         .fullScreenCover(isPresented: $showPlayer) {
-            PlayerView(workout: workout)
+            if let warmupWorkout {
+                PlayerView(workout: warmupWorkout)
+            } else {
+                PlayerView(workout: workout)
+            }
         }
         .sheet(item: $activeSheet, onDismiss: { activeSheet = nil }) { sheet in
             switch sheet {
@@ -210,9 +216,99 @@ struct WorkoutDetailView: View {
         .contentShape(Rectangle())
     }
 
+    // MARK: - Riscaldamento
+
+    private var warmupSuggestion: WarmupPlanner.Suggestion {
+        WarmupPlanner.suggestion(for: workout, exercises: exercises)
+    }
+
+    @ViewBuilder
+    private var warmupCard: some View {
+        let suggestion = warmupSuggestion
+
+        if suggestion.isAvailable {
+            VStack(alignment: .leading, spacing: 12) {
+                HStack(spacing: 8) {
+                    Text("Riscaldamento")
+                        .font(.headline)
+                    Spacer(minLength: 6)
+                    Text("prima della scheda")
+                        .font(.caption)
+                        .foregroundStyle(.secondary)
+                }
+
+                VStack(spacing: 0) {
+                    ForEach(Array(suggestion.exercises.enumerated()), id: \.offset) { index, exercise in
+                        HStack(spacing: 12) {
+                            IconBadge(symbol: exercise.symbol, tint: Palette.orange, size: 36)
+
+                            VStack(alignment: .leading, spacing: 2) {
+                                Text(exercise.name)
+                                    .font(.subheadline.weight(.semibold))
+                                    .lineLimit(1)
+                                Text("1 serie · \(max(20, exercise.defaultSeconds)) s")
+                                    .font(.caption)
+                                    .foregroundStyle(.secondary)
+                                    .monospacedDigit()
+                            }
+
+                            Spacer(minLength: 0)
+                        }
+                        .padding(.vertical, 8)
+
+                        if index < suggestion.exercises.count - 1 {
+                            Divider()
+                                .padding(.leading, 48)
+                        }
+                    }
+                }
+
+                Button {
+                    startWarmup(suggestion)
+                } label: {
+                    Label("Riscaldati prima", systemImage: "figure.flexibility")
+                        .font(.headline)
+                        .frame(maxWidth: .infinity)
+                        .padding(.vertical, 4)
+                }
+                .buttonStyle(.borderedProminent)
+                .controlSize(.large)
+                .buttonBorderShape(.capsule)
+                .tint(Palette.orange)
+
+                Text("Il riscaldamento non entra nella scheda: puoi anche iniziare senza, dal pulsante in basso.")
+                    .font(.footnote)
+                    .foregroundStyle(.secondary)
+                    .fixedSize(horizontal: false, vertical: true)
+            }
+            .padding(18)
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .background(Palette.card, in: RoundedRectangle(cornerRadius: 20, style: .continuous))
+        }
+    }
+
+    private func startWarmup(_ suggestion: WarmupPlanner.Suggestion) {
+        let warmup = Workout(
+            title: workout.title,
+            subtitle: workout.subtitle,
+            focus: workout.focus,
+            goal: workout.goal,
+            isPreset: false,
+            blocks: suggestion.blocks + workout.blocks,
+            sport: workout.sport,
+            isCircuit: workout.isCircuit,
+            rounds: workout.rounds,
+            roundRestSeconds: workout.roundRestSeconds
+        )
+
+        warmupWorkout = warmup
+        showPlayer = true
+    }
+
     private var startBar: some View {
         VStack(spacing: 8) {
             Button {
+                warmupWorkout = nil
                 showPlayer = true
             } label: {
                 Label("Inizia allenamento", systemImage: "play.fill")

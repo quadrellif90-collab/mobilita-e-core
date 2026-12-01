@@ -6,6 +6,11 @@
 	objectVersion = 77;
 	objects = {
 
+/* Begin PBXBuildFile section */
+		3677CBE064671079214AB0D7 /* Scheda di oggi.appex in Embed App Extensions */ = {isa = PBXBuildFile; fileRef = 4EF55F2F9A2025EF328FFDAD /* Scheda di oggi.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		EEF5B633D83D4F43D26080FC /* Scheda di oggi.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5C158B96EFD25EEED3037CB4 /* Scheda di oggi.swift */; };
+/* End PBXBuildFile section */
+
 /* Begin PBXContainerItemProxy section */
 		0A0000000000000000000021 /* PBXContainerItemProxy */ = {
 			isa = PBXContainerItemProxy;
@@ -21,13 +26,38 @@
 			remoteGlobalIDString = 0A0000000000000000000006;
 			remoteInfo = "Mobilità e Core";
 		};
+		AF2D949814E47AD72CA13523 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 0A0000000000000000000001 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 79C37D2281E1B0FA2F77202E;
+			remoteInfo = "Scheda di oggi";
+		};
 /* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		5F2AECE1ECF131BB6B2C112C /* Embed App Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+				3677CBE064671079214AB0D7 /* Scheda di oggi.appex in Embed App Extensions */,
+			);
+			name = "Embed App Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
 
 /* Begin PBXFileReference section */
 		0A0000000000000000000003 /* Mobilità e Core.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "Mobilità e Core.app"; sourceTree = BUILT_PRODUCTS_DIR; };
 		0A0000000000000000000023 /* Mobilità e CoreTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = "Mobilità e CoreTests.xctest"; sourceTree = BUILT_PRODUCTS_DIR; };
 		0A0000000000000000000033 /* Mobilità e CoreUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = "Mobilità e CoreUITests.xctest"; sourceTree = BUILT_PRODUCTS_DIR; };
+		112D943D237A3E934D9B56C2 /* Info.plist */ = {isa = PBXFileReference; explicitFileType = text.plist; lastKnownFileType = text.plist.xml; name = Info.plist; path = Info.plist; sourceTree = "<group>"; };
+		4EF55F2F9A2025EF328FFDAD /* Scheda di oggi.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; name = "Scheda di oggi.appex"; path = "Scheda di oggi.appex"; sourceTree = BUILT_PRODUCTS_DIR; };
+		5C158B96EFD25EEED3037CB4 /* Scheda di oggi.swift */ = {isa = PBXFileReference; explicitFileType = sourcecode.swift; lastKnownFileType = sourcecode.swift; name = "Scheda di oggi.swift"; path = "Scheda di oggi.swift"; sourceTree = "<group>"; };
 		6337F354E48C8E3764E38192 /* Mobilità e Core.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; name = "Mobilità e Core.entitlements"; path = "Mobilità e Core/Mobilità e Core.entitlements"; sourceTree = "<group>"; };
+		8C6E97E1531B5330BD7ACEB2 /* Scheda di oggi.entitlements */ = {isa = PBXFileReference; explicitFileType = text.plist.entitlements; lastKnownFileType = text.plist.entitlements; name = "Scheda di oggi.entitlements"; path = "Scheda di oggi.entitlements"; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
@@ -83,6 +113,13 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		9EE406C349A77529E65D340B /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
@@ -94,6 +131,7 @@
 				0A0000000000000000000035 /* Mobilità e CoreUITests */,
 				0A0000000000000000000004 /* Products */,
 				6337F354E48C8E3764E38192 /* Mobilità e Core.entitlements */,
+				6BA99F18C6EF7C6F323193D7 /* Scheda di oggi */,
 			);
 			sourceTree = "<group>";
 		};
@@ -103,8 +141,20 @@
 				0A0000000000000000000003 /* Mobilità e Core.app */,
 				0A0000000000000000000023 /* Mobilità e CoreTests.xctest */,
 				0A0000000000000000000033 /* Mobilità e CoreUITests.xctest */,
+				4EF55F2F9A2025EF328FFDAD /* Scheda di oggi.appex */,
 			);
 			name = Products;
+			sourceTree = "<group>";
+		};
+		6BA99F18C6EF7C6F323193D7 /* Scheda di oggi */ = {
+			isa = PBXGroup;
+			children = (
+				5C158B96EFD25EEED3037CB4 /* Scheda di oggi.swift */,
+				112D943D237A3E934D9B56C2 /* Info.plist */,
+				8C6E97E1531B5330BD7ACEB2 /* Scheda di oggi.entitlements */,
+			);
+			name = "Scheda di oggi";
+			path = "Scheda di oggi";
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
@@ -117,10 +167,12 @@
 				0A0000000000000000000007 /* Sources */,
 				0A0000000000000000000008 /* Frameworks */,
 				0A0000000000000000000009 /* Resources */,
+				5F2AECE1ECF131BB6B2C112C /* Embed App Extensions */,
 			);
 			buildRules = (
 			);
 			dependencies = (
+				D21607EB9699DC7AAE285686 /* PBXTargetDependency */,
 			);
 			fileSystemSynchronizedGroups = (
 				0A0000000000000000000005 /* Mobilità e Core */,
@@ -178,6 +230,25 @@
 			productReference = 0A0000000000000000000033 /* Mobilità e CoreUITests.xctest */;
 			productType = "com.apple.product-type.bundle.ui-testing";
 		};
+		79C37D2281E1B0FA2F77202E /* Scheda di oggi */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 6D0E9CD7767D457FEA2E2528 /* Build configuration list for PBXNativeTarget "Scheda di oggi" */;
+			buildPhases = (
+				D989A1BB965B57BBA1160418 /* Sources */,
+				9EE406C349A77529E65D340B /* Frameworks */,
+				4B9CA8EE50C2F99C543EFCBF /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = "Scheda di oggi";
+			packageProductDependencies = (
+			);
+			productName = "Scheda di oggi";
+			productReference = 4EF55F2F9A2025EF328FFDAD /* Scheda di oggi.appex */;
+			productType = "com.apple.product-type.app-extension";
+		};
 /* End PBXNativeTarget section */
 
 /* Begin PBXProject section */
@@ -218,6 +289,7 @@
 				0A0000000000000000000006 /* Mobilità e Core */,
 				0A0000000000000000000026 /* Mobilità e CoreTests */,
 				0A0000000000000000000036 /* Mobilità e CoreUITests */,
+				79C37D2281E1B0FA2F77202E /* Scheda di oggi */,
 			);
 		};
 /* End PBXProject section */
@@ -238,6 +310,13 @@
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 		0A0000000000000000000039 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		4B9CA8EE50C2F99C543EFCBF /* Resources */ = {
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
@@ -268,6 +347,14 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		D989A1BB965B57BBA1160418 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				EEF5B633D83D4F43D26080FC /* Scheda di oggi.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXSourcesBuildPhase section */
 
 /* Begin PBXTargetDependency section */
@@ -280,6 +367,12 @@
 			isa = PBXTargetDependency;
 			target = 0A0000000000000000000006 /* Mobilità e Core */;
 			targetProxy = 0A0000000000000000000031 /* PBXContainerItemProxy */;
+		};
+		D21607EB9699DC7AAE285686 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			name = "Scheda di oggi";
+			target = 79C37D2281E1B0FA2F77202E /* Scheda di oggi */;
+			targetProxy = AF2D949814E47AD72CA13523 /* PBXContainerItemProxy */;
 		};
 /* End PBXTargetDependency section */
 
@@ -541,6 +634,66 @@
 			};
 			name = Release;
 		};
+		32B7E8F28EC9453AFAA9E7A5 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				APPLICATION_EXTENSION_API_ONLY = YES;
+				CODE_SIGN_ENTITLEMENTS = "Scheda di oggi/Scheda di oggi.entitlements";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_LANGUAGE = en;
+				EXECUTABLE_NAME = "$(PRODUCT_NAME)";
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = "Scheda di oggi/Info.plist";
+				IPHONEOS_DEPLOYMENT_TARGET = 26.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = "com.organizationName.Mobilit--e-Core.schedadioggi";
+				PRODUCT_BUNDLE_PACKAGE_TYPE = "XPC!";
+				PRODUCT_MODULE_NAME = Scheda_di_oggi;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SKIP_INSTALL = YES;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		9E7D704520C98849B02A6529 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				APPLICATION_EXTENSION_API_ONLY = YES;
+				CODE_SIGN_ENTITLEMENTS = "Scheda di oggi/Scheda di oggi.entitlements";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_LANGUAGE = en;
+				EXECUTABLE_NAME = "$(PRODUCT_NAME)";
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = "Scheda di oggi/Info.plist";
+				IPHONEOS_DEPLOYMENT_TARGET = 26.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = "com.organizationName.Mobilit--e-Core.schedadioggi";
+				PRODUCT_BUNDLE_PACKAGE_TYPE = "XPC!";
+				PRODUCT_MODULE_NAME = Scheda_di_oggi;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SKIP_INSTALL = YES;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
@@ -576,6 +729,15 @@
 			buildConfigurations = (
 				0A000000000000000000003F /* Debug */,
 				0A0000000000000000000040 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		6D0E9CD7767D457FEA2E2528 /* Build configuration list for PBXNativeTarget "Scheda di oggi" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				9E7D704520C98849B02A6529 /* Debug */,
+				32B7E8F28EC9453AFAA9E7A5 /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;

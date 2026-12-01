@@ -48,6 +48,14 @@ struct RecordsView: View {
         .navigationTitle("I tuoi record")
         .navigationBarTitleDisplayMode(.inline)
         .toolbar {
+            ToolbarItem(placement: .topBarLeading) {
+                NavigationLink {
+                    ExerciseComparisonView()
+                } label: {
+                    Image(systemName: "arrow.left.and.right")
+                }
+                .accessibilityLabel("Confronta esercizi")
+            }
             ToolbarItem(placement: .topBarTrailing) {
                 Menu {
                     Button("Tutti i distretti") { district = nil }

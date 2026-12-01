@@ -18,11 +18,15 @@ struct StatisticsView: View {
     private enum ActiveSheet: Identifiable {
         case export(URL)
         case year
+        case report
+        case months
 
         var id: String {
             switch self {
             case .export(let url): return "export-\(url.absoluteString)"
             case .year: return "year"
+            case .report: return "report"
+            case .months: return "months"
             }
         }
     }
@@ -43,6 +47,10 @@ struct StatisticsView: View {
         TrainingStatistics.goalStats(sessions: sessions)
     }
 
+    private var equipmentSummary: EquipmentSummary {
+        EquipmentStats.summary(from: sessions)
+    }
+
     private var comparison: (current: Int, previous: Int) {
         TrainingStatistics.comparison(sessions: sessions, metric: metric)
     }
@@ -59,11 +67,14 @@ struct StatisticsView: View {
                 } else {
                     metricPicker
                     comparisonCard
+                    reportCard
+                    monthsComparisonCard
                     yearCard
                     chartCard(title: "Ultime 8 settimane", points: weeks)
                     chartCard(title: "Ultimi 6 mesi", points: months)
                     districtsCard
                     goalsCard
+                    equipmentCard
                     exportCard
                 }
             }
@@ -80,6 +91,10 @@ struct StatisticsView: View {
                 ShareSheet(items: [url])
             case .year:
                 YearSummaryView()
+            case .report:
+                MonthlyReportView()
+            case .months:
+                MonthComparisonView()
             }
         }
     }
@@ -136,6 +151,68 @@ struct StatisticsView: View {
         .padding(18)
         .frame(maxWidth: .infinity, alignment: .leading)
         .background(Palette.card, in: RoundedRectangle(cornerRadius: 20, style: .continuous))
+    }
+
+    // MARK: - Confronto tra mesi
+
+    private var monthsComparisonCard: some View {
+        Button {
+            activeSheet = .months
+        } label: {
+            HStack(spacing: 14) {
+                IconBadge(symbol: "calendar.badge.clock", tint: Palette.indigo, size: 44)
+
+                VStack(alignment: .leading, spacing: 2) {
+                    Text("Confronta due mesi")
+                        .font(.subheadline.weight(.semibold))
+                        .foregroundStyle(.primary)
+                    Text("Totali affiancati e esercizi in crescita")
+                        .font(.caption)
+                        .foregroundStyle(.secondary)
+                        .multilineTextAlignment(.leading)
+                }
+
+                Spacer(minLength: 6)
+
+                Image(systemName: "chevron.right")
+                    .font(.caption.weight(.semibold))
+                    .foregroundStyle(.tertiary)
+            }
+            .padding(16)
+            .background(Palette.card, in: RoundedRectangle(cornerRadius: 20, style: .continuous))
+        }
+        .buttonStyle(.plain)
+    }
+
+    // MARK: - Report del mese
+
+    private var reportCard: some View {
+        Button {
+            activeSheet = .report
+        } label: {
+            HStack(spacing: 14) {
+                IconBadge(symbol: "chart.bar.doc.horizontal", tint: Palette.accent, size: 44)
+
+                VStack(alignment: .leading, spacing: 2) {
+                    Text("Report del mese")
+                        .font(.subheadline.weight(.semibold))
+                        .foregroundStyle(.primary)
+                    Text("Riepilogo, confronto e PDF del mese")
+                        .font(.caption)
+                        .foregroundStyle(.secondary)
+                        .multilineTextAlignment(.leading)
+                }
+
+                Spacer(minLength: 6)
+
+                Image(systemName: "chevron.right")
+                    .font(.caption.weight(.semibold))
+                    .foregroundStyle(.tertiary)
+            }
+            .padding(16)
+            .background(Palette.card, in: RoundedRectangle(cornerRadius: 20, style: .continuous))
+        }
+        .buttonStyle(.plain)
     }
 
     // MARK: - Riepilogo dell'anno
@@ -254,6 +331,61 @@ struct StatisticsView: View {
                             fraction: total > 0 ? Double(stat.minutes) / Double(total) : 0,
                             tint: stat.goal.tint
                         )
+                    }
+                }
+            }
+        }
+        .padding(18)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .background(Palette.card, in: RoundedRectangle(cornerRadius: 20, style: .continuous))
+    }
+
+    // MARK: - Attrezzo
+
+    private var equipmentCard: some View {
+        let summary = equipmentSummary
+        let total = summary.stats.reduce(0) { $0 + $1.seconds }
+
+        return VStack(alignment: .leading, spacing: 12) {
+            Text("Attrezzo")
+                .font(.headline)
+
+            if summary.stats.isEmpty {
+                Text("Il tempo per attrezzo compare dopo le prime serie completate.")
+                    .font(.footnote)
+                    .foregroundStyle(.secondary)
+                    .fixedSize(horizontal: false, vertical: true)
+            } else {
+                VStack(spacing: 12) {
+                    ForEach(summary.stats) { stat in
+                        barRow(
+                            title: stat.equipment.title,
+                            valueText: stat.seconds.clockString,
+                            fraction: total > 0 ? Double(stat.seconds) / Double(total) : 0,
+                            tint: Palette.accent
+                        )
+                    }
+                }
+
+                if let weight = summary.bestWeightKg {
+                    Divider()
+
+                    HStack(spacing: 8) {
+                        Image(systemName: Equipment.manubri.symbol)
+                            .font(.footnote)
+                            .foregroundStyle(Palette.accent)
+
+                        Text("Meglio con i manubri: \(BlockPlan.formattedWeight(weight)) kg")
+                            .font(.subheadline.weight(.semibold))
+                            .monospacedDigit()
+
+                        Spacer(minLength: 6)
+
+                        if let date = summary.bestWeightDate {
+                            Text(date.formatted(.dateTime.day().month(.abbreviated)))
+                                .font(.caption)
+                                .foregroundStyle(.secondary)
+                        }
                     }
                 }
             }

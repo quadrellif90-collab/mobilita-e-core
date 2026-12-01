@@ -150,6 +150,7 @@ struct WorkoutsView: View {
                     recoveryCard
                     header
                     todayCard
+                    weekOverviewCard
                     freeSessionCard
                     intervalTimerCard
                     breathingCard
@@ -200,6 +201,11 @@ struct WorkoutsView: View {
             .background(Palette.background)
             .onAppear {
                 program = WeeklyProgram.load()
+                TodayWidgetStore.update(workouts: workouts, program: program, sessions: sessions)
+                Task { await ProgramReminders.schedule(workouts: workouts, program: program) }
+            }
+            .onReceive(NotificationCenter.default.publisher(for: .openTodayWorkout)) { _ in
+                openToday()
             }
             .navigationTitle("Schede")
             .searchable(
@@ -244,6 +250,8 @@ struct WorkoutsView: View {
             .sheet(item: $activeSheet, onDismiss: {
                 activeSheet = nil
                 program = WeeklyProgram.load()
+                TodayWidgetStore.update(workouts: workouts, program: program, sessions: sessions)
+                Task { await ProgramReminders.schedule(workouts: workouts, program: program) }
             }) { sheet in
                 switch sheet {
                 case .settings:
@@ -505,6 +513,35 @@ struct WorkoutsView: View {
         }
     }
 
+    private var weekOverviewCard: some View {
+        NavigationLink {
+            WeekOverviewView()
+        } label: {
+            HStack(spacing: 14) {
+                IconBadge(symbol: "calendar", tint: Palette.indigo, size: 44)
+
+                VStack(alignment: .leading, spacing: 3) {
+                    Text("La settimana")
+                        .font(.subheadline.weight(.semibold))
+                        .foregroundStyle(.primary)
+                    Text("Sette giorni, schede e minuti")
+                        .font(.caption)
+                        .foregroundStyle(.secondary)
+                        .multilineTextAlignment(.leading)
+                }
+
+                Spacer()
+
+                Image(systemName: "chevron.right")
+                    .font(.caption.weight(.semibold))
+                    .foregroundStyle(.tertiary)
+            }
+            .padding(16)
+            .background(Palette.card, in: RoundedRectangle(cornerRadius: 20, style: .continuous))
+        }
+        .buttonStyle(.plain)
+    }
+
     private var freeSessionCard: some View {
         Button {
             activeSheet = .freeSession
@@ -645,6 +682,17 @@ struct WorkoutsView: View {
             workout.isFavorite.toggle()
         }
         try? modelContext.save()
+    }
+
+    /// Apre il player sulla scheda di oggi, come dal tocco sul widget.
+    private func openToday() {
+        program = WeeklyProgram.load()
+
+        guard let workout = todayWorkout else { return }
+
+        startedWorkout = workout
+        startedDeload = isDeloadWeek
+        showPlayer = true
     }
 
     private func duplicate(_ workout: Workout) {

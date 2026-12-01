@@ -19,7 +19,10 @@ Nata per chi vuole un lavoro fatto bene sul movimento — non massa — con atte
 - Timer a intervalli: lavoro, recupero e giri senza esercizi, con lo stesso player (beep, vibrazione, schermo acceso) e la sessione «Timer intervalli» nello storico.
 - Respiro guidato: schemi 4-4-4-4, 4-7-8 e 6-6 con cerchio che si allarga e si stringe, vibrazione a ogni cambio di fase e sessione «Respiro» nello storico.
 - Programma settimanale: una scheda per ogni giorno della settimana, con riposo possibile; la scheda di oggi compare in cima a Schede con «Inizia».
+- La settimana in un colpo d'occhio: da Schede una schermata «La settimana» con i sette giorni, la scheda di ognuno con serie e recupero, i minuti e il totale della settimana; oggi è segnato, il riposo è scritto, le settimane si passano con le frecce e toccando un giorno si apre la scheda o si cambia l'assegnazione.
+- Widget della scheda di oggi: dalla schermata Home di iOS, nelle dimensioni medie, mostra il nome della scheda di oggi con i minuti e «Tocca per aprire il player»; se oggi è riposo mostra «Oggi riposo» con il prossimo giorno allenato, e nella settimana di scarico lo segna.
 - Ripeti una sessione dallo storico: stessi esercizi, parametri, attrezzi e recuperi, senza salvare nessuna scheda.
+- Riscaldamento prima della scheda: nel dettaglio una card propone due esercizi di mobilità sui distretti della scheda, con una serie e la loro durata; «Riscaldati prima» li esegue nel player con beep e recuperi e poi la scheda, senza aggiungerli alla scheda e senza entrare nel file esportato.
 - Settimana di scarico: ogni quarta settimana dalla prima sessione salvata, in cima a Schede compare la card «Settimana di scarico» con «Inizia leggero», che avvia la scheda di oggi con una serie in meno per ogni esercizio, e «Rimanda», che sposta l'avviso alla settimana dopo; nel player una riga «Scarico · N serie in meno» resta in cima per tutta la sessione.
 
 **Contenuti**
@@ -44,7 +47,11 @@ Nata per chi vuole un lavoro fatto bene sul movimento — non massa — con atte
 - Calendario mensile dei giorni allenati con totali del mese.
 - Record personali per esercizio: meglio, serie completate, tempo totale, ultima esecuzione.
 - Progressi per esercizio: nel dettaglio di un esercizio il grafico delle ultime otto volte, con ripetizioni o secondi per volta, il meglio, il totale e la variazione rispetto alla volta precedente, letti dallo storico.
+- Confronta due esercizi: da Record o dal dettaglio di un esercizio una schermata «Confronta» con due esercizi scelti dalle pillole in alto, il meglio e i totali di serie e ripetizioni affiancati, le ultime otto volte in un grafico con due barre per volta, le volte in cui è stato fatto uno solo e «Condividi» che esporta il confronto come testo.
 - Statistiche con grafici settimanali e mensili di minuti, serie e ripetizioni, tempo per distretto, ripartizione per obiettivo e confronto tra settimane.
+- Statistiche per attrezzo: tempo per corpo libero, elastici e manubri letto dagli attrezzi segnati nelle serie, con il peso migliore con i manubri degli ultimi tre mesi e la data; a pari tempo conta l'attrezzo usato più di recente.
+- Report del mese: dalle Statistiche una schermata «Report» con sessioni, minuti e serie del mese, il confronto con il mese prima, il distretto più allenato con la sua quota e l'elenco delle sessioni per giorno; «Condividi» crea un PDF impaginato con riepilogo, grafico dei minuti a settimana, tabella delle sessioni e note sulle sensazioni.
+- Confronta due mesi: dalle Statistiche due mesi scelti con le pillole in alto, sessioni, minuti, serie, ripetizioni e minuti a sessione affiancati con la variazione in frecce colorate, i tre esercizi cresciuti di più e «Condividi» che esporta il confronto come testo.
 - Riepilogo dell'anno «Il tuo anno»: sessioni, ore di movimento, ripetizioni, serie e giorni attivi, distretto più allenato con la sua quota di tempo, mese migliore e i tre record principali con la data; le frecce cambiano anno e «Condividi» esporta il riepilogo come testo.
 - Obiettivi settimanali di sessioni e minuti, con anello di progresso, confronto con la settimana scorsa e le ultime quattro settimane.
 - Sfida settimanale calcolata sulle ultime quattro settimane (per esempio +10% di minuti), con accetta o ignora, anello di progresso fino a domenica e storico delle sfide raggiunte o mancate.
@@ -57,6 +64,7 @@ Nata per chi vuole un lavoro fatto bene sul movimento — non massa — con atte
 - Esporta e importa una scheda come file leggibile, con anteprima e riepilogo degli esercizi mancanti prima di confermare.
 - Backup completo su file: esercizi con GIF e video, schede personalizzate e storico in un unico file, con ripristino che aggiunge o sostituisce e salta i doppioni.
 - Promemoria settimanali come notifiche locali (giorni e orario).
+- Promemoria dei giorni di allenamento: nelle impostazioni un interruttore e l'orario; nei giorni del programma arriva un avviso locale con la scheda del giorno («Oggi: Core solido · 28 min»), nei giorni di riposo no, e gli avvisi si aggiornano quando cambia il programma.
 - Installazione sul telefono: [`Docs/Installazione.md`](Docs/Installazione.md) spiega il link di installazione e, in alternativa, il sideload del file IPA creato dalla build automatica su GitHub; ogni aggiornamento si installa sopra la versione precedente senza perdere i dati.
 - Interfaccia in italiano, nessun account, nessuna dipendenza esterna.
 

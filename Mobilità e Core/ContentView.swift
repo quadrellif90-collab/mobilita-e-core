@@ -27,6 +27,10 @@ struct ContentView: View {
                 }
         }
         .tint(Palette.accent)
+        .onOpenURL { url in
+            guard url.scheme?.lowercased() == TodayWidgetStore.urlScheme else { return }
+            NotificationCenter.default.post(name: .openTodayWorkout, object: nil)
+        }
         .onAppear {
             guard !didBootstrap else { return }
             didBootstrap = true
