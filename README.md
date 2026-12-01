@@ -65,7 +65,7 @@ Nata per chi vuole un lavoro fatto bene sul movimento — non massa — con atte
 - Backup completo su file: esercizi con GIF e video, schede personalizzate e storico in un unico file, con ripristino che aggiunge o sostituisce e salta i doppioni.
 - Promemoria settimanali come notifiche locali (giorni e orario).
 - Promemoria dei giorni di allenamento: nelle impostazioni un interruttore e l'orario; nei giorni del programma arriva un avviso locale con la scheda del giorno («Oggi: Core solido · 28 min»), nei giorni di riposo no, e gli avvisi si aggiornano quando cambia il programma.
-- Installazione sul telefono: [`Docs/Installazione.md`](Docs/Installazione.md) spiega il link di installazione e, in alternativa, il sideload del file IPA creato dalla build automatica su GitHub; ogni aggiornamento si installa sopra la versione precedente senza perdere i dati.
+- Installazione sul telefono: [`Docs/Installazione.md`](Docs/Installazione.md) spiega il link di installazione e, in alternativa, il sideload dell'IPA allegato alle release `ipa-build-…` dal workflow GitHub (oppure scaricato dall'artefatto); ogni aggiornamento si installa sopra la versione precedente senza perdere i dati.
 - Interfaccia in italiano, nessun account, nessuna dipendenza esterna.
 
 ---

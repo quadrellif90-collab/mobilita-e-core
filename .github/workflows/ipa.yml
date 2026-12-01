@@ -5,14 +5,26 @@ on:
   push:
     branches: [main]
 
+# Un solo tentativo per volta: se arriva un altro push mentre la build è in coda,
+# il tentativo vecchio viene annullato e resta in attesa solo il più recente.
+concurrency:
+  group: ipa-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: write
+
 jobs:
   ipa:
     runs-on: macos-26
+    timeout-minutes: 90
     steps:
       - uses: actions/checkout@v4
 
       - name: Versioni di Xcode disponibili
-        run: ls /Applications | grep -i xcode || true
+        run: |
+          ls /Applications | grep -i xcode || true
+          xcodebuild -version || true
 
       - name: Compila per iPhone, senza firma
         run: |
@@ -30,15 +42,30 @@ jobs:
             EXPANDED_CODE_SIGN_IDENTITY="" \
             build
 
-      - name: Crea l'IPA da firmare con Sideloadly o AltStore
+      - name: Crea l'IPA da firmare con SideStore, Sideloadly o AltStore
         run: |
           mkdir -p Payload
           ditto "build/Build/Products/Release-iphoneos/Mobilità e Core.app" "Payload/Mobilità e Core.app"
           ditto -c -k --sequesterRsrc --keepParent Payload "MobilitaECore.ipa"
           ls -lh "MobilitaECore.ipa"
+          /usr/libexec/PlistBuddy -c 'Print :CFBundleVersion' "Payload/Mobilità e Core.app/Info.plist" || true
 
       - uses: actions/upload-artifact@v4
         with:
           name: MobilitaECore
           path: MobilitaECore.ipa
           retention-days: 30
+
+      # Copia del file nella Release: dall'iPhone l'IPA si scarica direttamente,
+      # senza scompattare l'artefatto e senza i 30 giorni di scadenza.
+      - name: Allega l'IPA alla Release
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          VER=$(/usr/libexec/PlistBuddy -c 'Print :CFBundleVersion' "Payload/Mobilità e Core.app/Info.plist")
+          TAG="ipa-build-$VER"
+          gh release view "$TAG" >/dev/null 2>&1 && gh release delete "$TAG" --yes --cleanup-tag
+          gh release create "$TAG" "MobilitaECore.ipa" \
+            --title "Mobilità e Core · build $VER" \
+            --notes "IPA senza firma, aggiornato alla build $VER: aprilo in SideStore, AltStore o Sideloadly e firmalo con il tuo Apple ID."
