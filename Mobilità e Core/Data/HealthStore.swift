@@ -15,6 +15,7 @@ struct HealthMetrics {
     var hrv: Double?
     var sleepHours: Double?
     var workoutMinutes: Double?
+    var bodyMassKg: Double?
     var updatedAt: Date?
 
     var hasData: Bool {
@@ -56,6 +57,9 @@ final class HealthStore {
         }
         if let sleep = HKObjectType.categoryType(forIdentifier: .sleepAnalysis) {
             types.insert(sleep)
+        }
+        if let weight = HKQuantityType.quantityType(forIdentifier: .bodyMass) {
+            types.insert(weight)
         }
         types.insert(HKObjectType.workoutType())
 
@@ -115,6 +119,10 @@ final class HealthStore {
         )
         reading.sleepHours = await sleepHours()
         reading.workoutMinutes = await workoutMinutes()
+        reading.bodyMassKg = await latestQuantity(
+            .bodyMass,
+            unit: HKUnit.gramUnit(with: .kilo)
+        )
         reading.updatedAt = Date()
 
         metrics = reading

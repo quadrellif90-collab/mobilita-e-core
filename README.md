@@ -116,7 +116,7 @@ Vuoi compilarlo da te? Apri `Mobilità e Core.xcodeproj` in Xcode, scegli un sim
 
 ### Altro
 
-- Integrazioni: **Apple Salute** in lettura (battito a riposo, variabilità, sonno e allenamenti) e in scrittura (ogni sessione entra in Salute come allenamento, il respiro guidato come minuti di consapevolezza), e **Intervals.icu** con la chiave API personale.
+- Integrazioni: **Apple Salute** in lettura (battito a riposo, variabilità, sonno, allenamenti e peso) e in scrittura (ogni sessione entra in Salute come allenamento, il respiro guidato come minuti di consapevolezza), e **Intervals.icu** con la chiave API personale.
 - Primo avvio: cinque passi (obiettivo, esperienza, giorni e minuti, attrezzi, distretti da proteggere, Apple Salute) che salvano il profilo e compongono la prima settimana; «Salta» lascia i valori di partenza e «Rivedi il primo avvio», in Impostazioni → Persona, riapre i passi senza toccare la settimana.
 - Aggiornamento: l'app legge una volta al giorno l'ultima release dal repository pubblico e, se c'è una build più nuova, la segnala in fondo a Schede e in Impostazioni → Informazioni con il link per scaricare l'IPA.
 - Azioni rapide: tenendo premuta l'icona si aprono **Scheda di oggi**, **Allenamento libero**, **Timer intervalli** e **Respiro guidato**, anche ad app chiusa; Impostazioni → Documentazione raccoglie note delle build, installazione, repository e segnalazione di un problema.
@@ -252,6 +252,7 @@ Per installare su un dispositivo reale serve abilitare iCloud per l'App ID:
 - Widget piccolo: aggiungi «Scheda di oggi» in misura piccola; deve mostrare scheda, minuti e «Avvia», e il tocco deve aprire il player.
 - CSV: da Statistiche → «Esporta CSV» deve comparire il foglio di condivisione con un file `.csv` che inizia con `Data;Scheda;…`.
 - Traguardi: in «Il tuo anno» (da Statistiche) la card deve mostrare i dieci obiettivi e sbloccare «La prima volta» dopo la prima sessione.
+- Peso: con il peso registrato in Salute, apri Profilo e usa «Usa il peso di Salute»: il campo Peso deve aggiornarsi.
 - Profilo: metti «Ginocchia» fra i distretti da proteggere e genera la settimana: gli esercizi su quel distretto non devono comparire (tranne la mobilità), e i giorni devono partire dai valori del profilo.
 - Avvia una scheda: countdown, serie, recuperi, pausa, salto, riepilogo e voce nello Storico.
 - Cerca la dimostrazione online di un esercizio e salvala: deve comparire nel player.

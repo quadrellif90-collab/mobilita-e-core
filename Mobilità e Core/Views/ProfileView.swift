@@ -147,6 +147,18 @@ struct ProfileView: View {
                 row("Variabilità", hrvText)
                 row("Sonno", sleepText)
                 row("Allenamenti", workoutsText)
+
+                if let weight = healthMetrics.bodyMassKg, abs(weight - profile.weightKg) >= 0.1 {
+                    Button {
+                        profile.weightKg = weight
+                    } label: {
+                        Label(
+                            "Usa il peso di Salute: \(BlockPlan.formattedWeight(weight)) kg",
+                            systemImage: "scalemass"
+                        )
+                        .font(.subheadline.weight(.semibold))
+                    }
+                }
             }
 
             if !health.isAvailable {

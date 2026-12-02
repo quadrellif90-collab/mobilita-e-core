@@ -4,6 +4,16 @@ Il workflow `.github/workflows/ipa.yml` prende da qui la sezione della build che
 pubblicando e la usa come note della release. Se la sezione di quella build non c'è,
 usa il messaggio dell'ultimo commit.
 
+## Build 44
+
+### Il peso da Apple Salute
+
+- L'app legge anche il **peso** da Apple Salute: nel Profilo, se il valore è
+  diverso da quello scritto, compare «Usa il peso di Salute: 72,5 kg» e con un
+  tocco aggiorna il profilo.
+- Il peso non entra nel calcolo del recupero: serve al profilo e ai consigli,
+  e resta modificabile a mano.
+
 ## Build 43
 
 ### I traguardi
