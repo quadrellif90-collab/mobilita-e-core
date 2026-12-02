@@ -4,6 +4,21 @@ Il workflow `.github/workflows/ipa.yml` prende da qui la sezione della build che
 pubblicando e la usa come note della release. Se la sezione di quella build non c'è,
 usa il messaggio dell'ultimo commit.
 
+## Build 23
+
+### Si installa da iOS 17 in su
+
+- L'app ora ha come minimo iOS 17 invece di iOS 26: si installa anche su un
+  telefono che non ha ancora iOS 26, e su iOS 26 funziona come prima.
+
+## Build 22
+
+### IPA per il sideload
+
+- L'IPA delle release non chiede più iCloud, Apple Salute né App Group: un Apple ID
+  gratuito la firma e la installa. I dati restano sul telefono, la sincronizzazione
+  non c'è e il widget mostra il segnaposto.
+
 ## Build 20
 
 ### Dimostrazioni online

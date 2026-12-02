@@ -18,6 +18,8 @@ Per aggiornare: ogni nuova versione ha un nuovo link; aprendolo si installa sopr
 
 Serve un computer (Mac o Windows) e il tuo Apple ID. La firma avviene sul computer, mai qui in chat.
 
+Serve **iOS 17 o successivo**: l'app non si installa su un telefono più vecchio.
+
 ### Ottenere il file .ipa
 
 - Dal repository su GitHub: **Releases** → l'ultima `ipa-build-…` → `MobilitaECore.ipa`, il file si scarica direttamente in File. In alternativa la scheda **Actions** → **IPA**: quando la build è verde, l'artefatto **MobilitaECore** contiene lo stesso `.ipa` dentro uno zip da scompatare.

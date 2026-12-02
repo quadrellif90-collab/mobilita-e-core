@@ -7,7 +7,7 @@
 
 <p align="center">
   <img alt="Piattaforme" src="https://img.shields.io/badge/piattaforme-iPhone%20%C2%B7%20iPad-0f766e?style=flat-square">
-  <img alt="iOS" src="https://img.shields.io/badge/iOS-26-111827?style=flat-square">
+  <img alt="iOS" src="https://img.shields.io/badge/iOS-17%2B-111827?style=flat-square">
   <img alt="Nessun account" src="https://img.shields.io/badge/account-nessuno-0f766e?style=flat-square">
   <img alt="Solo sul telefono" src="https://img.shields.io/badge/dati-solo%20sul%20telefono-0f766e?style=flat-square">
   <img alt="Licenza" src="https://img.shields.io/badge/licenza-tutti%20i%20diritti%20riservati-b91c1c?style=flat-square">
@@ -200,7 +200,7 @@ Per installare su un dispositivo reale serve abilitare iCloud per l'App ID:
 
 ## Sviluppo
 
-**Requisiti**: Xcode 26 o successivo (SDK iOS 26), iPhone o iPad con iOS 26, nessuna libreria di terze parti (SwiftUI, SwiftData, CloudKit, Swift Charts, PhotosUI, UserNotifications, WidgetKit, ActivityKit, HealthKit, App Intents).
+**Requisiti**: Xcode 26 o successivo (SDK iOS 26), iPhone o iPad con iOS 17 o successivo, nessuna libreria di terze parti (SwiftUI, SwiftData, CloudKit, Swift Charts, PhotosUI, UserNotifications, WidgetKit, ActivityKit, HealthKit, App Intents).
 
 **Build dell'IPA**: il workflow [`.github/workflows/ipa.yml`](.github/workflows/ipa.yml) compila per iPhone senza firma, crea `MobilitaECore.ipa`, lo allega alla release `ipa-build-…` con le note del file [`CHANGELOG.md`](CHANGELOG.md) e lo lascia anche come artefatto. Parte da solo a ogni push su `main` o a mano da **Actions → IPA → Run workflow**.
 
