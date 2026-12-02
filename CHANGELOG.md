@@ -4,6 +4,16 @@ Il workflow `.github/workflows/ipa.yml` prende da qui la sezione della build che
 pubblicando e la usa come note della release. Se la sezione di quella build non c'è,
 usa il messaggio dell'ultimo commit.
 
+## Build 41
+
+### Il widget piccolo
+
+- Il widget «Scheda di oggi» arriva anche nella misura **piccola**: nome della
+  scheda, minuti e un pulsante «Avvia», con il tocco che apre il player come
+  nelle altre misure.
+- Nei giorni di riposo mostra «Riposo» e il prossimo allenamento; se il
+  programma è vuoto dice di aprire l'app e assegnare una scheda.
+
 ## Build 40
 
 ### La sessione da condividere

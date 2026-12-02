@@ -68,6 +68,8 @@ struct Scheda_di_oggiEntryView: View {
             circular
         case .accessoryRectangular:
             rectangular
+        case .systemSmall:
+            small
         default:
             medium
         }
@@ -150,6 +152,64 @@ struct Scheda_di_oggiEntryView: View {
         .widgetURL(URL(string: "mobilitacore://today"))
     }
 
+    /// Il widget piccolo: la scheda di oggi, i minuti e «Avvia».
+    private var small: some View {
+        VStack(alignment: .leading, spacing: 5) {
+            HStack(spacing: 5) {
+                Text("OGGI")
+                    .font(.caption2.weight(.bold))
+                    .kerning(1)
+                    .foregroundStyle(widgetTint)
+
+                Spacer(minLength: 0)
+
+                if entry.isDeload {
+                    Text("SCARICO")
+                        .font(.system(size: 8, weight: .bold))
+                        .foregroundStyle(widgetTint)
+                }
+            }
+
+            if !entry.hasData {
+                Text("Scheda di oggi")
+                    .font(.headline)
+                Text("Apri l'app e assegna una scheda.")
+                    .font(.caption2)
+                    .foregroundStyle(.secondary)
+            } else if entry.isRest {
+                Text("Riposo")
+                    .font(.title3.bold())
+                Text(entry.nextDay.isEmpty ? "Nessuna scheda in programma" : "Prossimo: \(entry.nextDay)")
+                    .font(.caption2)
+                    .foregroundStyle(.secondary)
+                    .lineLimit(2)
+            } else {
+                Text(entry.title)
+                    .font(.headline)
+                    .lineLimit(2)
+                    .minimumScaleFactor(0.8)
+
+                Text("\(entry.minutes) min")
+                    .font(.caption2)
+                    .foregroundStyle(.secondary)
+
+                Spacer(minLength: 0)
+
+                Text("Avvia")
+                    .font(.caption.weight(.semibold))
+                    .foregroundStyle(.white)
+                    .frame(maxWidth: .infinity)
+                    .padding(.vertical, 5)
+                    .background(widgetTint, in: Capsule())
+            }
+        }
+        .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .leading)
+        .widgetURL(URL(string: "mobilitacore://today"))
+        .containerBackground(for: .widget) {
+            Color(uiColor: .secondarySystemGroupedBackground)
+        }
+    }
+
     /// Il widget medio della schermata Home.
     private var medium: some View {
         VStack(alignment: .leading, spacing: 8) {
@@ -228,7 +288,7 @@ struct Scheda_di_oggiWidget: Widget {
         }
         .configurationDisplayName("Scheda di oggi")
         .description("La scheda di oggi del programma settimanale, con i minuti e il riposo.")
-        .supportedFamilies([.systemMedium, .accessoryInline, .accessoryCircular, .accessoryRectangular])
+        .supportedFamilies([.systemSmall, .systemMedium, .accessoryInline, .accessoryCircular, .accessoryRectangular])
     }
 }
 

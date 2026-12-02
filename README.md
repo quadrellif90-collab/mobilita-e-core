@@ -74,7 +74,7 @@ Vuoi compilarlo da te? Apri `Mobilità e Core.xcodeproj` in Xcode, scegli un sim
 - Piano di quattro settimane: dal generatore si sceglie «Quattro settimane»; il volume sale nelle prime tre e la quarta è di scarico, «Salva il piano» mette tutte le schede nelle tue e la card in Schede fa passare alla settimana dopo, che diventa programma, widget e promemoria.
 - Settimana più leggera: in «La settimana», «Alleggerisci i giorni che restano» copia le schede da oggi in avanti con una serie in meno e «leggera» nel titolo, senza toccare le originali.
 - Applica alla settimana: dal dettaglio dell'esercizio, il consiglio di «La prossima volta» si scrive nelle schede della settimana con un tocco: serie, ripetizioni o secondi e recupero.
-- Widget della scheda di oggi: dalla schermata Home nelle dimensioni medie, e dalla schermata di blocco in linea, in cerchio e in riquadro.
+- Widget della scheda di oggi: dalla schermata Home nelle misure piccola e media, e dalla schermata di blocco in linea, in cerchio e in riquadro.
 - Avvio rapido: dalla schermata di blocco e da Siri o dai comandi rapidi si apre il player sulla scheda del giorno.
 - Ripeti una sessione: stessi esercizi, parametri, attrezzi e recuperi, senza salvare nessuna scheda.
 - Riscaldamento prima della scheda: due esercizi di mobilità sui distretti della scheda, eseguiti nel player e non aggiunti alla scheda.
@@ -248,6 +248,7 @@ Per installare su un dispositivo reale serve abilitare iCloud per l'App ID:
 - Applica alla settimana: con una scheda in programma e almeno una sessione fatta, apri l'esercizio e premi «Applica alla settimana»: nel dettaglio della scheda serie e recupero devono cambiare.
 - Sforzo per esercizio: in una sessione assegna 8 a un esercizio e riapri il suo dettaglio: il consiglio di «La prossima volta» deve usare quello sforzo.
 - Condivisione: apri una sessione dallo Storico, tocca l'icona di condivisione e controlla l'immagine nell'anteprima.
+- Widget piccolo: aggiungi «Scheda di oggi» in misura piccola; deve mostrare scheda, minuti e «Avvia», e il tocco deve aprire il player.
 - Profilo: metti «Ginocchia» fra i distretti da proteggere e genera la settimana: gli esercizi su quel distretto non devono comparire (tranne la mobilità), e i giorni devono partire dai valori del profilo.
 - Avvia una scheda: countdown, serie, recuperi, pausa, salto, riepilogo e voce nello Storico.
 - Cerca la dimostrazione online di un esercizio e salvala: deve comparire nel player.
