@@ -127,6 +127,7 @@ Vuoi compilarlo da te? Apri `Mobilità e Core.xcodeproj` in Xcode, scegli un sim
 - Backup completo su file: esercizi con GIF e video, schede personalizzate e storico, con ripristino che aggiunge o sostituisce e salta i doppioni.
 - Promemoria settimanali e dei giorni di allenamento come notifiche locali (giorni e orario).
 - Interfaccia in italiano, nessun account, nessuna dipendenza esterna.
+- Accessibilità: i numeri dei record seguono la dimensione del testo di sistema e i grafici dei giorni (settimana e dodici mesi) hanno una descrizione per VoiceOver.
 
 ---
 

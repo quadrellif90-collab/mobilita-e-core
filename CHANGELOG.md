@@ -4,6 +4,16 @@ Il workflow `.github/workflows/ipa.yml` prende da qui la sezione della build che
 pubblicando e la usa come note della release. Se la sezione di quella build non c'è,
 usa il messaggio dell'ultimo commit.
 
+## Build 46
+
+### Più leggibile, anche con VoiceOver
+
+- I numeri grandi dei record seguono la dimensione del testo di sistema invece
+  di una misura fissa.
+- I sette giorni nei record e i quadratini dei dodici mesi hanno una
+  descrizione per VoiceOver: «lunedì, allenato» e «37 giorni allenati, serie
+  attuale 4 giorni» invece di un grafico muto.
+
 ## Build 45
 
 ### Meno lavoro a ogni schermata

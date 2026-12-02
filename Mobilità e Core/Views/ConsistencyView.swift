@@ -111,6 +111,9 @@ struct ConsistencyView: View {
                 .padding(.vertical, 2)
             }
             .scrollBounceBehavior(.basedOnSize)
+            .accessibilityElement(children: .ignore)
+            .accessibilityLabel("Quadratini degli ultimi dodici mesi")
+            .accessibilityValue("\(activeDays) giorni allenati, serie attuale \(current) giorni")
 
             Text("Tocca il grafico per condividerlo come immagine.")
                 .font(.caption2)

@@ -114,6 +114,10 @@ struct RecordsView: View {
                                 .foregroundStyle(.secondary)
                         }
                         .frame(maxWidth: .infinity)
+                        .accessibilityElement(children: .ignore)
+                        .accessibilityLabel(
+                            "\(weekdayLabel(day)), \(activeDays.contains(day) ? "allenato" : "riposo")"
+                        )
                     }
                 }
             }
@@ -126,7 +130,7 @@ struct RecordsView: View {
     private func panoramaTile(value: String, label: String) -> some View {
         VStack(spacing: 4) {
             Text(value)
-                .font(.system(size: 34, weight: .bold, design: .rounded))
+                .font(.system(.largeTitle, design: .rounded).weight(.bold))
                 .foregroundStyle(Palette.accent)
                 .monospacedDigit()
                 .lineLimit(1)
