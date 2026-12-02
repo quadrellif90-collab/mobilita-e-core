@@ -33,6 +33,8 @@ struct ExerciseLog: Codable, Identifiable, Hashable {
     var reps: Int
     var seconds: Int
     var setLogs: [SetLog]
+    /// Quanto è stato duro questo esercizio, da 1 a 10; nil se non segnato.
+    var effort: Int?
 
     init(
         exerciseID: String,
@@ -41,7 +43,8 @@ struct ExerciseLog: Codable, Identifiable, Hashable {
         sets: Int,
         reps: Int,
         seconds: Int,
-        setLogs: [SetLog] = []
+        setLogs: [SetLog] = [],
+        effort: Int? = nil
     ) {
         self.exerciseID = exerciseID
         self.name = name
@@ -50,6 +53,7 @@ struct ExerciseLog: Codable, Identifiable, Hashable {
         self.reps = reps
         self.seconds = seconds
         self.setLogs = setLogs
+        self.effort = effort
     }
 
     var id: String { exerciseID }
@@ -157,6 +161,7 @@ final class WorkoutSession {
     }
 
     var entries: [ExerciseLog] {
-        (try? JSONDecoder().decode([ExerciseLog].self, from: entriesData)) ?? []
+        get { (try? JSONDecoder().decode([ExerciseLog].self, from: entriesData)) ?? [] }
+        set { entriesData = (try? JSONEncoder().encode(newValue)) ?? Data() }
     }
 }

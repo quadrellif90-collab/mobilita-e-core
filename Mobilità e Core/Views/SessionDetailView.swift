@@ -9,6 +9,7 @@ import SwiftUI
 struct SessionDetailView: View {
     let session: WorkoutSession
 
+    @Environment(\.modelContext) private var modelContext
     @Query(sort: \Exercise.name) private var exercises: [Exercise]
     @Query private var workouts: [Workout]
 
@@ -225,9 +226,45 @@ struct SessionDetailView: View {
                 }
             }
 
-            Spacer()
+            Spacer(minLength: 6)
+
+            Menu {
+                Button("Nessuno") {
+                    setEffort(nil, for: entry)
+                }
+
+                Divider()
+
+                ForEach(1...10, id: \.self) { value in
+                    Button("\(value) di 10") {
+                        setEffort(value, for: entry)
+                    }
+                }
+            } label: {
+                VStack(spacing: 1) {
+                    Image(systemName: entry.effort == nil ? "flame" : "flame.fill")
+                        .font(.caption2)
+                    Text(entry.effort.map { "\($0)" } ?? "—")
+                        .font(.caption2.weight(.semibold))
+                        .monospacedDigit()
+                }
+                .foregroundStyle(entry.effort == nil ? Color.secondary : Palette.orange)
+                .frame(width: 34, height: 34)
+                .background(Color.primary.opacity(0.06), in: RoundedRectangle(cornerRadius: 10, style: .continuous))
+            }
+            .accessibilityLabel("Sforzo di \(entry.name)")
         }
         .padding(.vertical, 10)
+    }
+
+    /// Segna quanto è stato duro un esercizio: serve al consiglio della prossima volta.
+    private func setEffort(_ effort: Int?, for entry: ExerciseLog) {
+        var entries = session.entries
+        guard let index = entries.firstIndex(where: { $0.exerciseID == entry.exerciseID }) else { return }
+
+        entries[index].effort = effort
+        session.entries = entries
+        try? modelContext.save()
     }
 
     // MARK: - Ripetizione

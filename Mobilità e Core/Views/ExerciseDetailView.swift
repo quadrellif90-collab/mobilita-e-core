@@ -568,13 +568,20 @@ struct ExerciseDetailView: View {
         return ProgressionPlanner.advice(for: exercise, progress: progress, effort: lastEffort)
     }
 
-    /// Lo sforzo dell'ultima sessione che ha fatto questo esercizio.
+    /// Lo sforzo dell'ultima sessione che ha fatto questo esercizio: prima
+    /// quello segnato sull'esercizio, poi quello della sessione.
     private var lastEffort: Int? {
         let latest = sessions.first { session in
             session.entries.contains { $0.exerciseID == exercise.uid }
         }
-        guard let effort = latest?.effort, effort > 0 else { return nil }
-        return effort
+
+        guard let latest else { return nil }
+
+        if let precise = latest.entries.first(where: { $0.exerciseID == exercise.uid })?.effort, precise > 0 {
+            return precise
+        }
+
+        return latest.effort > 0 ? latest.effort : nil
     }
 
     /// I giorni della settimana in cui è previsto questo esercizio.

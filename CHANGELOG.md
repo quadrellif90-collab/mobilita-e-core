@@ -4,6 +4,19 @@ Il workflow `.github/workflows/ipa.yml` prende da qui la sezione della build che
 pubblicando e la usa come note della release. Se la sezione di quella build non c'è,
 usa il messaggio dell'ultimo commit.
 
+## Build 39
+
+### Lo sforzo di ogni esercizio
+
+- Nello storico, nel dettaglio di una sessione, ogni esercizio ha un piccolo
+  **sforzo da 1 a 10** (o «nessuno»): si segna dopo, quando serve, e resta
+  dentro il registro della sessione.
+- «La prossima volta» usa lo sforzo dell'esercizio quando c'è, altrimenti
+  quello della sessione: il consiglio su serie e ripetizioni diventa più
+  preciso.
+- I registri vecchi, senza sforzo per esercizio, si leggono lo stesso: il campo
+  è facoltativo e due test controllano la lettura del passato e il salvataggio.
+
 ## Build 38
 
 ### «Applica alla settimana»

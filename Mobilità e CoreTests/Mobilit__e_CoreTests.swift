@@ -379,6 +379,38 @@ struct ProgressionTests {
     }
 }
 
+// MARK: - Sforzo per esercizio
+
+struct ExerciseLogTests {
+    @Test func oldLogsWithoutEffortStillDecode() throws {
+        let json = """
+        {"exerciseID":"anca","name":"Anca","symbol":"figure","sets":2,"reps":0,"seconds":60,"setLogs":[]}
+        """
+
+        let log = try JSONDecoder().decode(ExerciseLog.self, from: Data(json.utf8))
+
+        #expect(log.effort == nil)
+        #expect(log.sets == 2)
+    }
+
+    @Test func effortSurvivesJSON() throws {
+        let log = ExerciseLog(
+            exerciseID: "anca",
+            name: "Anca",
+            symbol: "figure",
+            sets: 2,
+            reps: 0,
+            seconds: 60,
+            effort: 7
+        )
+
+        let data = try JSONEncoder().encode(log)
+        let restored = try JSONDecoder().decode(ExerciseLog.self, from: data)
+
+        #expect(restored.effort == 7)
+    }
+}
+
 // MARK: - Ripresa
 struct CheckpointTests {
     @Test func checkpointSurvivesJSON() throws {
