@@ -24,6 +24,11 @@ struct ExerciseEditorView: View {
     @State private var instructions: String
     @State private var symbol: String
     @State private var gifData: Data?
+    @State private var technique: String
+    @State private var mistakes: String
+    @State private var breathing: String
+    @State private var easierText: String
+    @State private var harderText: String
     @State private var confirmDelete = false
     @FocusState private var nameFocused: Bool
 
@@ -41,6 +46,11 @@ struct ExerciseEditorView: View {
         _instructions = State(initialValue: exercise?.instructions ?? "")
         _symbol = State(initialValue: exercise?.symbol ?? "figure.flexibility")
         _gifData = State(initialValue: exercise?.gifData)
+        _technique = State(initialValue: exercise?.technique ?? "")
+        _mistakes = State(initialValue: exercise?.mistakes ?? "")
+        _breathing = State(initialValue: exercise?.breathing ?? "")
+        _easierText = State(initialValue: exercise?.easierText ?? "")
+        _harderText = State(initialValue: exercise?.harderText ?? "")
     }
 
     private var isSaveable: Bool {
@@ -103,6 +113,25 @@ struct ExerciseEditorView: View {
                 Section("Istruzioni") {
                     TextField("Come si esegue, in una o due frasi", text: $instructions, axis: .vertical)
                         .lineLimit(3...8)
+                }
+
+                Section("Tecnica") {
+                    TextField("I passi della tecnica, uno per riga", text: $technique, axis: .vertical)
+                        .lineLimit(3...8)
+
+                    TextField("Gli errori comuni, uno per riga", text: $mistakes, axis: .vertical)
+                        .lineLimit(2...6)
+
+                    TextField("Come respirare durante l'esecuzione", text: $breathing, axis: .vertical)
+                        .lineLimit(1...4)
+                }
+
+                Section("Più facile e più difficile") {
+                    TextField("La versione più facile, quando serve", text: $easierText, axis: .vertical)
+                        .lineLimit(1...4)
+
+                    TextField("La versione più difficile, quando è il momento", text: $harderText, axis: .vertical)
+                        .lineLimit(1...4)
                 }
 
                 Section("Icona") {
@@ -204,6 +233,11 @@ struct ExerciseEditorView: View {
             existing.instructions = trimmedInstructions
             existing.symbol = symbol
             existing.gifData = gifData
+            existing.technique = technique.trimmingCharacters(in: .whitespacesAndNewlines)
+            existing.mistakes = mistakes.trimmingCharacters(in: .whitespacesAndNewlines)
+            existing.breathing = breathing.trimmingCharacters(in: .whitespacesAndNewlines)
+            existing.easierText = easierText.trimmingCharacters(in: .whitespacesAndNewlines)
+            existing.harderText = harderText.trimmingCharacters(in: .whitespacesAndNewlines)
         } else {
             let exercise = Exercise(
                 uid: UUID().uuidString,
@@ -219,7 +253,12 @@ struct ExerciseEditorView: View {
                 reps: max(1, reps),
                 rest: max(0, rest),
                 isCustom: true,
-                gifData: gifData
+                gifData: gifData,
+                technique: technique.trimmingCharacters(in: .whitespacesAndNewlines),
+                mistakes: mistakes.trimmingCharacters(in: .whitespacesAndNewlines),
+                breathing: breathing.trimmingCharacters(in: .whitespacesAndNewlines),
+                easierText: easierText.trimmingCharacters(in: .whitespacesAndNewlines),
+                harderText: harderText.trimmingCharacters(in: .whitespacesAndNewlines)
             )
             modelContext.insert(exercise)
         }

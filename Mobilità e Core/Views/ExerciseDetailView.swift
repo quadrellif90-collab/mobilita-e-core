@@ -28,6 +28,7 @@ struct ExerciseDetailView: View {
                 progressCard
                 nextTimeCard
                 instructions
+                techniqueCard
                 goals
             }
             .padding(.horizontal, 20)
@@ -256,6 +257,111 @@ struct ExerciseDetailView: View {
 
     private var progress: ExerciseProgress? {
         SessionAnalytics.progress(for: exercise, sessions: sessions)
+    }
+
+    // MARK: - Tecnica
+
+    private var techniqueCard: some View {
+        let guidance = ExerciseGuidancePlanner.guidance(for: exercise)
+
+        return VStack(alignment: .leading, spacing: 14) {
+            HStack(spacing: 8) {
+                Text("Tecnica")
+                    .font(.headline)
+
+                Spacer(minLength: 0)
+
+                if guidance.isGeneric {
+                    TagChip(text: "INDICAZIONI GENERALI", tint: Palette.amber)
+                }
+            }
+
+            VStack(alignment: .leading, spacing: 10) {
+                ForEach(Array(guidance.steps.enumerated()), id: \.offset) { index, step in
+                    HStack(alignment: .top, spacing: 10) {
+                        Text("\(index + 1)")
+                            .font(.caption.weight(.bold))
+                            .foregroundStyle(Palette.accent)
+                            .monospacedDigit()
+                            .frame(width: 20, height: 20)
+                            .background(Palette.accent.opacity(0.12), in: Circle())
+
+                        Text(step)
+                            .font(.subheadline)
+                            .foregroundStyle(.primary)
+                            .fixedSize(horizontal: false, vertical: true)
+                    }
+                }
+            }
+
+            Divider()
+
+            VStack(alignment: .leading, spacing: 8) {
+                Text("Errori comuni")
+                    .font(.subheadline.weight(.semibold))
+
+                ForEach(Array(guidance.mistakes.enumerated()), id: \.offset) { _, mistake in
+                    Label {
+                        Text(mistake)
+                            .fixedSize(horizontal: false, vertical: true)
+                    } icon: {
+                        Image(systemName: "exclamationmark.triangle")
+                    }
+                    .font(.footnote)
+                    .foregroundStyle(Palette.orange)
+                }
+            }
+
+            Label {
+                Text(guidance.breathing)
+                    .fixedSize(horizontal: false, vertical: true)
+            } icon: {
+                Image(systemName: "wind")
+            }
+            .font(.footnote)
+            .foregroundStyle(.secondary)
+
+            VStack(alignment: .leading, spacing: 8) {
+                HStack(alignment: .top, spacing: 8) {
+                    Image(systemName: "arrow.down.right")
+                        .font(.caption.weight(.bold))
+                        .foregroundStyle(Palette.green)
+                        .frame(width: 18)
+
+                    Text(guidance.easier)
+                        .font(.footnote)
+                        .foregroundStyle(.secondary)
+                        .fixedSize(horizontal: false, vertical: true)
+                }
+
+                HStack(alignment: .top, spacing: 8) {
+                    Image(systemName: "arrow.up.right")
+                        .font(.caption.weight(.bold))
+                        .foregroundStyle(Palette.orange)
+                        .frame(width: 18)
+
+                    Text(guidance.harder)
+                        .font(.footnote)
+                        .foregroundStyle(.secondary)
+                        .fixedSize(horizontal: false, vertical: true)
+                }
+            }
+
+            if guidance.isGeneric {
+                Text("Indicazioni generali della categoria: la tecnica si affina con qualcuno che ti guarda, e con il fastidio ci si ferma.")
+                    .font(.caption2)
+                    .foregroundStyle(.tertiary)
+                    .fixedSize(horizontal: false, vertical: true)
+            } else {
+                Text("I passi e gli errori vengono dall'esercizio: puoi cambiarli dall'editor.")
+                    .font(.caption2)
+                    .foregroundStyle(.tertiary)
+                    .fixedSize(horizontal: false, vertical: true)
+            }
+        }
+        .padding(18)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .background(Palette.card, in: RoundedRectangle(cornerRadius: 20, style: .continuous))
     }
 
     // MARK: - La prossima volta

@@ -24,6 +24,16 @@ final class Exercise {
     var isFavorite: Bool = false
     var createdAt: Date = Date()
     var youtubeURLString: String = ""
+    /// I passi della tecnica, uno per riga.
+    var technique: String = ""
+    /// Gli errori comuni, uno per riga.
+    var mistakes: String = ""
+    /// Come respirare durante l'esecuzione.
+    var breathing: String = ""
+    /// La versione più facile, quando serve.
+    var easierText: String = ""
+    /// La versione più difficile, quando è il momento.
+    var harderText: String = ""
     @Attribute(.externalStorage) var gifData: Data?
     @Attribute(.externalStorage) var videoData: Data?
 
@@ -44,7 +54,12 @@ final class Exercise {
         isFavorite: Bool = false,
         gifData: Data? = nil,
         videoData: Data? = nil,
-        youtubeURL: String = ""
+        youtubeURL: String = "",
+        technique: String = "",
+        mistakes: String = "",
+        breathing: String = "",
+        easierText: String = "",
+        harderText: String = ""
     ) {
         self.uid = uid
         self.name = name
@@ -64,6 +79,11 @@ final class Exercise {
         self.gifData = gifData
         self.videoData = videoData
         self.youtubeURLString = youtubeURL
+        self.technique = technique
+        self.mistakes = mistakes
+        self.breathing = breathing
+        self.easierText = easierText
+        self.harderText = harderText
     }
 
     var district: MuscleDistrict {
