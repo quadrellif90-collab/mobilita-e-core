@@ -334,6 +334,8 @@ struct PlayerView: View {
         modelContext.insert(session)
         savedSession = session
         try? modelContext.save()
+
+        Task { await HealthStore.shared.save(session) }
     }
 
     /// Chiude il riepilogo salvando la nota, la valutazione e il distretto scelti.

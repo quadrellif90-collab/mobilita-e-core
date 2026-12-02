@@ -18,6 +18,7 @@
 | Libreria, schede, storico | SwiftData sul dispositivo, database privato su CloudKit se iCloud è attivo |
 | Foto dei progressi e misure | Archivio dell'app, fuori dal file di backup e da CloudKit |
 | Chiave di Intervals e identificativo atleta | Portachiavi del dispositivo (`kSecAttrAccessibleWhenUnlockedThisDeviceOnly`) |
+| Sessioni in Apple Salute | Solo come allenamento, e solo se il permesso di scrittura è attivo |
 | Backup completo | File esportato dall'utente, dove decide di salvarlo |
 
 ## Segnalare un problema

@@ -60,7 +60,7 @@ Nata per chi vuole un lavoro fatto bene sul movimento — non massa — con atte
 - Esportazione delle sessioni in un file di testo condivisibile.
 
 **Altro**
-- Integrazioni: da Impostazioni una schermata che collega **Apple Salute** in sola lettura (battito a riposo, variabilità cardiaca, sonno e allenamenti) e **Intervals.icu** incollando la chiave API personale (variabilità, battito a riposo, sonno, forma e fatica, con le attività di Strava e Garmin che Intervals importa), e calcola carico acuto e cronico, punteggio di recupero e la prossima seduta consigliata; la chiave resta nel portachiavi dell'iPhone, mai nei sorgenti né nel backup. Strava, Garmin, Whoop e Oura sono elencati con quello che darebbero e richiedono un accesso OAuth con l'app registrata sul loro sito, ma i loro dati arrivano già da Salute e da Intervals.
+- Integrazioni: da Impostazioni una schermata che collega **Apple Salute** in lettura (battito a riposo, variabilità cardiaca, sonno e allenamenti) e in scrittura, perché ogni sessione entra in Salute come allenamento, e **Intervals.icu** incollando la chiave API personale (variabilità, battito a riposo, sonno, forma e fatica, con le attività di Strava e Garmin che Intervals importa), e calcola carico acuto e cronico, punteggio di recupero e la prossima seduta consigliata; la chiave resta nel portachiavi dell'iPhone, mai nei sorgenti né nel backup. Strava, Garmin, Whoop e Oura sono elencati con quello che darebbero e richiedono un accesso OAuth con l'app registrata sul loro sito, ma i loro dati arrivano già da Salute e da Intervals.
 - Sincronizzazione con il database privato di iCloud (SwiftData + CloudKit) con indicatore di stato nelle impostazioni.
 - Esporta e importa una scheda come file leggibile, con anteprima e riepilogo degli esercizi mancanti prima di confermare.
 - Backup completo su file: esercizi con GIF e video, schede personalizzate e storico in un unico file, con ripristino che aggiunge o sostituisce e salta i doppioni.
@@ -142,6 +142,7 @@ All'importazione gli esercizi non più presenti in libreria vengono saltati: l'a
 ## Dati, privacy e iCloud
 
 - I dati stanno sul dispositivo e, se iCloud è attivo, nel **database privato** dell'utente: nessun server dell'app.
+- Le sessioni si scrivono in Apple Salute come allenamento solo se dai il permesso, e nient'altro viene scritto in Salute.
 - Nessun account, nessun tracciamento, nessuna pubblicità.
 - Le GIF allegate restano nell'archivio dell'app e viaggiano con la sincronizzazione.
 - Le notifiche sono locali: nessun server, si spengono dall'interruttore o dalle impostazioni di iOS.

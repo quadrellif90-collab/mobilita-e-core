@@ -127,7 +127,7 @@ struct IntegrationsView: View {
                 VStack(alignment: .leading, spacing: 2) {
                     Text("Apple Salute")
                         .font(.title3.bold())
-                    Text(health.isRequested ? "Collegato in sola lettura" : "Non collegato")
+                    Text(health.isRequested ? "Collegato" : "Non collegato")
                         .font(.caption)
                         .foregroundStyle(.secondary)
                 }
@@ -139,7 +139,7 @@ struct IntegrationsView: View {
                 }
             }
 
-            Text("Battito a riposo, variabilità cardiaca, sonno e allenamenti: l'app li legge per calcolare carico e prossima seduta. Non scrive nulla in Salute.")
+            Text("Battito a riposo, variabilità cardiaca, sonno e allenamenti: l'app li legge per calcolare carico e prossima seduta, e scrive ogni sessione come allenamento. Nient'altro viene scritto in Salute.")
                 .font(.subheadline)
                 .foregroundStyle(.secondary)
                 .fixedSize(horizontal: false, vertical: true)
@@ -182,6 +182,25 @@ struct IntegrationsView: View {
                             .font(.caption)
                             .foregroundStyle(.secondary)
                     }
+                }
+
+                if !health.canSaveWorkouts {
+                    Button {
+                        Task { await health.requestAuthorization() }
+                    } label: {
+                        Label("Consenti la scrittura", systemImage: "square.and.arrow.down")
+                            .font(.subheadline.weight(.semibold))
+                            .frame(maxWidth: .infinity)
+                    }
+                    .buttonStyle(.bordered)
+                    .controlSize(.large)
+                    .buttonBorderShape(.capsule)
+                    .tint(Palette.accent)
+
+                    Text("Per registrare le sessioni in Salute, attiva la scrittura in Impostazioni → Salute → Accesso ai dati e dispositivi → Mobilità e Core.")
+                        .font(.footnote)
+                        .foregroundStyle(Palette.orange)
+                        .fixedSize(horizontal: false, vertical: true)
                 }
             }
 
@@ -540,7 +559,7 @@ struct IntegrationsView: View {
         HStack(alignment: .top, spacing: 14) {
             IconBadge(symbol: "lock", tint: .secondary, size: 40)
 
-            Text("I dati di Salute si leggono sul dispositivo e non passano da nessun server: l'app non scrive in Salute e non li esporta nel backup.")
+            Text("I dati di Salute si leggono sul dispositivo e non passano da nessun server; le sessioni si scrivono in Salute come allenamento solo se dai il permesso, e non vengono esportate nel backup.")
                 .font(.subheadline)
                 .foregroundStyle(.secondary)
                 .fixedSize(horizontal: false, vertical: true)

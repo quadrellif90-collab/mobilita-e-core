@@ -22,7 +22,7 @@ struct HealthMetrics {
     }
 }
 
-/// Lettura di Apple Salute: solo lettura, nessuna scrittura e nessun server.
+/// Lettura di Apple Salute e scrittura delle sessioni come allenamenti, senza server.
 @Observable
 final class HealthStore {
     static let shared = HealthStore()
@@ -55,7 +55,18 @@ final class HealthStore {
         return types
     }
 
-    /// Chiede il permesso di lettura e legge subito i dati.
+    /// Tipi che l'app scrive: le sessioni come allenamenti.
+    private var shareTypes: Set<HKSampleType> {
+        [HKObjectType.workoutType()]
+    }
+
+    /// Vero quando l'utente ha dato il permesso di scrivere gli allenamenti.
+    var canSaveWorkouts: Bool {
+        isAvailable
+            && store.authorizationStatus(for: HKObjectType.workoutType()) == .sharingAuthorized
+    }
+
+    /// Chiede il permesso di lettura e di scrittura e legge subito i dati.
     func requestAuthorization() async {
         guard isAvailable else {
             errorMessage = "Apple Salute non è disponibile su questo dispositivo."
@@ -63,7 +74,7 @@ final class HealthStore {
         }
 
         do {
-            try await store.requestAuthorization(toShare: [], read: readTypes)
+            try await store.requestAuthorization(toShare: shareTypes, read: readTypes)
             UserDefaults.standard.set(true, forKey: healthRequestedKey)
             isRequested = true
             errorMessage = nil
@@ -94,6 +105,52 @@ final class HealthStore {
         reading.updatedAt = Date()
 
         metrics = reading
+    }
+
+    // MARK: - Scrittura
+
+    /// Scrive la sessione in Apple Salute come allenamento, così gli anelli si chiudono.
+    @discardableResult
+    func save(_ session: WorkoutSession) async -> Bool {
+        guard isAvailable, canSaveWorkouts else { return false }
+
+        let configuration = HKWorkoutConfiguration()
+        configuration.activityType = .functionalStrengthTraining
+        configuration.locationType = .indoor
+
+        let builder = HKWorkoutBuilder(healthStore: store, configuration: configuration, device: .local())
+
+        do {
+            try await builder.beginCollection(at: session.startedAt)
+            try await builder.addMetadata(metadata(for: session))
+            try await builder.endCollection(at: session.endedAt)
+            _ = try await builder.finishWorkout()
+            errorMessage = nil
+            return true
+        } catch {
+            errorMessage = "Non riesco a scrivere l'allenamento in Salute: \(error.localizedDescription)"
+            return false
+        }
+    }
+
+    private func metadata(for session: WorkoutSession) -> [String: Any] {
+        var metadata: [String: Any] = [
+            HKMetadataKeyWorkoutBrandName: "Mobilità e Core",
+            "Scheda": session.workoutTitle,
+            "Serie": session.completedSets,
+            "Ripetizioni": session.completedReps
+        ]
+
+        if let district = MuscleDistrict(rawValue: session.focusDistrictRaw) {
+            metadata["Distretto"] = district.title
+        }
+
+        let note = session.note.trimmingCharacters(in: .whitespacesAndNewlines)
+        if !note.isEmpty {
+            metadata["Note"] = note
+        }
+
+        return metadata
     }
 
     // MARK: - Letture
