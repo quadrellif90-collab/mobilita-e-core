@@ -10,6 +10,7 @@ struct ContentView: View {
     @Environment(\.modelContext) private var modelContext
     @Environment(\.scenePhase) private var scenePhase
     @State private var didBootstrap = false
+    @AppStorage(TodayWidgetStore.openTodayKey) private var openTodayRequest = false
 
     var body: some View {
         TabView {
@@ -36,11 +37,23 @@ struct ContentView: View {
             didBootstrap = true
             LibraryImporter.bootstrap(context: modelContext)
             LibraryImporter.deduplicate(context: modelContext)
+            openRequestedToday()
+        }
+        .onChange(of: openTodayRequest) { _, open in
+            guard open else { return }
+            openRequestedToday()
         }
         .onChange(of: scenePhase) { _, phase in
             guard phase == .active else { return }
             LibraryImporter.deduplicate(context: modelContext)
         }
+    }
+
+    /// Apre il player sulla scheda di oggi, chiesto da Siri o dai comandi rapidi.
+    private func openRequestedToday() {
+        guard openTodayRequest else { return }
+        openTodayRequest = false
+        NotificationCenter.default.post(name: .openTodayWorkout, object: nil)
     }
 }
 

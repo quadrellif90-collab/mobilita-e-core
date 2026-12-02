@@ -56,9 +56,102 @@ struct Scheda_di_oggiProvider: TimelineProvider {
 }
 
 struct Scheda_di_oggiEntryView: View {
+    @Environment(\.widgetFamily) private var family
+
     var entry: Scheda_di_oggiEntry
 
     var body: some View {
+        switch family {
+        case .accessoryInline:
+            Text(inlineText)
+        case .accessoryCircular:
+            circular
+        case .accessoryRectangular:
+            rectangular
+        default:
+            medium
+        }
+    }
+
+    /// La riga sola della schermata di blocco.
+    private var inlineText: String {
+        if !entry.hasData { return "Scheda di oggi" }
+        if entry.isRest {
+            return entry.nextDay.isEmpty ? "Oggi riposo" : "Oggi riposo · \(entry.nextDay)"
+        }
+        return "\(entry.title) · \(entry.minutes) min"
+    }
+
+    /// Il cerchio della schermata di blocco: i minuti oppure il riposo.
+    private var circular: some View {
+        VStack(spacing: 0) {
+            if !entry.hasData || entry.isRest {
+                Image(systemName: "figure.flexibility")
+                    .font(.title3)
+                    .foregroundStyle(widgetTint)
+                Text(!entry.hasData ? "oggi" : "riposo")
+                    .font(.caption2)
+                    .foregroundStyle(widgetTint)
+            } else {
+                Text("\(entry.minutes)")
+                    .font(.title3.weight(.semibold))
+                    .monospacedDigit()
+                    .foregroundStyle(widgetTint)
+                Text("min")
+                    .font(.caption2)
+                    .foregroundStyle(widgetTint)
+            }
+        }
+        .widgetURL(URL(string: "mobilitacore://today"))
+    }
+
+    /// Il riquadro della schermata di blocco, accanto all'ora.
+    private var rectangular: some View {
+        VStack(alignment: .leading, spacing: 2) {
+            HStack(spacing: 5) {
+                Text(entry.isRest ? "OGGI RIPOSO" : "OGGI")
+                    .font(.caption2.weight(.bold))
+                    .kerning(0.8)
+                    .foregroundStyle(widgetTint)
+
+                if entry.isDeload, entry.hasData, !entry.isRest {
+                    Text("SCARICO")
+                        .font(.caption2.weight(.bold))
+                        .foregroundStyle(widgetTint)
+                }
+
+                Spacer(minLength: 0)
+            }
+
+            if !entry.hasData {
+                Text("Scheda di oggi")
+                    .font(.headline)
+                Text("Apri l'app e assegna una scheda.")
+                    .font(.caption2)
+                    .foregroundStyle(.secondary)
+            } else if entry.isRest {
+                Text(entry.nextDay.isEmpty ? "Nessuna scheda in programma" : "Prossimo: \(entry.nextDay)")
+                    .font(.caption)
+                    .foregroundStyle(.secondary)
+                    .lineLimit(2)
+            } else {
+                Text(entry.title)
+                    .font(.headline)
+                    .lineLimit(1)
+                    .minimumScaleFactor(0.8)
+
+                Text("circa \(entry.minutes) min · tocca per il player")
+                    .font(.caption2)
+                    .foregroundStyle(.secondary)
+                    .lineLimit(1)
+            }
+        }
+        .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .leading)
+        .widgetURL(URL(string: "mobilitacore://today"))
+    }
+
+    /// Il widget medio della schermata Home.
+    private var medium: some View {
         VStack(alignment: .leading, spacing: 8) {
             HStack(spacing: 6) {
                 Text("OGGI")
@@ -135,7 +228,7 @@ struct Scheda_di_oggiWidget: Widget {
         }
         .configurationDisplayName("Scheda di oggi")
         .description("La scheda di oggi del programma settimanale, con i minuti e il riposo.")
-        .supportedFamilies([.systemMedium])
+        .supportedFamilies([.systemMedium, .accessoryInline, .accessoryCircular, .accessoryRectangular])
     }
 }
 

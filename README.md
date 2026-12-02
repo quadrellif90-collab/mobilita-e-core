@@ -20,7 +20,8 @@ Nata per chi vuole un lavoro fatto bene sul movimento — non massa — con atte
 - Respiro guidato: schemi 4-4-4-4, 4-7-8 e 6-6 con cerchio che si allarga e si stringe, vibrazione a ogni cambio di fase e sessione «Respiro» nello storico.
 - Programma settimanale: una scheda per ogni giorno della settimana, con riposo possibile; la scheda di oggi compare in cima a Schede con «Inizia».
 - La settimana in un colpo d'occhio: da Schede una schermata «La settimana» con i sette giorni, la scheda di ognuno con serie e recupero, i minuti e il totale della settimana; oggi è segnato, il riposo è scritto, le settimane si passano con le frecce e toccando un giorno si apre la scheda o si cambia l'assegnazione.
-- Widget della scheda di oggi: dalla schermata Home di iOS, nelle dimensioni medie, mostra il nome della scheda di oggi con i minuti e «Tocca per aprire il player»; se oggi è riposo mostra «Oggi riposo» con il prossimo giorno allenato, e nella settimana di scarico lo segna.
+- Widget della scheda di oggi: dalla schermata Home di iOS, nelle dimensioni medie, mostra il nome della scheda di oggi con i minuti e «Tocca per aprire il player»; se oggi è riposo mostra «Oggi riposo» con il prossimo giorno allenato, e nella settimana di scarico lo segna. Dalla schermata di blocco compaiono le versioni in linea, in cerchio (i minuti) e in riquadro (nome, minuti e scarico), tutte con il tocco che apre il player.
+- Avvio rapido: dalla schermata di blocco e da Siri o dai comandi rapidi («Avvia la scheda di oggi con Mobilità e Core») si apre il player sulla scheda del giorno, senza cercarla a mano.
 - Ripeti una sessione dallo storico: stessi esercizi, parametri, attrezzi e recuperi, senza salvare nessuna scheda.
 - Riscaldamento prima della scheda: nel dettaglio una card propone due esercizi di mobilità sui distretti della scheda, con una serie e la loro durata; «Riscaldati prima» li esegue nel player con beep e recuperi e poi la scheda, senza aggiungerli alla scheda e senza entrare nel file esportato.
 - Settimana di scarico: ogni quarta settimana dalla prima sessione salvata, in cima a Schede compare la card «Settimana di scarico» con «Inizia leggero», che avvia la scheda di oggi con una serie in meno per ogni esercizio, e «Rimanda», che sposta l'avviso alla settimana dopo; nel player una riga «Scarico · N serie in meno» resta in cima per tutta la sessione.
@@ -76,7 +77,7 @@ Nata per chi vuole un lavoro fatto bene sul movimento — non massa — con atte
 
 - Xcode 26 o successivo (SDK iOS 26).
 - iPhone o iPad con iOS 26.
-- Nessuna libreria di terze parti: solo SwiftUI, SwiftData, CloudKit, Swift Charts, PhotosUI, UserNotifications.
+- Nessuna libreria di terze parti: solo SwiftUI, SwiftData, CloudKit, Swift Charts, PhotosUI, UserNotifications, WidgetKit, ActivityKit, HealthKit e App Intents.
 
 ## Avviare il progetto
 

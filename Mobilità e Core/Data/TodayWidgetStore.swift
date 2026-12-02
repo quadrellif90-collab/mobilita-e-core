@@ -11,6 +11,9 @@ enum TodayWidgetStore {
     static let suiteName = "group.com.organizationName.Mobilit--e-Core.shared"
     static let urlScheme = "mobilitacore"
 
+    /// La richiesta di aprire il player sulla scheda di oggi, scritta dai comandi rapidi.
+    static let openTodayKey = "openTodayRequest"
+
     /// Scrive nel widget la scheda di oggi del programma settimanale.
     static func update(workouts: [Workout], program: [Int: UUID], sessions: [WorkoutSession]) {
         guard let defaults = UserDefaults(suiteName: suiteName) else { return }
