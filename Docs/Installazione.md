@@ -37,8 +37,8 @@ Per aggiornare: ripeti l'installazione con il nuovo `.ipa` sopra quella che hai 
 ### Cosa cambia con un Apple ID gratuito
 
 - La firma dura **7 giorni**: dopo, l'app non si apre finché non la firmi di nuovo (AltStore la rinnova da solo se aperto periodicamente).
-- Le capacità **iCloud** e **Apple Salute** non si possono firmare con un account personale gratuito. Per installare così serve una variante senza quei due: l'app funziona, con i dati solo sul telefono e senza lettura di Salute, e la schermata Integrazioni lo segnala.
-- Con un **Apple Developer Program** a pagamento si firmano anche iCloud e Salute, e l'app è completa come su Milq.
+- Il file nelle **Releases** è già la variante per il sideload: **non chiede iCloud, Apple Salute né App Group**, così un Apple ID gratuito lo firma e lo installa. In cambio i dati restano solo sul telefono (niente sincronizzazione), Salute non si collega e il widget mostra il segnaposto finché la libreria non è sul telefono.
+- Con un **Apple Developer Program** a pagamento posso compilare la variante completa con iCloud e Salute: chiedila e ti do quel file.
 
 ## Note
 

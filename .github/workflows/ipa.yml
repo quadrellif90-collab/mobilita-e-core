@@ -24,6 +24,26 @@ jobs:
           persist-credentials: false
           fetch-depth: 0
 
+      # La versione per il sideload non chiede capacità protette: senza iCloud,
+      # Salute e App Group un Apple ID gratuito può firmarla e installarla.
+      - name: Prepara la variante per il sideload
+        run: |
+          cat > "Mobilità e Core/Mobilità e Core.entitlements" <<'PLIST'
+          <?xml version="1.0" encoding="UTF-8"?>
+          <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+          <plist version="1.0">
+          <dict/>
+          </plist>
+          PLIST
+
+          cat > "Scheda di oggi/Scheda di oggi.entitlements" <<'PLIST'
+          <?xml version="1.0" encoding="UTF-8"?>
+          <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+          <plist version="1.0">
+          <dict/>
+          </plist>
+          PLIST
+
       - name: Versioni di Xcode disponibili
         run: |
           ls /Applications | grep -i xcode || true
