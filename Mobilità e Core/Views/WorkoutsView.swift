@@ -31,6 +31,7 @@ struct WorkoutsView: View {
     @State private var routineSeed = 0
     @State private var checkpoint: SessionCheckpoint?
     @State private var resumedCheckpoint: SessionCheckpoint?
+    @State private var monthlyPlan: MonthlyPlan?
 
     private struct ImportPayload: Identifiable {
         let data: Data
@@ -206,6 +207,7 @@ struct WorkoutsView: View {
                     todayCard
                     routineCard
                     weekOverviewCard
+                    monthPlanCard
                     generatorCard
                     freeSessionCard
                     intervalTimerCard
@@ -258,6 +260,7 @@ struct WorkoutsView: View {
             .onAppear {
                 program = WeeklyProgram.load()
                 checkpoint = SessionCheckpointStore.load()
+                monthlyPlan = MonthlyPlan.load()
                 TodayWidgetStore.update(workouts: workouts, program: program, sessions: sessions)
                 Task { await ProgramReminders.schedule(workouts: workouts, program: program) }
             }
@@ -313,6 +316,7 @@ struct WorkoutsView: View {
             .sheet(item: $activeSheet, onDismiss: {
                 activeSheet = nil
                 program = WeeklyProgram.load()
+                monthlyPlan = MonthlyPlan.load()
                 TodayWidgetStore.update(workouts: workouts, program: program, sessions: sessions)
                 Task { await ProgramReminders.schedule(workouts: workouts, program: program) }
             }) { sheet in
@@ -709,6 +713,90 @@ struct WorkoutsView: View {
             .padding(18)
             .frame(maxWidth: .infinity, alignment: .leading)
             .background(Palette.card, in: RoundedRectangle(cornerRadius: 22, style: .continuous))
+        }
+    }
+
+    /// Il piano di quattro settimane: da qui si passa alla successiva.
+    @ViewBuilder
+    private var monthPlanCard: some View {
+        if let plan = monthlyPlan {
+            VStack(alignment: .leading, spacing: 12) {
+                HStack(spacing: 12) {
+                    IconBadge(symbol: "calendar.badge.clock", tint: Palette.indigo, size: 42)
+
+                    VStack(alignment: .leading, spacing: 2) {
+                        Text("PIANO DI QUATTRO SETTIMANE")
+                            .font(.caption.weight(.bold))
+                            .kerning(1.1)
+                            .foregroundStyle(Palette.indigo)
+                        Text(
+                            plan.isDeloadWeek
+                                ? "Settimana \(plan.weekNumber) di \(plan.weeks.count) · scarico"
+                                : "Settimana \(plan.weekNumber) di \(plan.weeks.count)"
+                        )
+                        .font(.title3.bold())
+                    }
+
+                    Spacer(minLength: 0)
+                }
+
+                Text("Iniziato il \(plan.startDate.formatted(date: .abbreviated, time: .omitted)). Ogni settimana prende il posto di quella prima in Schede e nel widget; la quarta è di scarico.")
+                    .font(.subheadline)
+                    .foregroundStyle(.secondary)
+                    .fixedSize(horizontal: false, vertical: true)
+
+                if plan.isLastWeek {
+                    Button {
+                        finishPlan()
+                    } label: {
+                        Label("Chiudi il piano", systemImage: "checkmark")
+                            .font(.subheadline.weight(.semibold))
+                            .frame(maxWidth: .infinity)
+                    }
+                    .buttonStyle(.borderedProminent)
+                    .controlSize(.large)
+                    .buttonBorderShape(.capsule)
+                    .tint(Palette.indigo)
+                    .padding(.top, 2)
+                } else {
+                    Button {
+                        advancePlan()
+                    } label: {
+                        Label("Passa alla settimana \(plan.weekNumber + 1)", systemImage: "arrow.right")
+                            .font(.subheadline.weight(.semibold))
+                            .frame(maxWidth: .infinity)
+                    }
+                    .buttonStyle(.borderedProminent)
+                    .controlSize(.large)
+                    .buttonBorderShape(.capsule)
+                    .tint(Palette.indigo)
+                    .padding(.top, 2)
+                }
+            }
+            .padding(18)
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .background(Palette.card, in: RoundedRectangle(cornerRadius: 22, style: .continuous))
+        }
+    }
+
+    /// Porta la settimana dopo nel programma, nel widget e nei promemoria.
+    private func advancePlan() {
+        guard let stored = monthlyPlan else { return }
+
+        let plan = stored.advanced()
+        plan.save()
+        monthlyPlan = plan
+
+        program = plan.currentProgram
+        WeeklyProgram.save(program)
+        TodayWidgetStore.update(workouts: workouts, program: program, sessions: sessions)
+        Task { await ProgramReminders.schedule(workouts: workouts, program: program) }
+    }
+
+    private func finishPlan() {
+        MonthlyPlan.clear()
+        withAnimation(.snappy) {
+            monthlyPlan = nil
         }
     }
 

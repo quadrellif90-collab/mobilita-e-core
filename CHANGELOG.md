@@ -4,6 +4,20 @@ Il workflow `.github/workflows/ipa.yml` prende da qui la sezione della build che
 pubblicando e la usa come note della release. Se la sezione di quella build non c'è,
 usa il messaggio dell'ultimo commit.
 
+## Build 32
+
+### Piano di quattro settimane
+
+- «Genera la settimana» ha ora due modi: **una settimana** o **quattro
+  settimane**. Il piano fa salire il volume nelle prime tre — una serie in più
+  dalla seconda, un esercizio in più nella terza — e chiude con la quarta di
+  **scarico**, una serie per esercizio e meno esercizi.
+- «Salva il piano» mette tutte le schede nelle tue e fa partire la prima
+  settimana come programma; in Schede una card nuova dice a che settimana sei e
+  con «Passa alla settimana 2» porta avanti programma, widget e promemoria.
+- All'ultima settimana la card propone «Chiudi il piano»; salvare una singola
+  settimana chiude il piano vecchio.
+
 ## Build 31
 
 ### Riprendi la sessione

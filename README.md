@@ -47,7 +47,7 @@ Vuoi compilarlo da te? Apri `Mobilità e Core.xcodeproj` in Xcode, scegli un sim
 | Schermata | Cosa fa |
 | --- | --- |
 | **Primo avvio** | Cinque passi con obiettivo, esperienza, giorni e minuti, attrezzi, distretti da proteggere e Apple Salute; compone la prima settimana |
-| **Schede** | Schede predefinite e personali, pacchetti per sport, preferite, ricerca, settimana di scarico, programma settimanale, genera la settimana, routine di oggi, avviso di recupero |
+| **Schede** | Schede predefinite e personali, pacchetti per sport, preferite, ricerca, settimana di scarico, programma settimanale, genera la settimana o il piano di quattro, routine di oggi, avviso di recupero |
 | **Dettaglio scheda** | Blocchi con fasi, serie, recuperi, attrezzi e carichi, riscaldamento prima, duplica, esporta, avvia |
 | **Profilo** | Età, altezza e peso, esperienza, giorni e minuti, obiettivo e distretti da proteggere; da qui arrivano generatore e consigli |
 | **Libreria** | 114 esercizi con distretto, categoria, obiettivi e istruzioni, filtri, preferiti, «I miei attrezzi», esercizi tuoi, GIF, video |
@@ -71,6 +71,7 @@ Vuoi compilarlo da te? Apri `Mobilità e Core.xcodeproj` in Xcode, scegli un sim
 - La settimana in un colpo d'occhio: i sette giorni in fila con scheda, minuti e totale della settimana; toccando un giorno si apre la scheda o si cambia l'assegnazione.
 - Genera la settimana: in Schede, dal «+», si scelgono obiettivo, giorni e minuti; l'app compone i giorni con esercizi diversi, due o tre serie e i recuperi della libreria, usando solo gli attrezzi che hai. Parte dai valori del profilo — un esercizio e una serie in meno per il principiante, in più per l'avanzato — e salta gli esercizi che caricano i distretti da proteggere, tranne la mobilità dolce.
 - Routine di oggi: nei giorni senza scheda (nessuna settimana salvata o giorno di riposo) in Schede compare una seduta di 5, 10 o 15 minuti costruita su diario del dolore, zone deboli della valutazione e distretti da proteggere, con «Cambiala» che propone un'altra combinazione.
+- Piano di quattro settimane: dal generatore si sceglie «Quattro settimane»; il volume sale nelle prime tre e la quarta è di scarico, «Salva il piano» mette tutte le schede nelle tue e la card in Schede fa passare alla settimana dopo, che diventa programma, widget e promemoria.
 - Widget della scheda di oggi: dalla schermata Home nelle dimensioni medie, e dalla schermata di blocco in linea, in cerchio e in riquadro.
 - Avvio rapido: dalla schermata di blocco e da Siri o dai comandi rapidi si apre il player sulla scheda del giorno.
 - Ripeti una sessione: stessi esercizi, parametri, attrezzi e recuperi, senza salvare nessuna scheda.
@@ -230,6 +231,7 @@ Per installare su un dispositivo reale serve abilitare iCloud per l'App ID:
 - Primo avvio su un telefono senza dati: i cinque passi devono finire con i giorni scelti in Schede e con la scheda di oggi nel widget; «Rivedi il primo avvio» in Impostazioni deve salvare il profilo senza cambiare la settimana.
 - Routine di oggi: in un giorno senza scheda la card deve comparire con 5, 10 e 15 minuti, «Cambiala» deve cambiare gli esercizi e «Inizia» deve aprire il player.
 - Ripresa: avvia una scheda, fai due passi, chiudi l'app dal multitasking e riaprila: in Schede deve comparire «Sessione interrotta» con il tempo fatto, e «Riprendi» deve ripartire in pausa dallo stesso esercizio.
+- Piano: genera «Quattro settimane» e salvalo; in Schede deve comparire «Settimana 1 di 4» e «Passa alla settimana 2» deve cambiare la scheda di oggi, il widget e il numero nella card.
 - Profilo: metti «Ginocchia» fra i distretti da proteggere e genera la settimana: gli esercizi su quel distretto non devono comparire (tranne la mobilità), e i giorni devono partire dai valori del profilo.
 - Avvia una scheda: countdown, serie, recuperi, pausa, salto, riepilogo e voce nello Storico.
 - Cerca la dimostrazione online di un esercizio e salvala: deve comparire nel player.

@@ -26,16 +26,20 @@ enum ProgramGenerator {
         exercises: [Exercise],
         ownedMask: Int,
         level: ExperienceLevel = .intermedio,
-        avoiding: Set<MuscleDistrict> = []
+        avoiding: Set<MuscleDistrict> = [],
+        week: Int = 0,
+        extraSets: Int = 0,
+        extraWork: Int = 0,
+        setsOverride: Int? = nil
     ) -> [GeneratedDay] {
         let pool = pool(for: goal, exercises: exercises, ownedMask: ownedMask, avoiding: avoiding)
         guard !pool.isEmpty else { return [] }
 
         let count = max(1, min(5, days))
         let baseWork = max(3, min(9, minutes / 5))
-        let workCount = max(3, min(9, baseWork + level.extraWork))
+        let workCount = max(3, min(9, baseWork + level.extraWork + extraWork))
         let baseSets = max(2, min(3, minutes / 15))
-        let sets = max(2, min(4, baseSets + level.extraSet))
+        let sets = setsOverride ?? max(2, min(4, baseSets + level.extraSet + extraSets))
 
         var result: [GeneratedDay] = []
 
@@ -56,12 +60,19 @@ enum ProgramGenerator {
 
             let districts = Set(picked.map { $0.district })
 
+            let title = week > 0
+                ? "\(goal.title) · S\(week) giorno \(day + 1)"
+                : "\(goal.title) · giorno \(day + 1)"
+            let subtitle = week > 0
+                ? "settimana \(week) · circa \(minutes) min, senza fretta"
+                : "circa \(minutes) min · generata dai tuoi esercizi, senza fretta"
+
             result.append(
                 GeneratedDay(
                     index: day,
                     workout: Workout(
-                        title: "\(goal.title) · giorno \(day + 1)",
-                        subtitle: "circa \(minutes) min · generata dai tuoi esercizi, senza fretta",
+                        title: title,
+                        subtitle: subtitle,
                         focus: districts.map { $0.title }.sorted().joined(separator: ", "),
                         goal: goal,
                         isPreset: false,
