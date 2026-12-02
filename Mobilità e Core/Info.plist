@@ -24,11 +24,13 @@
 		</dict>
 	</array>
 	<key>CFBundleVersion</key>
-	<string>5</string>
+	<string>6</string>
 	<key>NSCameraUsageDescription</key>
 	<string>Serve per scattare le foto dei progressi, davanti e di lato.</string>
 	<key>NSHealthShareUsageDescription</key>
 	<string>Serve per leggere battito a riposo, variabilità cardiaca, sonno e allenamenti: l'app calcola il carico e suggerisce la prossima seduta, senza scrivere nulla in Salute.</string>
+	<key>NSSupportsLiveActivities</key>
+	<true/>
 	<key>UIDeviceFamily</key>
 	<array>
 		<integer>1</integer>

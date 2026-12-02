@@ -24,6 +24,7 @@ Nata per chi vuole un lavoro fatto bene sul movimento — non massa — con atte
 - Ripeti una sessione dallo storico: stessi esercizi, parametri, attrezzi e recuperi, senza salvare nessuna scheda.
 - Riscaldamento prima della scheda: nel dettaglio una card propone due esercizi di mobilità sui distretti della scheda, con una serie e la loro durata; «Riscaldati prima» li esegue nel player con beep e recuperi e poi la scheda, senza aggiungerli alla scheda e senza entrare nel file esportato.
 - Settimana di scarico: ogni quarta settimana dalla prima sessione salvata, in cima a Schede compare la card «Settimana di scarico» con «Inizia leggero», che avvia la scheda di oggi con una serie in meno per ogni esercizio, e «Rimanda», che sposta l'avviso alla settimana dopo; nel player una riga «Scarico · N serie in meno» resta in cima per tutta la sessione.
+- Sessione in corso fuori dall'app: la schermata di blocco e la Dynamic Island mostrano fase, esercizio, serie e il tempo che scorre, con «In pausa» quando il player è fermo, il prossimo esercizio e il segno della settimana di scarico; l'attività si chiude da sola quando la sessione finisce o la lasci.
 
 **Contenuti**
 - Libreria di 114 esercizi in italiano con distretto, categoria, obiettivi, istruzioni, icona e parametri predefiniti.

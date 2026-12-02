@@ -1,3 +1,4 @@
+import ActivityKit
 import WidgetKit
 import SwiftUI
 import UIKit
@@ -142,5 +143,179 @@ struct Scheda_di_oggiWidget: Widget {
 struct Scheda_di_oggiBundle: WidgetBundle {
     var body: some Widget {
         Scheda_di_oggiWidget()
+        PlayerActivityWidget()
+    }
+}
+
+
+// MARK: - Sessione in corso (schermata di blocco e Dynamic Island)
+
+private let activityTint = Color(red: 0.06, green: 0.42, blue: 0.42)
+
+/// Gli stessi campi dichiarati nell'app (`Data/PlayerLiveActivity.swift`):
+/// i dati passano serializzati fra i due processi, quindi devono coincidere.
+struct PlayerActivityAttributes: ActivityAttributes {
+    struct ContentState: Codable, Hashable {
+        var workoutTitle: String
+        var title: String
+        var phaseLabel: String
+        var setLabel: String
+        var nextName: String
+        var isPaused: Bool
+        var isDeload: Bool
+        var countsDown: Bool
+        var phaseStart: Date
+        var phaseEnd: Date
+        var remaining: Int
+        var elapsed: Int
+    }
+
+    var startedAt: Date
+}
+
+struct PlayerActivityWidget: Widget {
+    var body: some WidgetConfiguration {
+        ActivityConfiguration(for: PlayerActivityAttributes.self) { context in
+            PlayerActivityLockView(state: context.state)
+                .activityBackgroundTint(Color(uiColor: .secondarySystemGroupedBackground))
+                .activitySystemActionForegroundColor(activityTint)
+        } dynamicIsland: { context in
+            DynamicIsland {
+                DynamicIslandExpandedRegion(.leading) {
+                    Text(context.state.phaseLabel)
+                        .font(.caption2.weight(.bold))
+                        .kerning(1)
+                        .foregroundStyle(activityTint)
+                        .padding(.leading, 4)
+                }
+
+                DynamicIslandExpandedRegion(.trailing) {
+                    PlayerActivityTimer(state: context.state, size: 18)
+                        .padding(.trailing, 4)
+                }
+
+                DynamicIslandExpandedRegion(.center) {
+                    Text(context.state.title)
+                        .font(.subheadline.weight(.semibold))
+                        .lineLimit(1)
+                        .minimumScaleFactor(0.8)
+                }
+
+                DynamicIslandExpandedRegion(.bottom) {
+                    HStack(spacing: 10) {
+                        Text(context.state.setLabel)
+                            .font(.caption)
+                            .foregroundStyle(.secondary)
+                            .lineLimit(1)
+
+                        Spacer(minLength: 0)
+
+                        if !context.state.nextName.isEmpty {
+                            Text("Poi: \(context.state.nextName)")
+                                .font(.caption2)
+                                .foregroundStyle(.secondary)
+                                .lineLimit(1)
+                        }
+                    }
+                    .padding(.horizontal, 4)
+                }
+            } compactLeading: {
+                Image(systemName: "figure.flexibility")
+                    .foregroundStyle(activityTint)
+            } compactTrailing: {
+                PlayerActivityTimer(state: context.state, size: 15)
+                    .frame(maxWidth: 58)
+            } minimal: {
+                Image(systemName: "figure.flexibility")
+                    .foregroundStyle(activityTint)
+            }
+        }
+    }
+}
+
+/// Il riquadro della schermata di blocco.
+struct PlayerActivityLockView: View {
+    let state: PlayerActivityAttributes.ContentState
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 10) {
+            HStack(spacing: 6) {
+                Text(state.phaseLabel)
+                    .font(.caption2.weight(.bold))
+                    .kerning(1.1)
+                    .foregroundStyle(activityTint)
+
+                if state.isDeload {
+                    Text("SCARICO")
+                        .font(.system(size: 9, weight: .bold))
+                        .kerning(0.6)
+                        .foregroundStyle(activityTint)
+                        .padding(.horizontal, 6)
+                        .padding(.vertical, 2)
+                        .background(activityTint.opacity(0.15), in: Capsule())
+                }
+
+                Spacer(minLength: 0)
+
+                Text(state.workoutTitle)
+                    .font(.caption2)
+                    .foregroundStyle(.secondary)
+                    .lineLimit(1)
+            }
+
+            HStack(alignment: .center, spacing: 12) {
+                VStack(alignment: .leading, spacing: 3) {
+                    Text(state.title)
+                        .font(.headline)
+                        .lineLimit(1)
+                        .minimumScaleFactor(0.8)
+
+                    Text(state.setLabel)
+                        .font(.caption)
+                        .foregroundStyle(.secondary)
+                        .lineLimit(1)
+                }
+
+                Spacer(minLength: 0)
+
+                PlayerActivityTimer(state: state, size: 30)
+            }
+
+            if !state.nextName.isEmpty {
+                Text("Poi: \(state.nextName)")
+                    .font(.caption2)
+                    .foregroundStyle(.secondary)
+                    .lineLimit(1)
+            }
+        }
+        .padding(14)
+    }
+}
+
+/// Il tempo: conto alla rovescia, secondi che salgono o pausa.
+struct PlayerActivityTimer: View {
+    let state: PlayerActivityAttributes.ContentState
+    let size: CGFloat
+
+    var body: some View {
+        if state.isPaused {
+            Label("In pausa", systemImage: "pause.fill")
+                .font(.caption.weight(.semibold))
+                .foregroundStyle(.secondary)
+        } else if state.countsDown {
+            Text(
+                timerInterval: state.phaseStart...max(state.phaseEnd, state.phaseStart.addingTimeInterval(1)),
+                countsDown: true
+            )
+            .font(.system(size: size, weight: .semibold, design: .rounded))
+            .monospacedDigit()
+            .foregroundStyle(activityTint)
+            .multilineTextAlignment(.trailing)
+        } else {
+            Text("\(state.elapsed) s")
+                .font(.system(size: size, weight: .semibold, design: .rounded))
+                .monospacedDigit()
+                .foregroundStyle(activityTint)
+        }
     }
 }

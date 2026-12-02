@@ -38,15 +38,24 @@ struct PlayerView: View {
         .onAppear {
             UIApplication.shared.isIdleTimerDisabled = true
             player.start()
+            startLiveActivity()
         }
         .onDisappear {
             UIApplication.shared.isIdleTimerDisabled = false
             player.stop()
+            PlayerLiveActivity.end()
         }
         .onChange(of: player.isFinished) { _, finished in
             if finished {
                 saveSession()
+                PlayerLiveActivity.end()
             }
+        }
+        .onChange(of: player.currentStep?.id) { _, _ in
+            refreshLiveActivity()
+        }
+        .onChange(of: player.isPaused) { _, _ in
+            refreshLiveActivity()
         }
         .onChange(of: scenePhase) { _, phase in
             if phase != .active {
@@ -340,6 +349,55 @@ struct PlayerView: View {
         }
 
         dismiss()
+    }
+
+    // MARK: - Attività in corso
+
+    /// Porta la sessione nella schermata di blocco e nella Dynamic Island.
+    private func startLiveActivity() {
+        guard let step = player.currentStep else { return }
+        PlayerLiveActivity.start(state: liveState(for: step), startedAt: player.startedAt)
+    }
+
+    private func refreshLiveActivity() {
+        guard !player.isFinished, let step = player.currentStep else { return }
+        PlayerLiveActivity.update(liveState(for: step))
+    }
+
+    private func liveState(for step: PlanStep) -> PlayerActivityAttributes.ContentState {
+        let now = Date()
+        let remaining = max(0, Int(player.remaining.rounded()))
+
+        return PlayerActivityAttributes.ContentState(
+            workoutTitle: player.title,
+            title: stepTitle,
+            phaseLabel: phaseLabel,
+            setLabel: liveSetLabel(for: step),
+            nextName: step.nextName ?? "",
+            isPaused: player.isPaused,
+            isDeload: player.isDeload,
+            countsDown: !step.isCountUp,
+            phaseStart: now,
+            phaseEnd: now.addingTimeInterval(TimeInterval(max(1, remaining))),
+            remaining: remaining,
+            elapsed: max(0, Int(player.elapsed.rounded()))
+        )
+    }
+
+    private func liveSetLabel(for step: PlanStep) -> String {
+        switch step.kind {
+        case .countdown:
+            return step.name
+        case .rest:
+            return "Recupero"
+        case .work:
+            if step.totalRounds > 1 {
+                return "Giro \(step.roundIndex) di \(step.totalRounds)"
+            }
+            return step.mode == .reps
+                ? "\(step.targetReps) ripetizioni · serie \(step.setIndex) di \(step.totalSets)"
+                : "Serie \(step.setIndex) di \(step.totalSets)"
+        }
     }
 
     // MARK: - Valori derivati
