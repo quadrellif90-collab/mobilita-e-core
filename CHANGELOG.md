@@ -4,6 +4,16 @@ Il workflow `.github/workflows/ipa.yml` prende da qui la sezione della build che
 pubblicando e la usa come note della release. Se la sezione di quella build non c'è,
 usa il messaggio dell'ultimo commit.
 
+## Build 47
+
+### Il widget del recupero
+
+- Nuovo widget **«Recupero di oggi»**, in misura piccola e media: il punteggio
+  da 0 a 100, il consiglio («Puoi spingere», «Una seduta normale», «Oggi meglio
+  recuperare») e il colore che cambia con il punteggio.
+- Il punteggio si aggiorna quando apri Schede e quando finisci una sessione, con
+  lo stesso calcolo del dettaglio in Integrazioni.
+
 ## Build 46
 
 ### Più leggibile, anche con VoiceOver

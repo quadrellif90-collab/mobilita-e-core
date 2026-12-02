@@ -292,10 +292,127 @@ struct Scheda_di_oggiWidget: Widget {
     }
 }
 
+// MARK: - Recupero di oggi
+
+struct RecuperoEntry: TimelineEntry {
+    let date: Date
+    let score: Int
+    let title: String
+    let hasData: Bool
+
+    static func read(at date: Date) -> RecuperoEntry {
+        let defaults = UserDefaults(suiteName: widgetGroup)
+
+        return RecuperoEntry(
+            date: date,
+            score: defaults?.integer(forKey: "readinessScore") ?? 0,
+            title: defaults?.string(forKey: "readinessTitle") ?? "",
+            hasData: defaults?.object(forKey: "readinessScore") != nil
+        )
+    }
+}
+
+struct RecuperoProvider: TimelineProvider {
+    func placeholder(in context: Context) -> RecuperoEntry {
+        RecuperoEntry(date: Date(), score: 78, title: "Puoi spingere", hasData: true)
+    }
+
+    func getSnapshot(in context: Context, completion: @escaping (RecuperoEntry) -> Void) {
+        completion(RecuperoEntry.read(at: Date()))
+    }
+
+    func getTimeline(in context: Context, completion: @escaping (Timeline<RecuperoEntry>) -> Void) {
+        let entry = RecuperoEntry.read(at: Date())
+        let next = Calendar.current.date(byAdding: .minute, value: 60, to: Date()) ?? Date()
+        completion(Timeline(entries: [entry], policy: .after(next)))
+    }
+}
+
+struct RecuperoEntryView: View {
+    @Environment(\.widgetFamily) private var family
+
+    var entry: RecuperoEntry
+
+    private var tint: Color {
+        if entry.score < 45 { return Color(red: 0.90, green: 0.45, blue: 0.15) }
+        if entry.score < 70 { return Color(red: 0.85, green: 0.60, blue: 0.15) }
+        return Color(red: 0.18, green: 0.50, blue: 0.35)
+    }
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 6) {
+            HStack(spacing: 5) {
+                Text("RECUPERO")
+                    .font(.caption2.weight(.bold))
+                    .kerning(1)
+                    .foregroundStyle(tint)
+
+                Spacer(minLength: 0)
+
+                Image(systemName: "bolt.heart")
+                    .font(.caption2)
+                    .foregroundStyle(tint)
+            }
+
+            if entry.hasData {
+                HStack(alignment: .firstTextBaseline, spacing: 4) {
+                    Text("\(entry.score)")
+                        .font(.system(size: family == .systemSmall ? 34 : 40, weight: .bold, design: .rounded))
+                        .foregroundStyle(tint)
+                        .monospacedDigit()
+
+                    Text("su 100")
+                        .font(.caption2)
+                        .foregroundStyle(.secondary)
+                }
+
+                Text(entry.title)
+                    .font(.headline)
+                    .lineLimit(2)
+                    .minimumScaleFactor(0.85)
+
+                if family != .systemSmall {
+                    Text("Carico, sonno e fastidio degli ultimi giorni: apri l'app per la seduta consigliata.")
+                        .font(.caption2)
+                        .foregroundStyle(.secondary)
+                        .fixedSize(horizontal: false, vertical: true)
+                }
+            } else {
+                Text("Apri l'app")
+                    .font(.headline)
+
+                Text("Il recupero compare dopo qualche sessione.")
+                    .font(.caption2)
+                    .foregroundStyle(.secondary)
+                    .fixedSize(horizontal: false, vertical: true)
+            }
+        }
+        .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .leading)
+        .widgetURL(URL(string: "mobilitacore://today"))
+    }
+}
+
+struct RecuperoWidget: Widget {
+    let kind: String = "com.organizationName.Mobilit--e-Core.recupero.widget"
+
+    var body: some WidgetConfiguration {
+        StaticConfiguration(kind: kind, provider: RecuperoProvider()) { entry in
+            RecuperoEntryView(entry: entry)
+                .containerBackground(for: .widget) {
+                    Color(uiColor: .secondarySystemGroupedBackground)
+                }
+        }
+        .configurationDisplayName("Recupero di oggi")
+        .description("Il punteggio di recupero e il consiglio per la scheda di oggi.")
+        .supportedFamilies([.systemSmall, .systemMedium])
+    }
+}
+
 @main
 struct Scheda_di_oggiBundle: WidgetBundle {
     var body: some Widget {
         Scheda_di_oggiWidget()
+        RecuperoWidget()
         PlayerActivityWidget()
     }
 }

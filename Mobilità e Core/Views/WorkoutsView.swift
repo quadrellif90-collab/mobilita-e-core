@@ -266,6 +266,8 @@ struct WorkoutsView: View {
                 checkpoint = SessionCheckpointStore.load()
                 monthlyPlan = MonthlyPlan.load()
                 TodayWidgetStore.update(workouts: workouts, program: program, sessions: sessions)
+                let advice = ReadinessPlanner.advice(sessions: sessions, health: HealthStore.shared.metrics)
+                TodayWidgetStore.updateReadiness(score: advice.score, title: advice.title)
                 Task { await ProgramReminders.schedule(workouts: workouts, program: program) }
                 consumeToolRequest()
             }
@@ -360,6 +362,9 @@ struct WorkoutsView: View {
                 guard !showing else { return }
                 resumedCheckpoint = nil
                 checkpoint = SessionCheckpointStore.load()
+
+                let advice = ReadinessPlanner.advice(sessions: sessions, health: HealthStore.shared.metrics)
+                TodayWidgetStore.updateReadiness(score: advice.score, title: advice.title)
             }
             .fileImporter(
                 isPresented: $showImporter,

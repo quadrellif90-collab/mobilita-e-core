@@ -32,6 +32,17 @@ enum TodayWidgetStore {
         WidgetCenter.shared.reloadAllTimelines()
     }
 
+    /// Scrive nel widget del recupero il punteggio e il consiglio di oggi.
+    static func updateReadiness(score: Int, title: String) {
+        guard let defaults = UserDefaults(suiteName: suiteName) else { return }
+
+        defaults.set(score, forKey: "readinessScore")
+        defaults.set(title, forKey: "readinessTitle")
+        defaults.set(Date().timeIntervalSince1970, forKey: "readinessAt")
+
+        WidgetCenter.shared.reloadAllTimelines()
+    }
+
     /// "Martedì": il primo giorno con una scheda dopo oggi.
     private static func nextDay(program: [Int: UUID], workouts: [Workout]) -> String {
         let today = WeeklyProgram.todayIndex()
