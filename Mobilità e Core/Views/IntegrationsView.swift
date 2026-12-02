@@ -17,6 +17,10 @@ struct IntegrationsView: View {
     @State private var keyDraft = ""
     @State private var athleteDraft = ""
 
+    /// Punteggi e data della valutazione del movimento, salvati sul dispositivo.
+    @AppStorage("movementScreenScores") private var movementScores = ""
+    @AppStorage("movementScreenTimestamp") private var movementTimestamp = 0.0
+
     private struct ServiceItem: Identifiable {
         let name: String
         let symbol: String
@@ -95,6 +99,7 @@ struct IntegrationsView: View {
                 healthCard
                 intervalsCard
                 readinessCard
+                movementCard
                 servicesCard
                 privacyCard
             }
@@ -504,6 +509,68 @@ struct IntegrationsView: View {
         guard let fitness = intervals.latest?.fitness else { return "—" }
         let fatigue = intervals.latest?.fatigue.map { "\(Int($0.rounded()))" } ?? "—"
         return "\(Int(fitness.rounded())) · \(fatigue)"
+    }
+
+    // MARK: - Valutazione del movimento
+
+    private var movementCard: some View {
+        VStack(alignment: .leading, spacing: 12) {
+            HStack(spacing: 12) {
+                IconBadge(symbol: "figure.mind.and.body", tint: Palette.indigo, size: 42)
+
+                VStack(alignment: .leading, spacing: 2) {
+                    Text("Valutazione del movimento")
+                        .font(.title3.bold())
+                    Text(movementSubtitle)
+                        .font(.caption)
+                        .foregroundStyle(.secondary)
+                }
+
+                Spacer(minLength: 0)
+
+                TagChip(
+                    text: movementScore > 0 ? "\(movementScore)/100" : "5 TEST",
+                    tint: movementScore > 0 ? Palette.green : Color.secondary
+                )
+            }
+
+            Text("Cinque prove di movimento dicono da dove ripartire: il punteggio sceglie le zone da allenare nelle prossime quattro settimane.")
+                .font(.subheadline)
+                .foregroundStyle(.secondary)
+                .fixedSize(horizontal: false, vertical: true)
+
+            NavigationLink {
+                MovementScreenView()
+            } label: {
+                Label(
+                    movementScore > 0 ? "Rivedi la valutazione" : "Fai i cinque test",
+                    systemImage: "figure.mind.and.body"
+                )
+                .font(.subheadline.weight(.semibold))
+                .frame(maxWidth: .infinity)
+            }
+            .buttonStyle(.bordered)
+            .controlSize(.large)
+            .buttonBorderShape(.capsule)
+            .tint(Palette.accent)
+        }
+        .padding(18)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .background(Palette.card, in: RoundedRectangle(cornerRadius: 22, style: .continuous))
+    }
+
+    private var movementScore: Int {
+        MovementScreen.score(MovementScreen.scores(from: movementScores))
+    }
+
+    private var movementSubtitle: String {
+        guard let date = MovementScreen.date(from: movementTimestamp) else {
+            return "Non ancora fatta: due minuti"
+        }
+        if MovementScreen.needsRetest(movementTimestamp) {
+            return "Ultima volta il \(date.formatted(date: .abbreviated, time: .omitted)) · da rifare"
+        }
+        return "Ultima volta il \(date.formatted(date: .abbreviated, time: .omitted))"
     }
 
     // MARK: - Altri servizi

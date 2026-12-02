@@ -43,6 +43,7 @@ Nata per chi vuole un lavoro fatto bene sul movimento — non massa — con atte
 - Note e sensazioni a fine sessione: nota facoltativa, sforzo da 1 a 10 e distretto più sollecitato, nel dettaglio della sessione e nell'export.
 - Diario del dolore: fastidio da 0 a 10 per distretto a fine sessione, con medie per distretto, grafico delle ultime quattro settimane e avviso medico.
 - Avviso di recupero: quando il fastidio delle ultime tre sessioni è alto (media da 6 in su), in cima a Schede compare la card «Oggi meglio recuperare» che spiega e apre «Ritorno dopo infortunio» o «Mobilità quotidiana», scelta sul distretto segnato nel diario.
+- Valutazione del movimento: dalle Integrazioni cinque prove (squat profondo, piegamento in avanti, mano dietro la schiena, equilibrio su una gamba, tenuta del core), ciascuna con un punteggio da «non riesco» a «facile». Il punteggio da 0 a 100 mostra la barra di ogni zona, dice quali due zone allenare nelle prossime quattro settimane con le schede predefinite da cui partire, si condivide come testo e si rifà ogni quattro settimane.
 - Foto dei progressi: una foto per mese davanti e di lato, da Foto o dalla fotocamera, con confronto tra due mesi; restano sul dispositivo e fuori dal backup.
 - Misure del corpo: una rilevazione al mese con peso e circonferenze di vita, torace e coscia, con la variazione rispetto al mese prima, il grafico delle ultime sei rilevazioni e la possibilità di aggiornare o eliminare una rilevazione; restano sul dispositivo e fuori dal backup.
 - Calendario mensile dei giorni allenati con totali del mese.
