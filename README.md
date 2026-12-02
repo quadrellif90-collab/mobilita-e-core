@@ -101,7 +101,7 @@ Nata per chi vuole un lavoro fatto bene sul movimento — non massa — con atte
 | `Data/` | Import della libreria `ExerciseLibrary.json`, schede predefinite e per sport, trasferimento delle schede, statistiche, promemoria, configurazione CloudKit. |
 | `Engine/` | Macchina a stati del player (`WorkoutPlayer`, `PlanBuilder`) e feedback (suoni di sistema e vibrazioni). |
 | `Views/` | Tutte le schermate: Schede, dettaglio scheda, editor, player, libreria, esercizi, storico, calendario, record, statistiche, impostazioni, promemoria, importazione. |
-| `Resources/` | Libreria degli esercizi in JSON. |
+| `Resources/` | Libreria degli esercizi in JSON e la tecnica scritta a mano dei primi 32 esercizi. |
 | `Utils/` | `ApiKeyManager`: le chiavi delle integrazioni nel portachiavi del dispositivo, mai nei sorgenti. |
 
 ### Formato del file di scheda

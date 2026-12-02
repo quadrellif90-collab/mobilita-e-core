@@ -12,6 +12,7 @@ enum LibraryImporter {
         seedExercisesIfNeeded(context: context)
         seedPresetsIfNeeded(context: context)
         seedSportPackagesIfNeeded(context: context)
+        TechniqueImporter.apply(context: context)
     }
 
     // MARK: - Esercizi
