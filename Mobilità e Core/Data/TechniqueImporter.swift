@@ -24,7 +24,7 @@ enum TechniqueImporter {
     }
 
     /// I file con la tecnica scritta a mano, letti in ordine.
-    private static let files = ["ExerciseTechnique", "ExerciseTechnique2"]
+    private static let files = ["ExerciseTechnique", "ExerciseTechnique2", "ExerciseTechnique3", "ExerciseTechnique4"]
 
     private static func items() -> [String: Item] {
         var library: [String: Item] = [:]

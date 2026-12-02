@@ -33,7 +33,7 @@ Nata per chi vuole un lavoro fatto bene sul movimento — non massa — con atte
 - 7 schede predefinite, una per obiettivo: mobilità, stabilità, core, recupero infortuni, prevenzione, tonificazione, cut.
 - 5 pacchetti per sport (corsa, calcio, tennis, nuoto, sci) con riscaldamento, lavoro, defaticamento e stretching sui distretti sollecitati.
 - Esercizi personali: creazione, modifica, eliminazione, icona e GIF.
-- Tecnica per ogni esercizio: i passi di esecuzione numerati, gli errori comuni, come respirare e la versione più facile e più difficile, scritti dall'editor (uno per riga per passi e errori). Per i 114 esercizi della libreria, quando non sono scritti, compaiono le indicazioni generali della categoria con il suggerimento del distretto, segnate come generali.
+- Tecnica per ogni esercizio: i passi di esecuzione numerati, gli errori comuni, come respirare e la versione più facile e più difficile, scritti a mano per **tutti e 114 esercizi** della libreria (uno per riga per passi e errori). I testi si possono cambiare dall'editor; se un campo è vuoto, tornano le indicazioni generali della categoria con il suggerimento del distretto, segnate come generali.
 - Esercizi preferiti: stella nella libreria, sezione «Preferiti» in cima e filtro dedicato, con la stella anche nel dettaglio.
 - I miei attrezzi: nelle impostazioni scegli corpo libero, elastici leggeri, medi o forti e manubri; nella Libreria il filtro «I miei attrezzi» mostra solo gli esercizi eseguibili con quello che hai, gli altri portano scritto l'attrezzo mancante e nel dettaglio delle schede le voci da fare con un attrezzo che non hai sono segnate prima di iniziare.
 - Ricerca: barra in Libreria e in Schede. Nella Libreria filtra gli esercizi per nome e per istruzioni insieme ai filtri, in Schede cerca il titolo delle schede e anche le schede che contengono un esercizio scritto nella ricerca; quando non c'è nessun risultato il messaggio mostra il testo cercato e il comando per togliere la ricerca.
@@ -101,7 +101,7 @@ Nata per chi vuole un lavoro fatto bene sul movimento — non massa — con atte
 | `Data/` | Import della libreria `ExerciseLibrary.json`, schede predefinite e per sport, trasferimento delle schede, statistiche, promemoria, configurazione CloudKit. |
 | `Engine/` | Macchina a stati del player (`WorkoutPlayer`, `PlanBuilder`) e feedback (suoni di sistema e vibrazioni). |
 | `Views/` | Tutte le schermate: Schede, dettaglio scheda, editor, player, libreria, esercizi, storico, calendario, record, statistiche, impostazioni, promemoria, importazione. |
-| `Resources/` | Libreria degli esercizi in JSON e la tecnica scritta a mano dei primi 32 esercizi. |
+| `Resources/` | Libreria degli esercizi in JSON e la tecnica scritta a mano di tutti e 114 esercizi, in quattro file. |
 | `Utils/` | `ApiKeyManager`: le chiavi delle integrazioni nel portachiavi del dispositivo, mai nei sorgenti. |
 
 ### Formato del file di scheda
