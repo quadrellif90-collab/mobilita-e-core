@@ -5,42 +5,30 @@ on:
   push:
     branches: [main]
 
-# Nessun gruppo di concorrenza: una build non deve aspettare un'altra (e non
-# viene annullata da un push nuovo), così ognuna arriva alla sua release.
 permissions:
   contents: write
 
+# Una sola build per volta: un push nuovo annulla quella ancora in coda, così le
+# richieste non si accumulano su un runner macOS che non riesce a servirle. La
+# build che conta è sempre l'ultima, e contiene anche il lavoro delle precedenti.
+concurrency:
+  group: ipa-main
+  cancel-in-progress: true
+
 jobs:
-  # I test hanno un job loro: se un test fallisce si vede su GitHub, e l'IPA
-  # della build esce lo stesso.
-  test:
-    runs-on: macos-15
-    timeout-minutes: 45
-    steps:
-      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
-        with:
-          persist-credentials: false
-
-      - name: Test dell'app
-        run: |
-          set -o pipefail
-          xcodebuild test \
-            -project "Mobilità e Core.xcodeproj" \
-            -scheme "Mobilità e Core" \
-            -destination 'platform=iOS Simulator,name=iPhone 16' \
-            CODE_SIGNING_ALLOWED=NO \
-            CODE_SIGNING_REQUIRED=NO
-
   ipa:
-    # macos-15 (Xcode 16) ha molta più capacità di macos-26: l'app ha come
-    # minimo iOS 17, quindi la compila anche l'SDK iOS 18.
     runs-on: macos-15
-    timeout-minutes: 90
+    timeout-minutes: 120
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
           persist-credentials: false
           fetch-depth: 0
+
+      - name: Versioni di Xcode disponibili
+        run: |
+          ls /Applications | grep -i xcode || true
+          xcodebuild -version || true
 
       # La versione per il sideload non chiede capacità protette: senza iCloud,
       # Salute e App Group un Apple ID gratuito può firmarla e installarla.
@@ -61,11 +49,6 @@ jobs:
           <dict/>
           </plist>
           PLIST
-
-      - name: Versioni di Xcode disponibili
-        run: |
-          ls /Applications | grep -i xcode || true
-          xcodebuild -version || true
 
       - name: Compila per iPhone, senza firma
         run: |
@@ -136,3 +119,19 @@ jobs:
             --title "Mobilità e Core · build $VER" \
             --notes-file "Note-release.md" \
             --latest
+
+      # I test vengono dopo la release: se qualcuno fallisce la build è già
+      # pubblicata, ma il rosso resta visibile su GitHub. Lo schema condiviso
+      # (xcshareddata) dichiara l'azione di test, che uno schema generato non ha.
+      - name: Test dell'app
+        run: |
+          set -o pipefail
+          xcrun simctl list devices available | head -n 40 || true
+          xcodebuild test \
+            -project "Mobilità e Core.xcodeproj" \
+            -scheme "Mobilità e Core" \
+            -configuration Debug \
+            -destination 'platform=iOS Simulator,name=iPhone 16' \
+            -derivedDataPath build-tests \
+            CODE_SIGNING_ALLOWED=NO \
+            CODE_SIGNING_REQUIRED=NO

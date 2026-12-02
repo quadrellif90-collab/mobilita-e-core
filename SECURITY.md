@@ -19,7 +19,8 @@
 | Foto dei progressi e misure | Archivio dell'app, fuori dal file di backup e da CloudKit |
 | Profilo (età, altezza, peso, infortuni) | Preferenze del telefono, fuori dal file di backup, da CloudKit e da ogni server |
 | Chiave di Intervals e identificativo atleta | Portachiavi del dispositivo (`kSecAttrAccessibleWhenUnlockedThisDeviceOnly`) |
-| Sessioni in Apple Salute | Solo come allenamento, e solo se il permesso di scrittura è attivo |
+| Salute: sessioni e respiro | Allenamento e minuti di consapevolezza, solo con il permesso di scrittura; battito a riposo, variabilità, sonno, allenamenti e peso si leggono e non lasciano il telefono |
+| Dati del widget | App Group condiviso con l'estensione: solo titolo, minuti e stato della scheda di oggi |
 | Backup completo | File esportato dall'utente, dove decide di salvarlo |
 
 ## Segnalare un problema

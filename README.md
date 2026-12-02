@@ -138,9 +138,11 @@ Mobilità e Core/
 │                    ProgressPhoto e le enumerazioni (distretti, categorie, obiettivi,
 │                    fasi, sport, attrezzi, modalità)
 ├── Data/            libreria, schede predefinite e per sport, trasferimento delle
-│                    schede, statistiche, promemoria, integrazioni, profilo, backup,
-│                    iCloud
-├── Engine/          player (WorkoutPlayer, PlanBuilder), feedback e voce che guida
+│                    schede, statistiche, promemoria, integrazioni, profilo, piano
+│                    di quattro settimane, routine di oggi, traguardi, aggiornamenti,
+│                    backup, iCloud
+├── Engine/          player (WorkoutPlayer, PlanBuilder), punto di ripresa della
+│                    sessione, feedback e voce che guida
 ├── Views/           tutte le schermate
 ├── Resources/       ExerciseLibrary.json e la tecnica scritta a mano (4 file)
 ├── Intents/         «Avvia la scheda di oggi» per Siri e i comandi rapidi
@@ -151,8 +153,8 @@ Scheda di oggi/      il widget (Home, schermata di blocco, Live Activity)
 | Cartella | Contenuto |
 | --- | --- |
 | `Models/` | Modelli SwiftData e enumerazioni di dominio. |
-| `Data/` | Import, schede predefinite e per sport, trasferimento, statistiche, promemoria, integrazioni, profilo, schema e migrazione, configurazione CloudKit. |
-| `Engine/` | Macchina a stati del player, feedback, voce che guida. |
+| `Data/` | Import, schede predefinite e per sport, trasferimento, statistiche, promemoria, integrazioni, profilo, piano di quattro settimane, routine di oggi, traguardi, aggiornamenti, schema e migrazione, configurazione CloudKit. |
+| `Engine/` | Macchina a stati del player, punto di ripresa della sessione, feedback, voce che guida. |
 | `Views/` | Schede, dettaglio scheda, editor, player, libreria, esercizi, storico, calendario, record, statistiche, impostazioni, promemoria, importazione. |
 | `Resources/` | Libreria degli esercizi in JSON e la tecnica scritta a mano di tutti e 114. |
 | `Intents/` | Comandi rapidi per Siri: apri il player sulla scheda di oggi. |
@@ -202,7 +204,7 @@ Si importa da **Schede → + → Importa scheda**. Gli esercizi non più present
 ## Dati, privacy e iCloud
 
 - I dati stanno sul dispositivo e, se iCloud è attivo, nel **database privato** dell'utente: nessun server dell'app.
-- Le sessioni si scrivono in Apple Salute come allenamento solo se dai il permesso, e nient'altro viene scritto in Salute.
+- In Apple Salute le sessioni si scrivono come allenamento e il respiro guidato come minuti di consapevolezza, solo se dai il permesso; l'app legge battito a riposo, variabilità, sonno, allenamenti e peso, e nient'altro.
 - Il profilo (età, altezza, peso e infortuni) sta nelle preferenze del telefono e non passa da nessun server: generatore e consigli lo leggono senza uscire dal dispositivo.
 - Le dimostrazioni online sono un catalogo pubblico di wger.de (CC BY-SA 4): l'immagine e il video arrivano da internet e la cache del catalogo resta sul telefono, fuori dal backup.
 - Nessun account, nessun tracciamento, nessuna pubblicità. Le GIF restano nell'archivio dell'app e viaggiano con la sincronizzazione.
@@ -218,11 +220,11 @@ Per installare su un dispositivo reale serve abilitare iCloud per l'App ID:
 
 ## Sviluppo
 
-**Requisiti**: Xcode 26 o successivo (SDK iOS 26), iPhone o iPad con iOS 17 o successivo, nessuna libreria di terze parti (SwiftUI, SwiftData, CloudKit, Swift Charts, PhotosUI, UserNotifications, WidgetKit, ActivityKit, HealthKit, App Intents).
+**Requisiti**: Xcode 16 o successivo, iPhone o iPad con iOS 17 o successivo, nessuna libreria di terze parti (SwiftUI, SwiftData, CloudKit, Swift Charts, PhotosUI, UserNotifications, WidgetKit, ActivityKit, HealthKit, App Intents).
 
-**Build dell'IPA**: il workflow [`.github/workflows/ipa.yml`](.github/workflows/ipa.yml) compila per iPhone senza firma, crea `MobilitaECore.ipa`, lo allega alla release `ipa-build-…` con le note del file [`CHANGELOG.md`](CHANGELOG.md) e lo lascia anche come artefatto. Parte da solo a ogni push su `main` o a mano da **Actions → IPA → Run workflow**.
+**Build dell'IPA**: il workflow [`.github/workflows/ipa.yml`](.github/workflows/ipa.yml) compila per iPhone senza firma, crea `MobilitaECore.ipa`, lo allega alla release `ipa-build-…` con le note del file [`CHANGELOG.md`](CHANGELOG.md) e lo lascia anche come artefatto. Parte da solo a ogni push su `main` o a mano da **Actions → IPA → Run workflow**. Una sola run per volta: un push nuovo annulla quella rimasta in coda, così le richieste non si accumulano sui pochi runner macOS.
 
-**Test**: un job separato dello stesso workflow esegue `xcodebuild test` sul simulatore (profilo, generatore, piano di quattro settimane, consigli, routine di oggi, ripresa della sessione). L'esito è indipendente da quello dell'IPA: se un test fallisce si vede su GitHub e la build viene pubblicata lo stesso. Da Xcode: Product → Test.
+**Test**: dopo la release, lo stesso job esegue `xcodebuild test` sul simulatore con lo schema condiviso in `xcshareddata/xcschemes/Mobilità e Core.xcscheme` (uno schema generato non avrebbe l'azione di test). La suite copre profilo, generatore, piano di quattro settimane, consigli di recupero, routine di oggi, ripresa della sessione, sforzo per esercizio, settimana alleggerita, traguardi, CSV e cache dei modelli. Se un test fallisce la build è già pubblicata, ma il rosso resta visibile su GitHub. Da Xcode: Product → Test.
 
 ---
 
@@ -237,7 +239,7 @@ Per installare su un dispositivo reale serve abilitare iCloud per l'App ID:
 
 ## Verifica manuale consigliata
 
-- Al primo avvio: 114 esercizi nella Libreria e 12 schede predefinite (7 per obiettivo + 5 pacchetti sport).
+- Al primo avvio: 114 esercizi nella Libreria e 15 schede predefinite (7 per obiettivo + 8 pacchetti sport).
 - Primo avvio su un telefono senza dati: i cinque passi devono finire con i giorni scelti in Schede e con la scheda di oggi nel widget; «Rivedi il primo avvio» in Impostazioni deve salvare il profilo senza cambiare la settimana.
 - Routine di oggi: in un giorno senza scheda la card deve comparire con 5, 10 e 15 minuti, «Cambiala» deve cambiare gli esercizi e «Inizia» deve aprire il player.
 - Ripresa: avvia una scheda, fai due passi, chiudi l'app dal multitasking e riaprila: in Schede deve comparire «Sessione interrotta» con il tempo fatto, e «Riprendi» deve ripartire in pausa dallo stesso esercizio.

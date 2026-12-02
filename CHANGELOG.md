@@ -286,6 +286,13 @@ usa il messaggio dell'ultimo commit.
   gratuito la firma e la installa. I dati restano sul telefono, la sincronizzazione
   non c'è e il widget mostra il segnaposto.
 
+## Build 21
+
+### Build di passaggio
+
+- Nessun cambiamento visibile: è la build in cui si è preparata la variante per
+  il sideload, descritta nella 22. La sezione mancava nelle note.
+
 ## Build 20
 
 ### Dimostrazioni online
