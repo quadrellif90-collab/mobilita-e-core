@@ -23,23 +23,35 @@ enum CloudSync {
     /// Contenitore con il database privato di CloudKit. Se CloudKit non è
     /// disponibile l'app continua sull'archivio locale e lo segnala nelle impostazioni.
     static func makeContainer() -> ModelContainer {
-        let schema = schema
-
-        do {
+        if allowsCloud {
             let cloudConfiguration = ModelConfiguration(
                 schema: schema,
                 cloudKitDatabase: .private(containerIdentifier)
             )
-            return try ModelContainer(for: schema, configurations: [cloudConfiguration])
-        } catch {
-            CloudSyncMonitor.shared.reportContainerError(error.localizedDescription)
+
+            if let container = try? ModelContainer(for: schema, configurations: [cloudConfiguration]) {
+                return container
+            }
+            CloudSyncMonitor.shared.reportContainerError(
+                "Non riesco ad aprire il database su iCloud."
+            )
         }
 
-        do {
-            let localConfiguration = ModelConfiguration(schema: schema, cloudKitDatabase: .none)
-            return try ModelContainer(for: schema, configurations: [localConfiguration])
-        } catch {
-            fatalError("Non riesco ad aprire l'archivio locale: \(error)")
+        let localConfiguration = ModelConfiguration(schema: schema, cloudKitDatabase: .none)
+        if let container = try? ModelContainer(for: schema, configurations: [localConfiguration]) {
+            return container
         }
+
+        fatalError("Non riesco ad aprire l'archivio locale.")
+    }
+
+    /// Nella variante per il sideload iCloud non c'è: il database sta solo sul
+    /// telefono, così l'app non chiede un contenitore che non può esistere.
+    private static var allowsCloud: Bool {
+#if SIDELOAD
+        return false
+#else
+        return true
+#endif
     }
 }

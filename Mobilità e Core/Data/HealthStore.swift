@@ -27,7 +27,14 @@ struct HealthMetrics {
 final class HealthStore {
     static let shared = HealthStore()
 
-    let isAvailable = HKHealthStore.isHealthDataAvailable()
+    /// Nella variante per il sideload Apple Salute non è collegata.
+    let isAvailable: Bool = {
+#if SIDELOAD
+        return false
+#else
+        return HKHealthStore.isHealthDataAvailable()
+#endif
+    }()
 
     private let store = HKHealthStore()
 

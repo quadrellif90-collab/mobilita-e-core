@@ -4,6 +4,16 @@ Il workflow `.github/workflows/ipa.yml` prende da qui la sezione della build che
 pubblicando e la usa come note della release. Se la sezione di quella build non c'è,
 usa il messaggio dell'ultimo commit.
 
+## Build 25
+
+### Icona e avvio
+
+- L'app ha un'icona vera (figura in teal con l'accento arancione): prima il
+  pacchetto non aveva nessuna immagine e sullo schermo il posto restava vuoto.
+- Nella variante per il sideload iCloud e Salute sono compilate fuori
+  (`SIDELOAD`): l'app non chiede un contenitore CloudKit che senza iCloud non
+  può esistere, quindi non si chiude più appena parte.
+
 ## Build 24
 
 ### Nome dell'app senza accenti nel file
