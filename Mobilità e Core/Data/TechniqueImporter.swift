@@ -23,17 +23,24 @@ enum TechniqueImporter {
         let piuDifficile: String
     }
 
-    private static func items() -> [String: Item] {
-        guard
-            let url = Bundle.main.url(forResource: "ExerciseTechnique", withExtension: "json"),
-            let data = try? Data(contentsOf: url),
-            let file = try? JSONDecoder().decode(File.self, from: data)
-        else { return [:] }
+    /// I file con la tecnica scritta a mano, letti in ordine.
+    private static let files = ["ExerciseTechnique", "ExerciseTechnique2"]
 
+    private static func items() -> [String: Item] {
         var library: [String: Item] = [:]
-        for item in file.techniques {
-            library[item.id] = item
+
+        for name in files {
+            guard
+                let url = Bundle.main.url(forResource: name, withExtension: "json"),
+                let data = try? Data(contentsOf: url),
+                let file = try? JSONDecoder().decode(File.self, from: data)
+            else { continue }
+
+            for item in file.techniques {
+                library[item.id] = item
+            }
         }
+
         return library
     }
 
