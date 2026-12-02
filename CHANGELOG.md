@@ -4,6 +4,15 @@ Il workflow `.github/workflows/ipa.yml` prende da qui la sezione della build che
 pubblicando e la usa come note della release. Se la sezione di quella build non c'è,
 usa il messaggio dell'ultimo commit.
 
+## Build 24
+
+### Nome dell'app senza accenti nel file
+
+- L'app dentro l'IPA ora si chiama `MobilitaECore` (e il widget `SchedaDiOggi`),
+  senza accenti nel nome del file e della cartella: alcuni programmi di sideload
+  rifiutano un'app con lettere accentate nel pacchetto. Sul telefono il nome resta
+  «Mobilità e Core» e il widget «Scheda di oggi».
+
 ## Build 23
 
 ### Si installa da iOS 17 in su

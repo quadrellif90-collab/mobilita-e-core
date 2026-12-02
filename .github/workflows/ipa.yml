@@ -68,15 +68,15 @@ jobs:
       - name: Crea l'IPA da firmare con SideStore, Sideloadly o AltStore
         run: |
           mkdir -p Payload
-          ditto "build/Build/Products/Release-iphoneos/Mobilità e Core.app" "Payload/Mobilità e Core.app"
+          ditto "build/Build/Products/Release-iphoneos/MobilitaECore.app" "Payload/MobilitaECore.app"
           ditto -c -k --sequesterRsrc --keepParent Payload "MobilitaECore.ipa"
           ls -lh "MobilitaECore.ipa"
-          /usr/libexec/PlistBuddy -c 'Print :CFBundleShortVersionString' "Payload/Mobilità e Core.app/Info.plist" || true
-          /usr/libexec/PlistBuddy -c 'Print :CFBundleVersion' "Payload/Mobilità e Core.app/Info.plist" || true
+          /usr/libexec/PlistBuddy -c 'Print :CFBundleShortVersionString' "Payload/MobilitaECore.app/Info.plist" || true
+          /usr/libexec/PlistBuddy -c 'Print :CFBundleVersion' "Payload/MobilitaECore.app/Info.plist" || true
 
       - name: Prepara le note della release
         run: |
-          VER=$(/usr/libexec/PlistBuddy -c 'Print :CFBundleVersion' "Payload/Mobilità e Core.app/Info.plist")
+          VER=$(/usr/libexec/PlistBuddy -c 'Print :CFBundleVersion' "Payload/MobilitaECore.app/Info.plist")
           {
             echo "IPA senza firma, aggiornato alla build $VER."
             echo
@@ -106,7 +106,7 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          VER=$(/usr/libexec/PlistBuddy -c 'Print :CFBundleVersion' "Payload/Mobilità e Core.app/Info.plist")
+          VER=$(/usr/libexec/PlistBuddy -c 'Print :CFBundleVersion' "Payload/MobilitaECore.app/Info.plist")
           TAG="ipa-build-$VER"
           if gh release view "$TAG" >/dev/null 2>&1; then gh release delete "$TAG" --yes --cleanup-tag; fi
           gh release create "$TAG" "MobilitaECore.ipa" \

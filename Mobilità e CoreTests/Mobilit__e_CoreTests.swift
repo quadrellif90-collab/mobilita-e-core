@@ -4,7 +4,7 @@
 //
 
 import Testing
-@testable import Mobilit__e_Core
+@testable import MobilitaECore
 
 struct Mobilit__e_CoreTests {
 

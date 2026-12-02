@@ -50,11 +50,11 @@
 /* End PBXCopyFilesBuildPhase section */
 
 /* Begin PBXFileReference section */
-		0A0000000000000000000003 /* Mobilità e Core.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "Mobilità e Core.app"; sourceTree = BUILT_PRODUCTS_DIR; };
+		0A0000000000000000000003 /* MobilitaECore.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = MobilitaECore.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		0A0000000000000000000023 /* Mobilità e CoreTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = "Mobilità e CoreTests.xctest"; sourceTree = BUILT_PRODUCTS_DIR; };
 		0A0000000000000000000033 /* Mobilità e CoreUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = "Mobilità e CoreUITests.xctest"; sourceTree = BUILT_PRODUCTS_DIR; };
 		112D943D237A3E934D9B56C2 /* Info.plist */ = {isa = PBXFileReference; explicitFileType = text.plist; lastKnownFileType = text.plist.xml; name = Info.plist; path = Info.plist; sourceTree = "<group>"; };
-		4EF55F2F9A2025EF328FFDAD /* Scheda di oggi.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; name = "Scheda di oggi.appex"; path = "Scheda di oggi.appex"; sourceTree = BUILT_PRODUCTS_DIR; };
+		4EF55F2F9A2025EF328FFDAD /* Scheda di oggi.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; name = "Scheda di oggi.appex"; path = "SchedaDiOggi.appex"; sourceTree = BUILT_PRODUCTS_DIR; };
 		5C158B96EFD25EEED3037CB4 /* Scheda di oggi.swift */ = {isa = PBXFileReference; explicitFileType = sourcecode.swift; lastKnownFileType = sourcecode.swift; name = "Scheda di oggi.swift"; path = "Scheda di oggi.swift"; sourceTree = "<group>"; };
 		6337F354E48C8E3764E38192 /* Mobilità e Core.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; name = "Mobilità e Core.entitlements"; path = "Mobilità e Core/Mobilità e Core.entitlements"; sourceTree = "<group>"; };
 		8C6E97E1531B5330BD7ACEB2 /* Scheda di oggi.entitlements */ = {isa = PBXFileReference; explicitFileType = text.plist.entitlements; lastKnownFileType = text.plist.entitlements; name = "Scheda di oggi.entitlements"; path = "Scheda di oggi.entitlements"; sourceTree = "<group>"; };
@@ -180,7 +180,7 @@
 			name = "Mobilità e Core";
 			packageProductDependencies = (
 			);
-			productName = "Mobilità e Core";
+			productName = MobilitaECore;
 			productReference = 0A0000000000000000000003 /* Mobilità e Core.app */;
 			productType = "com.apple.product-type.application";
 		};
@@ -245,7 +245,7 @@
 			name = "Scheda di oggi";
 			packageProductDependencies = (
 			);
-			productName = "Scheda di oggi";
+			productName = SchedaDiOggi;
 			productReference = 4EF55F2F9A2025EF328FFDAD /* Scheda di oggi.appex */;
 			productType = "com.apple.product-type.app-extension";
 		};
@@ -503,7 +503,7 @@
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_ENTITLEMENTS = "Mobilità e Core/Mobilità e Core.entitlements";
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 23;
+				CURRENT_PROJECT_VERSION = 24;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = NO;
 				INFOPLIST_FILE = "Mobilità e Core/Info.plist";
@@ -519,7 +519,7 @@
 				);
 				MARKETING_VERSION = 1.0;
 				PRODUCT_BUNDLE_IDENTIFIER = "com.organizationName.Mobilit--e-Core";
-				PRODUCT_NAME = "$(TARGET_NAME)";
+				PRODUCT_NAME = MobilitaECore;
 				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
 				SUPPORTS_MACCATALYST = NO;
 				SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = NO;
@@ -537,7 +537,7 @@
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_ENTITLEMENTS = "Mobilità e Core/Mobilità e Core.entitlements";
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 23;
+				CURRENT_PROJECT_VERSION = 24;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = NO;
 				INFOPLIST_FILE = "Mobilità e Core/Info.plist";
@@ -553,7 +553,7 @@
 				);
 				MARKETING_VERSION = 1.0;
 				PRODUCT_BUNDLE_IDENTIFIER = "com.organizationName.Mobilit--e-Core";
-				PRODUCT_NAME = "$(TARGET_NAME)";
+				PRODUCT_NAME = MobilitaECore;
 				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
 				SUPPORTS_MACCATALYST = NO;
 				SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = NO;
@@ -569,7 +569,7 @@
 			buildSettings = {
 				BUNDLE_LOADER = "$(TEST_HOST)";
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 23;
+				CURRENT_PROJECT_VERSION = 24;
 				GENERATE_INFOPLIST_FILE = YES;
 				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
 				MARKETING_VERSION = 1.0;
@@ -578,7 +578,7 @@
 				SWIFT_EMIT_LOC_STRINGS = NO;
 				SWIFT_VERSION = 5.0;
 				TARGETED_DEVICE_FAMILY = "1,2";
-				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Mobilità e Core.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/Mobilità e Core";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/MobilitaECore.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/MobilitaECore";
 			};
 			name = Debug;
 		};
@@ -587,7 +587,7 @@
 			buildSettings = {
 				BUNDLE_LOADER = "$(TEST_HOST)";
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 23;
+				CURRENT_PROJECT_VERSION = 24;
 				GENERATE_INFOPLIST_FILE = YES;
 				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
 				MARKETING_VERSION = 1.0;
@@ -596,7 +596,7 @@
 				SWIFT_EMIT_LOC_STRINGS = NO;
 				SWIFT_VERSION = 5.0;
 				TARGETED_DEVICE_FAMILY = "1,2";
-				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Mobilità e Core.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/Mobilità e Core";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/MobilitaECore.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/MobilitaECore";
 			};
 			name = Release;
 		};
@@ -604,7 +604,7 @@
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 23;
+				CURRENT_PROJECT_VERSION = 24;
 				GENERATE_INFOPLIST_FILE = YES;
 				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
 				MARKETING_VERSION = 1.0;
@@ -621,7 +621,7 @@
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 23;
+				CURRENT_PROJECT_VERSION = 24;
 				GENERATE_INFOPLIST_FILE = YES;
 				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
 				MARKETING_VERSION = 1.0;
@@ -640,7 +640,7 @@
 				APPLICATION_EXTENSION_API_ONLY = YES;
 				CODE_SIGN_ENTITLEMENTS = "Scheda di oggi/Scheda di oggi.entitlements";
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 23;
+				CURRENT_PROJECT_VERSION = 24;
 				DEVELOPMENT_LANGUAGE = en;
 				EXECUTABLE_NAME = "$(PRODUCT_NAME)";
 				GENERATE_INFOPLIST_FILE = NO;
@@ -655,7 +655,7 @@
 				PRODUCT_BUNDLE_IDENTIFIER = "com.organizationName.Mobilit--e-Core.schedadioggi";
 				PRODUCT_BUNDLE_PACKAGE_TYPE = "XPC!";
 				PRODUCT_MODULE_NAME = Scheda_di_oggi;
-				PRODUCT_NAME = "$(TARGET_NAME)";
+				PRODUCT_NAME = SchedaDiOggi;
 				SDKROOT = iphoneos;
 				SKIP_INSTALL = YES;
 				SWIFT_EMIT_LOC_STRINGS = YES;
@@ -670,7 +670,7 @@
 				APPLICATION_EXTENSION_API_ONLY = YES;
 				CODE_SIGN_ENTITLEMENTS = "Scheda di oggi/Scheda di oggi.entitlements";
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 23;
+				CURRENT_PROJECT_VERSION = 24;
 				DEVELOPMENT_LANGUAGE = en;
 				EXECUTABLE_NAME = "$(PRODUCT_NAME)";
 				GENERATE_INFOPLIST_FILE = NO;
@@ -685,7 +685,7 @@
 				PRODUCT_BUNDLE_IDENTIFIER = "com.organizationName.Mobilit--e-Core.schedadioggi";
 				PRODUCT_BUNDLE_PACKAGE_TYPE = "XPC!";
 				PRODUCT_MODULE_NAME = Scheda_di_oggi;
-				PRODUCT_NAME = "$(TARGET_NAME)";
+				PRODUCT_NAME = SchedaDiOggi;
 				SDKROOT = iphoneos;
 				SKIP_INSTALL = YES;
 				SWIFT_EMIT_LOC_STRINGS = YES;
