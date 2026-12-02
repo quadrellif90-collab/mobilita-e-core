@@ -63,6 +63,9 @@ struct Profile: Codable, Equatable {
 
     static let storageKey = "personalProfile"
 
+    /// Dice che il primo avvio guidato è stato fatto.
+    static let onboardingKey = "didCompleteOnboarding"
+
     static let standard = Profile(
         age: 35,
         heightCm: 175,

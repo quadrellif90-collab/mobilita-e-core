@@ -9,8 +9,11 @@ import SwiftUI
 struct ContentView: View {
     @Environment(\.modelContext) private var modelContext
     @Environment(\.scenePhase) private var scenePhase
+    @Query private var sessions: [WorkoutSession]
     @State private var didBootstrap = false
+    @State private var showOnboarding = false
     @AppStorage(TodayWidgetStore.openTodayKey) private var openTodayRequest = false
+    @AppStorage(Profile.onboardingKey) private var didCompleteOnboarding = false
 
     var body: some View {
         TabView {
@@ -28,6 +31,9 @@ struct ContentView: View {
                 }
         }
         .tint(Palette.accent)
+        .fullScreenCover(isPresented: $showOnboarding) {
+            OnboardingView()
+        }
         .onOpenURL { url in
             guard url.scheme?.lowercased() == TodayWidgetStore.urlScheme else { return }
             NotificationCenter.default.post(name: .openTodayWorkout, object: nil)
@@ -38,6 +44,11 @@ struct ContentView: View {
             LibraryImporter.bootstrap(context: modelContext)
             LibraryImporter.deduplicate(context: modelContext)
             openRequestedToday()
+            // Il primo avvio si vede solo su un telefono ancora senza dati:
+            // chi aggiorna da una build vecchia non perde il programma.
+            showOnboarding = !didCompleteOnboarding
+                && WeeklyProgram.load().isEmpty
+                && sessions.isEmpty
         }
         .onChange(of: openTodayRequest) { _, open in
             guard open else { return }

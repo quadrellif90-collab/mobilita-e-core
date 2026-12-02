@@ -4,6 +4,24 @@ Il workflow `.github/workflows/ipa.yml` prende da qui la sezione della build che
 pubblicando e la usa come note della release. Se la sezione di quella build non c'è,
 usa il messaggio dell'ultimo commit.
 
+## Build 29
+
+### Primo avvio in cinque passi
+
+- Al primo avvio l'app chiede obiettivo, esperienza, giorni e minuti,
+  attrezzi e distretti da proteggere, e infine Apple Salute: con «Prepara la
+  settimana» salva il profilo, compone la **prima settimana** e la mette in
+  Schede e nel programma settimanale.
+- Il widget della scheda di oggi si aggiorna subito con i giorni appena
+  creati; i promemoria restano spenti finché non li accendi nelle
+  impostazioni.
+- Senza esercizi adatti agli attrezzi scelti il primo avvio lo dice e lascia
+  continuare: la settimana si genera dopo da Schede → «+».
+- «Salta» chiude il primo avvio e lascia i valori di partenza; profilo,
+  attrezzi e protezione si cambiano da Impostazioni.
+- In Impostazioni → Persona, «Rivedi il primo avvio» riapre i cinque passi:
+  salva il profilo e gli attrezzi e non tocca la settimana.
+
 ## Build 28
 
 ### Profilo personale collegato a generatore e consigli

@@ -46,6 +46,7 @@ Vuoi compilarlo da te? Apri `Mobilità e Core.xcodeproj` in Xcode, scegli un sim
 
 | Schermata | Cosa fa |
 | --- | --- |
+| **Primo avvio** | Cinque passi con obiettivo, esperienza, giorni e minuti, attrezzi, distretti da proteggere e Apple Salute; compone la prima settimana |
 | **Schede** | Schede predefinite e personali, pacchetti per sport, preferite, ricerca, settimana di scarico, programma settimanale, genera la settimana, avviso di recupero |
 | **Dettaglio scheda** | Blocchi con fasi, serie, recuperi, attrezzi e carichi, riscaldamento prima, duplica, esporta, avvia |
 | **Profilo** | Età, altezza e peso, esperienza, giorni e minuti, obiettivo e distretti da proteggere; da qui arrivano generatore e consigli |
@@ -54,7 +55,7 @@ Vuoi compilarlo da te? Apri `Mobilità e Core.xcodeproj` in Xcode, scegli un sim
 | **Player** | Countdown, intervalli lavoro/riposo, serie e ripetizioni, pausa, salto, beep, voce che guida, Live Activity |
 | **Storico** | Sessioni per giorno, dettaglio, calendario, record, confronti, ripeti, esporta |
 | **Statistiche** | Grafici, distretti, obiettivi, attrezzi, report del mese, confronto mesi, il tuo anno, la costanza, la mappa del corpo |
-| **Impostazioni** | Player, profilo personale, promemoria, attrezzi che hai, backup, iCloud, integrazioni |
+| **Impostazioni** | Player, profilo personale, primo avvio, promemoria, attrezzi che hai, backup, iCloud, integrazioni |
 
 ### Allenamento
 
@@ -108,6 +109,7 @@ Vuoi compilarlo da te? Apri `Mobilità e Core.xcodeproj` in Xcode, scegli un sim
 ### Altro
 
 - Integrazioni: **Apple Salute** in lettura (battito a riposo, variabilità, sonno e allenamenti) e in scrittura (ogni sessione entra in Salute come allenamento), e **Intervals.icu** con la chiave API personale.
+- Primo avvio: cinque passi (obiettivo, esperienza, giorni e minuti, attrezzi, distretti da proteggere, Apple Salute) che salvano il profilo e compongono la prima settimana; «Salta» lascia i valori di partenza e «Rivedi il primo avvio», in Impostazioni → Persona, riapre i passi senza toccare la settimana.
 - Profilo personale: età, altezza e peso, esperienza, giorni e minuti, obiettivo e distretti da proteggere per infortuni o fastidi; da lì arrivano generatore e consigli — punteggio di recupero, giorni fatti negli ultimi sette, prossima seduta e avviso del diario del dolore — con i dati di Apple Salute solo se l'interruttore è acceso.
 - La chiave di Intervals resta nel portachiavi dell'iPhone, mai nei sorgenti né nel backup.
 - Sincronizzazione con il database privato di iCloud (SwiftData + CloudKit), con indicatore di stato nelle impostazioni.
@@ -223,6 +225,7 @@ Per installare su un dispositivo reale serve abilitare iCloud per l'App ID:
 ## Verifica manuale consigliata
 
 - Al primo avvio: 114 esercizi nella Libreria e 12 schede predefinite (7 per obiettivo + 5 pacchetti sport).
+- Primo avvio su un telefono senza dati: i cinque passi devono finire con i giorni scelti in Schede e con la scheda di oggi nel widget; «Rivedi il primo avvio» in Impostazioni deve salvare il profilo senza cambiare la settimana.
 - Profilo: metti «Ginocchia» fra i distretti da proteggere e genera la settimana: gli esercizi su quel distretto non devono comparire (tranne la mobilità), e i giorni devono partire dai valori del profilo.
 - Avvia una scheda: countdown, serie, recuperi, pausa, salto, riepilogo e voce nello Storico.
 - Cerca la dimostrazione online di un esercizio e salvala: deve comparire nel player.

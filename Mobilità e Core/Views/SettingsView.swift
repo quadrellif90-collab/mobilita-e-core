@@ -30,6 +30,7 @@ struct SettingsView: View {
 
     @State private var showReminders = false
     @State private var showBackup = false
+    @State private var showIntro = false
 
     /// L'orario scelto per il promemoria dei giorni di allenamento.
     private var programReminderTime: Binding<Date> {
@@ -174,6 +175,32 @@ struct SettingsView: View {
                                     .font(.subheadline)
                                     .foregroundStyle(.primary)
                                 Text(profileSummary)
+                                    .font(.caption)
+                                    .foregroundStyle(.secondary)
+                            }
+
+                            Spacer()
+
+                            Image(systemName: "chevron.right")
+                                .font(.caption.weight(.semibold))
+                                .foregroundStyle(.tertiary)
+                        }
+                    }
+
+                    Button {
+                        showIntro = true
+                    } label: {
+                        HStack(spacing: 12) {
+                            Image(systemName: "sparkles")
+                                .font(.subheadline)
+                                .foregroundStyle(Palette.indigo)
+                                .frame(width: 26)
+
+                            VStack(alignment: .leading, spacing: 2) {
+                                Text("Rivedi il primo avvio")
+                                    .font(.subheadline)
+                                    .foregroundStyle(.primary)
+                                Text("Obiettivo, attrezzi e protezione in cinque passi")
                                     .font(.caption)
                                     .foregroundStyle(.secondary)
                             }
@@ -419,6 +446,9 @@ struct SettingsView: View {
             }
             .sheet(isPresented: $showBackup) {
                 BackupView()
+            }
+            .fullScreenCover(isPresented: $showIntro) {
+                OnboardingView(replay: true)
             }
             .toolbar {
                 ToolbarItem(placement: .topBarTrailing) {
