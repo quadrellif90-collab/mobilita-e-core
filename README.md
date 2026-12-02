@@ -102,6 +102,7 @@ Vuoi compilarlo da te? Apri `Mobilità e Core.xcodeproj` in Xcode, scegli un sim
 - Note e sensazioni a fine sessione: nota facoltativa, sforzo da 1 a 10 e distretto più sollecitato.
 - Sforzo per esercizio: nel dettaglio di una sessione ogni esercizio ha il suo sforzo da 1 a 10, che «La prossima volta» usa al posto di quello della sessione.
 - Condividi la sessione: dal suo dettaglio, un'immagine con titolo, data, minuti, serie, esercizi e distretto più sollecitato; se l'immagine non si salva, si condivide il riepilogo come testo.
+- Esportazione: da Statistiche, un file di testo con tutte le sessioni oppure un **CSV** (una riga per esercizio, con attrezzi, peso e sforzi) per i fogli di calcolo.
 - Diario del dolore: fastidio da 0 a 10 per distretto, medie, grafico delle ultime quattro settimane e avviso medico.
 - Avviso di recupero: quando il fastidio delle ultime tre sessioni è alto, in cima a Schede compare «Oggi meglio recuperare».
 - Valutazione del movimento: cinque prove con punteggio, barra di ogni zona, piano per quattro settimane e condivisione.
@@ -249,6 +250,7 @@ Per installare su un dispositivo reale serve abilitare iCloud per l'App ID:
 - Sforzo per esercizio: in una sessione assegna 8 a un esercizio e riapri il suo dettaglio: il consiglio di «La prossima volta» deve usare quello sforzo.
 - Condivisione: apri una sessione dallo Storico, tocca l'icona di condivisione e controlla l'immagine nell'anteprima.
 - Widget piccolo: aggiungi «Scheda di oggi» in misura piccola; deve mostrare scheda, minuti e «Avvia», e il tocco deve aprire il player.
+- CSV: da Statistiche → «Esporta CSV» deve comparire il foglio di condivisione con un file `.csv` che inizia con `Data;Scheda;…`.
 - Profilo: metti «Ginocchia» fra i distretti da proteggere e genera la settimana: gli esercizi su quel distretto non devono comparire (tranne la mobilità), e i giorni devono partire dai valori del profilo.
 - Avvia una scheda: countdown, serie, recuperi, pausa, salto, riepilogo e voce nello Storico.
 - Cerca la dimostrazione online di un esercizio e salvala: deve comparire nel player.

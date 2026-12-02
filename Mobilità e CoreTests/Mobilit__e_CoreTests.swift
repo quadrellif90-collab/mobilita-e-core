@@ -411,6 +411,32 @@ struct ExerciseLogTests {
     }
 }
 
+// MARK: - CSV
+
+struct ExportTests {
+    @Test func csvHasHeaderAndQuotesSeparators() {
+        let session = WorkoutSession(
+            workoutID: UUID(),
+            workoutTitle: "Prova; seria",
+            goal: .mobilita,
+            startedAt: Date(),
+            endedAt: Date(),
+            durationSeconds: 600,
+            completedSets: 2,
+            completedReps: 0,
+            skippedSteps: 0,
+            entries: []
+        )
+
+        let csv = TrainingStatistics.exportCSV(sessions: [session])
+        let lines = csv.split(separator: "\n")
+
+        #expect(lines.count == 2)
+        #expect(lines[0].hasPrefix("Data;Scheda"))
+        #expect(csv.contains("\"Prova; seria\""))
+    }
+}
+
 // MARK: - Ripresa
 struct CheckpointTests {
     @Test func checkpointSurvivesJSON() throws {

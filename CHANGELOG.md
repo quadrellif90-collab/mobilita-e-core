@@ -4,6 +4,16 @@ Il workflow `.github/workflows/ipa.yml` prende da qui la sezione della build che
 pubblicando e la usa come note della release. Se la sezione di quella build non c'è,
 usa il messaggio dell'ultimo commit.
 
+## Build 42
+
+### Le sessioni in CSV
+
+- In Statistiche → «Esporta i dati» c'è anche **«Esporta CSV»**: una riga per
+  esercizio con data, scheda, obiettivo, distretto, durata, serie, ripetizioni,
+  secondi, attrezzi, peso e i due sforzi, da aprire in un foglio di calcolo.
+- I campi con il punto e virgola finiscono fra virgolette, così il file resta
+  leggibile; un test controlla intestazione e virgolette.
+
 ## Build 41
 
 ### Il widget piccolo

@@ -509,7 +509,7 @@ struct StatisticsView: View {
             Text("Esporta i dati")
                 .font(.headline)
 
-            Text("Un file di testo con tutte le sessioni: scheda, serie, ripetizioni e secondi per esercizio.")
+            Text("Un file di testo con tutte le sessioni — scheda, serie, ripetizioni e secondi per esercizio — oppure un CSV, una riga per esercizio, da aprire in un foglio di calcolo.")
                 .font(.footnote)
                 .foregroundStyle(.secondary)
                 .fixedSize(horizontal: false, vertical: true)
@@ -526,6 +526,18 @@ struct StatisticsView: View {
             .controlSize(.large)
             .buttonBorderShape(.capsule)
             .tint(Palette.accent)
+
+            Button {
+                exportCSV()
+            } label: {
+                Label("Esporta CSV", systemImage: "tablecells")
+                    .font(.subheadline.weight(.semibold))
+                    .frame(maxWidth: .infinity)
+            }
+            .buttonStyle(.bordered)
+            .controlSize(.large)
+            .buttonBorderShape(.capsule)
+            .tint(Palette.accent)
         }
         .padding(18)
         .frame(maxWidth: .infinity, alignment: .leading)
@@ -539,6 +551,24 @@ struct StatisticsView: View {
         let formatter = DateFormatter()
         formatter.dateFormat = "yyyy-MM-dd"
         let name = "MobilitaECore-Sessioni-\(formatter.string(from: Date())).txt"
+        let url = FileManager.default.temporaryDirectory.appendingPathComponent(name)
+
+        do {
+            try data.write(to: url, options: .atomic)
+            activeSheet = .export(url)
+        } catch {
+            return
+        }
+    }
+
+    /// Le stesse sessioni in CSV, pronte per un foglio di calcolo.
+    private func exportCSV() {
+        let csv = TrainingStatistics.exportCSV(sessions: sessions)
+        guard let data = csv.data(using: .utf8) else { return }
+
+        let formatter = DateFormatter()
+        formatter.dateFormat = "yyyy-MM-dd"
+        let name = "MobilitaECore-Sessioni-\(formatter.string(from: Date())).csv"
         let url = FileManager.default.temporaryDirectory.appendingPathComponent(name)
 
         do {

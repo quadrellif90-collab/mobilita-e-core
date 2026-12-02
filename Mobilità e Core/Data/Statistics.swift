@@ -234,4 +234,64 @@ enum TrainingStatistics {
 
         return lines.joined(separator: "\n")
     }
+
+    /// Le stesse sessioni in CSV, una riga per esercizio: per i fogli di calcolo.
+    static func exportCSV(sessions: [WorkoutSession]) -> String {
+        let formatter = DateFormatter()
+        formatter.locale = Locale(identifier: "it_IT")
+        formatter.dateFormat = "dd/MM/yyyy HH:mm"
+
+        let header = [
+            "Data", "Scheda", "Obiettivo", "Distretto", "Durata min",
+            "Serie sessione", "Ripetizioni sessione", "Sforzo sessione",
+            "Esercizio", "Serie", "Ripetizioni", "Secondi", "Attrezzi", "Peso kg", "Sforzo esercizio"
+        ]
+
+        var lines: [String] = [
+            header.map { escape($0) }.joined(separator: ";")
+        ]
+
+        for session in sessions.sorted(by: { $0.startedAt > $1.startedAt }) {
+            let base = [
+                formatter.string(from: session.startedAt),
+                session.workoutTitle,
+                session.goal.title,
+                session.focusDistrict?.title ?? "",
+                "\(session.durationSeconds / 60)",
+                "\(session.completedSets)",
+                "\(session.completedReps)",
+                session.effort > 0 ? "\(session.effort)" : ""
+            ]
+
+            if session.entries.isEmpty {
+                let row = base + ["", "", "", "", "", "", ""]
+                lines.append(row.map { escape($0) }.joined(separator: ";"))
+                continue
+            }
+
+            for entry in session.entries {
+                let row = base + [
+                    entry.name,
+                    "\(entry.sets)",
+                    "\(entry.reps)",
+                    "\(entry.seconds)",
+                    entry.equipmentSummary,
+                    entry.weightText ?? "",
+                    entry.effort.map { "\($0)" } ?? ""
+                ]
+                lines.append(row.map { escape($0) }.joined(separator: ";"))
+            }
+        }
+
+        return lines.joined(separator: "\n")
+    }
+
+    /// Un campo CSV: fra virgolette quando contiene il separatore o virgolette.
+    private static func escape(_ value: String) -> String {
+        guard value.contains(";") || value.contains("\"") || value.contains("\n") else {
+            return value
+        }
+
+        return "\"\(value.replacingOccurrences(of: "\"", with: "\"\""))\""
+    }
 }
