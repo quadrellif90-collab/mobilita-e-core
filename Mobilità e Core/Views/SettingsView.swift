@@ -8,8 +8,12 @@ import SwiftUI
 
 struct SettingsView: View {
     @Environment(\.dismiss) private var dismiss
+    @Environment(\.modelContext) private var modelContext
 
     @Query private var workouts: [Workout]
+    @Query private var exercises: [Exercise]
+
+    @State private var libraryNote: String?
 
     @AppStorage("playerSound") private var sound = true
     @AppStorage("playerHaptics") private var haptics = true
@@ -304,6 +308,41 @@ struct SettingsView: View {
                     Text("Libreria, esercizi personali, schede e storico si sincronizzano con il tuo database privato di iCloud.")
                         .font(.footnote)
                         .foregroundStyle(.secondary)
+                }
+
+                Section("Libreria") {
+                    HStack {
+                        Text("Esercizi")
+                        Spacer()
+                        Text("\(exercises.count)")
+                            .foregroundStyle(.secondary)
+                            .monospacedDigit()
+                    }
+                    .font(.footnote)
+
+                    HStack {
+                        Text("Schede")
+                        Spacer()
+                        Text("\(workouts.count)")
+                            .foregroundStyle(.secondary)
+                            .monospacedDigit()
+                    }
+                    .font(.footnote)
+
+                    Button {
+                        let report = LibraryImporter.reload(context: modelContext)
+                        libraryNote = LibraryImporter.lastProblem
+                            ?? "Libreria ricaricata: \(report.exercises) esercizi e \(report.workouts) schede."
+                    } label: {
+                        Label("Ricarica la libreria", systemImage: "arrow.clockwise")
+                    }
+
+                    if let libraryNote {
+                        Text(libraryNote)
+                            .font(.footnote)
+                            .foregroundStyle(.secondary)
+                            .fixedSize(horizontal: false, vertical: true)
+                    }
                 }
 
                 Section("Informazioni") {

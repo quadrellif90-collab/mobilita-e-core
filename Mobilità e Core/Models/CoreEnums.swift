@@ -255,7 +255,7 @@ extension Int {
 
 
 enum Sport: String, Codable, CaseIterable, Identifiable, Hashable {
-    case corsa, calcio, tennis, nuoto, sci
+    case corsa, calcio, tennis, nuoto, sci, ciclismo, snowboard, canottaggio
 
     var id: String { rawValue }
 
@@ -266,6 +266,9 @@ enum Sport: String, Codable, CaseIterable, Identifiable, Hashable {
         case .tennis: return "Tennis"
         case .nuoto: return "Nuoto"
         case .sci: return "Sci"
+        case .ciclismo: return "Ciclismo"
+        case .snowboard: return "Snowboard"
+        case .canottaggio: return "Canottaggio"
         }
     }
 
@@ -276,6 +279,9 @@ enum Sport: String, Codable, CaseIterable, Identifiable, Hashable {
         case .tennis: return "Spalle, scapole e rotazioni del busto"
         case .nuoto: return "Spalle, scapole e colonna"
         case .sci: return "Ginocchia, anche e controllo del bacino"
+        case .ciclismo: return "Anche, schiena e ginocchia in sella"
+        case .snowboard: return "Ginocchia, caviglie e controllo del bacino"
+        case .canottaggio: return "Schiena, spalle e core nella tirata"
         }
     }
 
@@ -286,6 +292,9 @@ enum Sport: String, Codable, CaseIterable, Identifiable, Hashable {
         case .tennis: return "figure.tennis"
         case .nuoto: return "figure.pool.swim"
         case .sci: return "figure.skiing.downhill"
+        case .ciclismo: return "bicycle"
+        case .snowboard: return "figure.snowboarding"
+        case .canottaggio: return "figure.rower"
         }
     }
 
@@ -296,6 +305,9 @@ enum Sport: String, Codable, CaseIterable, Identifiable, Hashable {
         case .tennis: return Palette.amber
         case .nuoto: return Palette.blue
         case .sci: return Palette.indigo
+        case .ciclismo: return Palette.orange
+        case .snowboard: return Palette.purple
+        case .canottaggio: return Palette.blue
         }
     }
 
@@ -307,6 +319,9 @@ enum Sport: String, Codable, CaseIterable, Identifiable, Hashable {
         case .tennis: return [.spalle, .scapole, .colonna, .core, .ginocchia, .polsi]
         case .nuoto: return [.spalle, .scapole, .colonna, .anche, .core, .schiena]
         case .sci: return [.ginocchia, .anche, .glutei, .core, .caviglie, .schiena]
+        case .ciclismo: return [.anche, .schiena, .ginocchia, .colonna, .core, .caviglie]
+        case .snowboard: return [.ginocchia, .caviglie, .anche, .core, .schiena, .glutei]
+        case .canottaggio: return [.schiena, .spalle, .colonna, .core, .scapole, .anche]
         }
     }
 }

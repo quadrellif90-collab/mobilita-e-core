@@ -292,9 +292,7 @@ struct ExerciseDetailView: View {
         demo = nil
 
         Task {
-            await library.refreshIfNeeded()
-
-            let found = library.match(exercise.name)
+            let found = await library.find(exercise.name)
             demo = found
             demoMissed = found == nil
             demoSearching = false

@@ -7,12 +7,31 @@ import Foundation
 import SwiftData
 
 enum LibraryImporter {
+    /// Cosa è andato storto l'ultima volta che la libreria è stata caricata.
+    private(set) static var lastProblem: String?
+
     /// Carica libreria e schede predefinite solo al primo avvio.
     static func bootstrap(context: ModelContext) {
+        reload(context: context)
+    }
+
+    /// Ricarica libreria, schede, pacchetti e tecnica e riporta quante voci ci sono.
+    @discardableResult
+    static func reload(context: ModelContext) -> (exercises: Int, workouts: Int) {
+        lastProblem = nil
         seedExercisesIfNeeded(context: context)
         seedPresetsIfNeeded(context: context)
         seedSportPackagesIfNeeded(context: context)
         TechniqueImporter.apply(context: context)
+
+        let exercises = (try? context.fetchCount(FetchDescriptor<Exercise>())) ?? 0
+        let workouts = (try? context.fetchCount(FetchDescriptor<Workout>())) ?? 0
+
+        if exercises == 0 {
+            lastProblem = "La libreria non si è caricata: il file ExerciseLibrary.json non è leggibile dentro l'app."
+        }
+
+        return (exercises, workouts)
     }
 
     // MARK: - Esercizi
@@ -41,6 +60,7 @@ enum LibraryImporter {
             let data = try? Data(contentsOf: url),
             let file = try? JSONDecoder().decode(LibraryFile.self, from: data)
         else {
+            lastProblem = "ExerciseLibrary.json non trovato o non leggibile dentro l'app."
             return []
         }
 
@@ -91,15 +111,20 @@ enum LibraryImporter {
 
     // MARK: - Pacchetti per sport
 
-    /// I pacchetti per sport si aggiungono anche alle installazioni già avviate.
+    /// Lo aggiunge anche alle installazioni già avviate: ogni sport che non ha
+    /// ancora il suo pacchetto lo riceve ora, come ciclismo, snowboard e canottaggio.
     static func seedSportPackagesIfNeeded(context: ModelContext) {
         let workouts = (try? context.fetch(FetchDescriptor<Workout>())) ?? []
-        guard !workouts.contains(where: { !$0.sportRaw.isEmpty }) else { return }
+        let existing = Set(workouts.compactMap(\.sport))
+
+        let missing = Sport.allCases.filter { !existing.contains($0) }
+        guard !missing.isEmpty else { return }
 
         let exercises = (try? context.fetch(FetchDescriptor<Exercise>())) ?? []
         guard !exercises.isEmpty else { return }
 
         for workout in SportWorkouts.makeWorkouts(from: exercises) {
+            guard let sport = workout.sport, missing.contains(sport) else { continue }
             context.insert(workout)
         }
         try? context.save()

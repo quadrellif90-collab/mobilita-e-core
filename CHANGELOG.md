@@ -4,6 +4,19 @@ Il workflow `.github/workflows/ipa.yml` prende da qui la sezione della build che
 pubblicando e la usa come note della release. Se la sezione di quella build non c'è,
 usa il messaggio dell'ultimo commit.
 
+## Build 27
+
+### Sport in più, libreria sotto controllo
+
+- Pacchetti predefiniti anche per **ciclismo, snowboard e canottaggio**: si
+  aggiungono pure alle installazioni già avviate, perché ogni sport che non ha
+  ancora il suo pacchetto lo riceve al primo avvio dopo l'aggiornamento.
+- In Impostazioni una sezione **Libreria** mostra quanti esercizi e quante schede
+  ci sono e offre **«Ricarica la libreria»**, che riporta l'esito o il problema se
+  i file della libreria non si leggono.
+- La dimostrazione online cerca **pagina per pagina** e si ferma alla prima che
+  trova, invece di scaricare tutto il catalogo prima di rispondere.
+
 ## Build 26
 
 ### Una sola app da firmare

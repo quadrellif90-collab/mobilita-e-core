@@ -53,22 +53,79 @@ final class DemoLibrary {
 
     // MARK: - Ricerca
 
-    /// La dimostrazione con quel nome, se il catalogo la contiene.
+    /// La dimostrazione con quel nome, se il catalogo salvato la contiene.
     func match(_ query: String) -> RemoteDemo? {
+        match(query, in: catalog)
+    }
+
+    private func match(_ query: String, in items: [RemoteDemo]) -> RemoteDemo? {
         let needle = Self.normalize(query)
         guard !needle.isEmpty else { return nil }
 
-        if let exact = catalog.first(where: { Self.normalize($0.name) == needle }) {
+        if let exact = items.first(where: { Self.normalize($0.name) == needle }) {
             return exact
         }
 
         let words = needle.split(separator: " ").filter { $0.count > 2 }
         guard !words.isEmpty else { return nil }
 
-        return catalog.first { demo in
+        return items.first { demo in
             let haystack = Self.normalize(demo.name)
             return words.allSatisfy { haystack.contains($0) }
         }
+    }
+
+    /// Cerca la dimostrazione pagina per pagina e si ferma alla prima che trova,
+    /// così non scarica tutto il catalogo se non serve.
+    func find(_ query: String) async -> RemoteDemo? {
+        if let cached = match(query) { return cached }
+
+        isDownloading = true
+        progress = 0
+        errorMessage = nil
+        defer { isDownloading = false }
+
+        let decoder = JSONDecoder()
+        decoder.keyDecodingStrategy = .convertFromSnakeCase
+
+        var address: String? = "https://wger.de/api/v2/exerciseinfo/?format=json&language=2&limit=\(Self.pageSize)"
+        var total = 0
+        var page = 0
+        var items: [RemoteDemo] = []
+
+        while let current = address, page < Self.pageLimit {
+            guard
+                let url = URL(string: current),
+                let (data, _) = try? await URLSession.shared.data(from: url),
+                let decoded = try? decoder.decode(Page.self, from: data)
+            else {
+                errorMessage = "Non riesco a scaricare le dimostrazioni: riprova tra poco."
+                return nil
+            }
+
+            total = max(total, decoded.count ?? 0)
+            let pageItems = decoded.results.compactMap { Self.demo(from: $0) }
+            items.append(contentsOf: pageItems)
+
+            if total > 0 {
+                progress = min(0.99, Double(items.count) / Double(total))
+            }
+
+            if let found = match(query, in: pageItems) {
+                catalog = items
+                updatedAt = Date()
+                save()
+                return found
+            }
+
+            address = decoded.next
+            page += 1
+        }
+
+        catalog = items
+        updatedAt = Date()
+        save()
+        return nil
     }
 
     /// Scarica il catalogo la prima volta, poi lo rinnova una volta al mese.

@@ -74,6 +74,9 @@ enum SportWorkouts {
         case .tennis: return Load(warmupSeconds: 40, workSets: 2, workRest: 30)
         case .nuoto: return Load(warmupSeconds: 40, workSets: 2, workRest: 25)
         case .sci: return Load(warmupSeconds: 45, workSets: 3, workRest: 35)
+        case .ciclismo: return Load(warmupSeconds: 40, workSets: 3, workRest: 30)
+        case .snowboard: return Load(warmupSeconds: 45, workSets: 3, workRest: 35)
+        case .canottaggio: return Load(warmupSeconds: 40, workSets: 3, workRest: 30)
         }
     }
 
@@ -84,6 +87,9 @@ enum SportWorkouts {
         case .tennis: return .prevenzione
         case .nuoto: return .mobilita
         case .sci: return .stabilita
+        case .ciclismo: return .prevenzione
+        case .snowboard: return .prevenzione
+        case .canottaggio: return .core
         }
     }
 
