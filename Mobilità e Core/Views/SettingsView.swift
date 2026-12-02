@@ -32,6 +32,8 @@ struct SettingsView: View {
     @State private var showBackup = false
     @State private var showIntro = false
 
+    private let updates = UpdateStore.shared
+
     /// L'orario scelto per il promemoria dei giorni di allenamento.
     private var programReminderTime: Binding<Date> {
         Binding(
@@ -96,6 +98,11 @@ struct SettingsView: View {
             parts.append("da proteggere: \(stored.limitationsText)")
         }
         return parts.joined(separator: " · ")
+    }
+
+    /// "1.0": la versione leggibile dell'app.
+    private var appVersion: String {
+        Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String ?? "1.0"
     }
 
     private var monitor: CloudSyncMonitor {
@@ -418,10 +425,70 @@ struct SettingsView: View {
                     HStack {
                         Text("Versione")
                         Spacer()
-                        Text("1.0")
+                        Text(appVersion)
                             .foregroundStyle(.secondary)
                     }
                     .font(.footnote)
+
+                    HStack {
+                        Text("Build")
+                        Spacer()
+                        Text("\(updates.currentBuild)")
+                            .foregroundStyle(.secondary)
+                            .monospacedDigit()
+                    }
+                    .font(.footnote)
+
+                    if updates.updateAvailable {
+                        VStack(alignment: .leading, spacing: 6) {
+                            Label("Build \(updates.latestBuild ?? 0) disponibile", systemImage: "arrow.down.circle")
+                                .font(.subheadline.weight(.semibold))
+                                .foregroundStyle(Palette.orange)
+
+                            Text("Su GitHub c'è una versione più nuova: scarica l'IPA e installala sopra questa, schede e storico restano.")
+                                .font(.footnote)
+                                .foregroundStyle(.secondary)
+                                .fixedSize(horizontal: false, vertical: true)
+
+                            if let link = updates.releaseURL, let url = URL(string: link) {
+                                Link("Apri la release", destination: url)
+                                    .font(.subheadline.weight(.semibold))
+                            }
+                        }
+                        .padding(.vertical, 2)
+                    }
+
+                    Button {
+                        Task { await updates.check(force: true) }
+                    } label: {
+                        HStack {
+                            Label(
+                                updates.isChecking ? "Controllo…" : "Controlla aggiornamenti",
+                                systemImage: "arrow.triangle.2.circlepath"
+                            )
+
+                            Spacer()
+
+                            if let date = updates.lastChecked {
+                                Text(date.formatted(date: .abbreviated, time: .shortened))
+                                    .font(.caption)
+                                    .foregroundStyle(.secondary)
+                            }
+                        }
+                    }
+                    .disabled(updates.isChecking)
+
+                    if let error = updates.errorMessage {
+                        Text(error)
+                            .font(.footnote)
+                            .foregroundStyle(Palette.orange)
+                            .fixedSize(horizontal: false, vertical: true)
+                    }
+
+                    Text("Il controllo chiede a GitHub l'ultima release del repository pubblico, al massimo una volta al giorno: nessun account e nessun dato personale.")
+                        .font(.footnote)
+                        .foregroundStyle(.secondary)
+                        .fixedSize(horizontal: false, vertical: true)
                 }
             }
             .navigationTitle("Impostazioni")

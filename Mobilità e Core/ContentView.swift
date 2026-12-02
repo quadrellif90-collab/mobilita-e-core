@@ -58,6 +58,9 @@ struct ContentView: View {
             guard phase == .active else { return }
             LibraryImporter.deduplicate(context: modelContext)
         }
+        .task {
+            await UpdateStore.shared.check()
+        }
     }
 
     /// Apre il player sulla scheda di oggi, chiesto da Siri o dai comandi rapidi.

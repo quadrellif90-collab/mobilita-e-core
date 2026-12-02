@@ -4,6 +4,20 @@ Il workflow `.github/workflows/ipa.yml` prende da qui la sezione della build che
 pubblicando e la usa come note della release. Se la sezione di quella build non c'è,
 usa il messaggio dell'ultimo commit.
 
+## Build 33
+
+### Una build nuova si vede dall'app
+
+- L'app chiede una volta al giorno a GitHub qual è l'ultima release del
+  repository pubblico e la confronta con la build installata.
+- In Impostazioni → Informazioni compaiono la versione, la build e, quando
+  serve, «Build 34 disponibile» con il pulsante «Apri la release».
+- Se c'è una build più nuova, in fondo a Schede compare una card
+  «Aggiornamento disponibile» che apre la release: si scarica l'IPA e si
+  installa sopra, senza perdere schede e storico.
+- «Controlla aggiornamenti» forza il controllo e mostra la data dell'ultimo;
+  nessun account e nessun dato personale, si legge solo la release pubblica.
+
 ## Build 32
 
 ### Piano di quattro settimane

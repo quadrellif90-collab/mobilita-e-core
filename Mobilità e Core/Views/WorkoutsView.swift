@@ -33,6 +33,8 @@ struct WorkoutsView: View {
     @State private var resumedCheckpoint: SessionCheckpoint?
     @State private var monthlyPlan: MonthlyPlan?
 
+    private let updates = UpdateStore.shared
+
     private struct ImportPayload: Identifiable {
         let data: Data
         let fileName: String
@@ -212,6 +214,7 @@ struct WorkoutsView: View {
                     freeSessionCard
                     intervalTimerCard
                     breathingCard
+                    updateCard
                     sportFilterRow
 
                     if sortedWorkouts.isEmpty {
@@ -833,6 +836,37 @@ struct WorkoutsView: View {
                     Label("Elimina", systemImage: "trash")
                 }
             }
+        }
+    }
+
+    /// Quando su GitHub c'è una build più nuova, un promemoria in fondo a Schede.
+    @ViewBuilder
+    private var updateCard: some View {
+        if updates.updateAvailable, let link = updates.releaseURL, let url = URL(string: link) {
+            Link(destination: url) {
+                HStack(spacing: 14) {
+                    IconBadge(symbol: "arrow.down.circle", tint: Palette.orange, size: 44)
+
+                    VStack(alignment: .leading, spacing: 3) {
+                        Text("Aggiornamento disponibile")
+                            .font(.subheadline.weight(.semibold))
+                            .foregroundStyle(.primary)
+                        Text("Build \(updates.latestBuild ?? 0): scarica l'IPA e installala sopra questa.")
+                            .font(.caption)
+                            .foregroundStyle(.secondary)
+                            .multilineTextAlignment(.leading)
+                    }
+
+                    Spacer()
+
+                    Image(systemName: "arrow.up.right")
+                        .font(.caption.weight(.semibold))
+                        .foregroundStyle(.tertiary)
+                }
+                .padding(16)
+                .background(Palette.card, in: RoundedRectangle(cornerRadius: 20, style: .continuous))
+            }
+            .buttonStyle(.plain)
         }
     }
 

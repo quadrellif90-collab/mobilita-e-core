@@ -55,7 +55,7 @@ Vuoi compilarlo da te? Apri `Mobilità e Core.xcodeproj` in Xcode, scegli un sim
 | **Player** | Countdown, intervalli lavoro/riposo, serie e ripetizioni, pausa, salto, beep, voce che guida, Live Activity, ripresa della sessione |
 | **Storico** | Sessioni per giorno, dettaglio, calendario, record, confronti, ripeti, esporta |
 | **Statistiche** | Grafici, distretti, obiettivi, attrezzi, report del mese, confronto mesi, il tuo anno, la costanza, la mappa del corpo |
-| **Impostazioni** | Player, profilo personale, primo avvio, promemoria, attrezzi che hai, backup, iCloud, integrazioni |
+| **Impostazioni** | Player, profilo personale, primo avvio, promemoria, attrezzi che hai, backup, iCloud, integrazioni, aggiornamenti |
 
 ### Allenamento
 
@@ -113,6 +113,7 @@ Vuoi compilarlo da te? Apri `Mobilità e Core.xcodeproj` in Xcode, scegli un sim
 
 - Integrazioni: **Apple Salute** in lettura (battito a riposo, variabilità, sonno e allenamenti) e in scrittura (ogni sessione entra in Salute come allenamento), e **Intervals.icu** con la chiave API personale.
 - Primo avvio: cinque passi (obiettivo, esperienza, giorni e minuti, attrezzi, distretti da proteggere, Apple Salute) che salvano il profilo e compongono la prima settimana; «Salta» lascia i valori di partenza e «Rivedi il primo avvio», in Impostazioni → Persona, riapre i passi senza toccare la settimana.
+- Aggiornamento: l'app legge una volta al giorno l'ultima release dal repository pubblico e, se c'è una build più nuova, la segnala in fondo a Schede e in Impostazioni → Informazioni con il link per scaricare l'IPA.
 - Profilo personale: età, altezza e peso, esperienza, giorni e minuti, obiettivo e distretti da proteggere per infortuni o fastidi; da lì arrivano generatore e consigli — punteggio di recupero, giorni fatti negli ultimi sette, prossima seduta e avviso del diario del dolore — con i dati di Apple Salute solo se l'interruttore è acceso.
 - La chiave di Intervals resta nel portachiavi dell'iPhone, mai nei sorgenti né nel backup.
 - Sincronizzazione con il database privato di iCloud (SwiftData + CloudKit), con indicatore di stato nelle impostazioni.
@@ -232,6 +233,7 @@ Per installare su un dispositivo reale serve abilitare iCloud per l'App ID:
 - Routine di oggi: in un giorno senza scheda la card deve comparire con 5, 10 e 15 minuti, «Cambiala» deve cambiare gli esercizi e «Inizia» deve aprire il player.
 - Ripresa: avvia una scheda, fai due passi, chiudi l'app dal multitasking e riaprila: in Schede deve comparire «Sessione interrotta» con il tempo fatto, e «Riprendi» deve ripartire in pausa dallo stesso esercizio.
 - Piano: genera «Quattro settimane» e salvalo; in Schede deve comparire «Settimana 1 di 4» e «Passa alla settimana 2» deve cambiare la scheda di oggi, il widget e il numero nella card.
+- Aggiornamenti: in Impostazioni → Informazioni «Controlla aggiornamenti» deve mostrare la build pubblicata su GitHub con la data del controllo; con una build vecchia installata deve comparire anche la card in Schede.
 - Profilo: metti «Ginocchia» fra i distretti da proteggere e genera la settimana: gli esercizi su quel distretto non devono comparire (tranne la mobilità), e i giorni devono partire dai valori del profilo.
 - Avvia una scheda: countdown, serie, recuperi, pausa, salto, riepilogo e voce nello Storico.
 - Cerca la dimostrazione online di un esercizio e salvala: deve comparire nel player.
