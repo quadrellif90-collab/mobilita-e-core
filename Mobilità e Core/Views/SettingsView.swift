@@ -105,6 +105,16 @@ struct SettingsView: View {
         Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String ?? "1.0"
     }
 
+    /// Una riga che apre un indirizzo del repository.
+    @ViewBuilder
+    private func documentRow(_ title: String, _ link: String) -> some View {
+        if let url = URL(string: link) {
+            Link(title, destination: url)
+        } else {
+            Text(title)
+        }
+    }
+
     private var monitor: CloudSyncMonitor {
         CloudSyncMonitor.shared
     }
@@ -489,6 +499,25 @@ struct SettingsView: View {
                         .font(.footnote)
                         .foregroundStyle(.secondary)
                         .fixedSize(horizontal: false, vertical: true)
+                }
+
+                Section("Documentazione") {
+                    documentRow(
+                        "Note di ogni build",
+                        "https://github.com/quadrellif90-collab/mobilita-e-core/blob/main/CHANGELOG.md"
+                    )
+                    documentRow(
+                        "Installazione",
+                        "https://github.com/quadrellif90-collab/mobilita-e-core/blob/main/Docs/Installazione.md"
+                    )
+                    documentRow(
+                        "Repository su GitHub",
+                        "https://github.com/quadrellif90-collab/mobilita-e-core"
+                    )
+                    documentRow(
+                        "Segnala un problema",
+                        "https://github.com/quadrellif90-collab/mobilita-e-core/issues/new"
+                    )
                 }
             }
             .navigationTitle("Impostazioni")

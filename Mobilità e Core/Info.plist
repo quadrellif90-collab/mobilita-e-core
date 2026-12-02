@@ -26,7 +26,7 @@
 		</dict>
 	</array>
 	<key>CFBundleVersion</key>
-	<string>34</string>
+	<string>35</string>
 	<key>NSCameraUsageDescription</key>
 	<string>Serve per scattare le foto dei progressi, davanti e di lato.</string>
 	<key>NSHealthShareUsageDescription</key>
@@ -35,6 +35,41 @@
 	<string>Serve per scrivere ogni sessione in Salute come allenamento, così gli anelli si chiudono; l'app non scrive nient'altro.</string>
 	<key>NSSupportsLiveActivities</key>
 	<true/>
+	<key>UIApplicationShortcutItems</key>
+	<array>
+		<dict>
+			<key>UIApplicationShortcutItemType</key>
+			<string>mobilitacore://today</string>
+			<key>UIApplicationShortcutItemTitle</key>
+			<string>Scheda di oggi</string>
+			<key>UIApplicationShortcutItemIconType</key>
+			<string>UIApplicationShortcutIconTypePlay</string>
+		</dict>
+		<dict>
+			<key>UIApplicationShortcutItemType</key>
+			<string>mobilitacore://free</string>
+			<key>UIApplicationShortcutItemTitle</key>
+			<string>Allenamento libero</string>
+			<key>UIApplicationShortcutItemIconType</key>
+			<string>UIApplicationShortcutIconTypeAdd</string>
+		</dict>
+		<dict>
+			<key>UIApplicationShortcutItemType</key>
+			<string>mobilitacore://timer</string>
+			<key>UIApplicationShortcutItemTitle</key>
+			<string>Timer intervalli</string>
+			<key>UIApplicationShortcutItemIconType</key>
+			<string>UIApplicationShortcutIconTypeTime</string>
+		</dict>
+		<dict>
+			<key>UIApplicationShortcutItemType</key>
+			<string>mobilitacore://breathing</string>
+			<key>UIApplicationShortcutItemTitle</key>
+			<string>Respiro guidato</string>
+			<key>UIApplicationShortcutItemIconType</key>
+			<string>UIApplicationShortcutIconTypeLove</string>
+		</dict>
+	</array>
 	<key>UIDeviceFamily</key>
 	<array>
 		<integer>1</integer>

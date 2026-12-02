@@ -13,6 +13,7 @@ struct ContentView: View {
     @State private var didBootstrap = false
     @State private var showOnboarding = false
     @AppStorage(TodayWidgetStore.openTodayKey) private var openTodayRequest = false
+    @AppStorage(QuickActions.requestKey) private var toolRequest = ""
     @AppStorage(Profile.onboardingKey) private var didCompleteOnboarding = false
 
     var body: some View {
@@ -36,7 +37,13 @@ struct ContentView: View {
         }
         .onOpenURL { url in
             guard url.scheme?.lowercased() == TodayWidgetStore.urlScheme else { return }
-            NotificationCenter.default.post(name: .openTodayWorkout, object: nil)
+
+            switch url.host?.lowercased() {
+            case QuickActions.free, QuickActions.timer, QuickActions.breathing:
+                toolRequest = url.host?.lowercased() ?? ""
+            default:
+                NotificationCenter.default.post(name: .openTodayWorkout, object: nil)
+            }
         }
         .onAppear {
             guard !didBootstrap else { return }

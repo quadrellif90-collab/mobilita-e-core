@@ -16,6 +16,7 @@ struct WorkoutsView: View {
     @AppStorage(OwnedEquipment.key) private var ownedMask = OwnedEquipment.allMask
     @AppStorage(TodayRoutinePlanner.minutesKey) private var routineMinutes = 10
     @AppStorage("movementScreenScores") private var movementScores = ""
+    @AppStorage(QuickActions.requestKey) private var toolRequest = ""
 
     @State private var activeSheet: ActiveSheet?
     @State private var sportFilter: Sport?
@@ -266,6 +267,10 @@ struct WorkoutsView: View {
                 monthlyPlan = MonthlyPlan.load()
                 TodayWidgetStore.update(workouts: workouts, program: program, sessions: sessions)
                 Task { await ProgramReminders.schedule(workouts: workouts, program: program) }
+                consumeToolRequest()
+            }
+            .onChange(of: toolRequest) { _, _ in
+                consumeToolRequest()
             }
             .onReceive(NotificationCenter.default.publisher(for: .openTodayWorkout)) { _ in
                 openToday()
@@ -1079,6 +1084,25 @@ struct WorkoutsView: View {
         startedWorkout = workout
         startedDeload = isDeloadWeek
         showPlayer = true
+    }
+
+    /// Apre lo strumento chiesto dalle azioni rapide dell'icona.
+    private func consumeToolRequest() {
+        guard !toolRequest.isEmpty else { return }
+
+        let tool = toolRequest
+        toolRequest = ""
+
+        switch tool {
+        case QuickActions.free:
+            activeSheet = .freeSession
+        case QuickActions.timer:
+            activeSheet = .intervalTimer
+        case QuickActions.breathing:
+            activeSheet = .breathing
+        default:
+            break
+        }
     }
 
     private func duplicate(_ workout: Workout) {

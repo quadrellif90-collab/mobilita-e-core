@@ -4,6 +4,17 @@ Il workflow `.github/workflows/ipa.yml` prende da qui la sezione della build che
 pubblicando e la usa come note della release. Se la sezione di quella build non c'è,
 usa il messaggio dell'ultimo commit.
 
+## Build 35
+
+### Azioni rapide e documentazione in app
+
+- Tenendo premuta l'icona si aprono quattro azioni: **Scheda di oggi**,
+  **Allenamento libero**, **Timer intervalli** e **Respiro guidato**; ognuna
+  apre la schermata giusta, anche ad app chiusa.
+- Impostazioni → Documentazione raccoglie le **note di ogni build**,
+  l'**installazione**, il **repository** e la **segnalazione di un problema**,
+  con i link al repository pubblico.
+
 ## Build 34
 
 ### Dati al sicuro e test in CI

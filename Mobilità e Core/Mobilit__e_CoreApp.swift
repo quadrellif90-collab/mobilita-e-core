@@ -8,6 +8,8 @@ import SwiftUI
 
 @main
 struct Mobilit__e_CoreApp: App {
+    @UIApplicationDelegateAdaptor(AppDelegate.self) private var appDelegate
+
     private let container: ModelContainer
 
     init() {
