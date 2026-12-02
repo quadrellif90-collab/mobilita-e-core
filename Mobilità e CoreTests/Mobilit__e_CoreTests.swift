@@ -3,13 +3,296 @@
 //  Mobilità e CoreTests
 //
 
+import Foundation
 import Testing
 @testable import MobilitaECore
 
-struct Mobilit__e_CoreTests {
+// MARK: - Aiuti
 
-    @Test func example() async throws {
-        // Write your test here and use APIs like `#expect(...)` to check expected conditions.
+private func makeExercise(
+    _ name: String,
+    district: MuscleDistrict,
+    category: ExerciseCategory
+) -> Exercise {
+    Exercise(
+        uid: name,
+        name: name,
+        district: district,
+        category: category,
+        goals: [.mobilita],
+        instructions: "",
+        symbol: "figure.flexibility",
+        mode: .durata,
+        seconds: 30,
+        reps: 10,
+        rest: 20
+    )
+}
+
+private func makeBlock(_ name: String, district: MuscleDistrict) -> BlockPlan {
+    BlockPlan(
+        phase: .lavoro,
+        exerciseID: name,
+        name: name,
+        symbol: "figure.flexibility",
+        district: district,
+        mode: .durata,
+        sets: 2,
+        reps: 0,
+        workSeconds: 30,
+        restSeconds: 20
+    )
+}
+
+private func makeSession(pain district: MuscleDistrict, level: Int) -> WorkoutSession {
+    WorkoutSession(
+        workoutID: UUID(),
+        workoutTitle: "Prova",
+        goal: .mobilita,
+        startedAt: Date().addingTimeInterval(-3600),
+        endedAt: Date().addingTimeInterval(-3000),
+        durationSeconds: 600,
+        completedSets: 3,
+        completedReps: 0,
+        skippedSteps: 0,
+        entries: [],
+        pain: [PainEntry(district: district, level: level)]
+    )
+}
+
+private func makeWorkouts() -> [Workout] {
+    [
+        Workout(
+            title: "Recupero",
+            subtitle: "",
+            focus: "",
+            goal: .recuperoInfortuni,
+            isPreset: true,
+            blocks: [makeBlock("Ginocchia", district: .ginocchia)]
+        ),
+        Workout(
+            title: "Mobilità",
+            subtitle: "",
+            focus: "",
+            goal: .mobilita,
+            isPreset: true,
+            blocks: [makeBlock("Anche", district: .anche)]
+        )
+    ]
+}
+
+// MARK: - Profilo
+
+struct ProfileTests {
+    @Test func profileSurvivesJSON() throws {
+        var profile = Profile.standard
+        profile.age = 41
+        profile.limitations = [.ginocchia, .spalle]
+
+        let data = try JSONEncoder().encode(profile)
+        let restored = try JSONDecoder().decode(Profile.self, from: data)
+
+        #expect(restored == profile)
+        #expect(restored.limitationsText.contains("Ginocchia"))
     }
 
+    @Test func limitationsFindWorkoutBlocks() {
+        var profile = Profile.standard
+        profile.limitations = [.ginocchia]
+
+        let workout = Workout(
+            title: "Prova",
+            subtitle: "",
+            focus: "",
+            goal: .mobilita,
+            isPreset: true,
+            blocks: [makeBlock("Squat", district: .ginocchia)]
+        )
+
+        #expect(profile.loadsLimitations(workout))
+    }
+
+    @Test func minutesAreClampedToTheGenerator() {
+        #expect(Profile.clampedMinutes(1) == 15)
+        #expect(Profile.clampedMinutes(18) == 20)
+        #expect(Profile.clampedMinutes(60) == 40)
+    }
+}
+
+// MARK: - Generatore e piano
+
+struct GeneratorTests {
+    @Test func protectedDistrictsStayOutOfTheWeek() {
+        let exercises = [
+            makeExercise("anca", district: .anche, category: .mobilita),
+            makeExercise("ginocchia", district: .ginocchia, category: .stabilita),
+            makeExercise("core", district: .core, category: .core)
+        ]
+
+        let days = ProgramGenerator.generate(
+            goal: .mobilita,
+            days: 2,
+            minutes: 15,
+            exercises: exercises,
+            ownedMask: OwnedEquipment.allMask,
+            avoiding: [.ginocchia]
+        )
+
+        #expect(!days.isEmpty)
+
+        let names = days.flatMap { $0.workout.blocks.map(\.name) }
+        #expect(!names.contains("ginocchia"))
+    }
+
+    @Test func advancedGetsMoreSets() {
+        let exercises = [
+            makeExercise("anca", district: .anche, category: .mobilita),
+            makeExercise("core", district: .core, category: .core),
+            makeExercise("spalle", district: .spalle, category: .mobilita)
+        ]
+
+        let beginner = ProgramGenerator.generate(
+            goal: .mobilita,
+            days: 1,
+            minutes: 30,
+            exercises: exercises,
+            ownedMask: OwnedEquipment.allMask,
+            level: .principiante
+        )
+        let advanced = ProgramGenerator.generate(
+            goal: .mobilita,
+            days: 1,
+            minutes: 30,
+            exercises: exercises,
+            ownedMask: OwnedEquipment.allMask,
+            level: .avanzato
+        )
+
+        let beginnerSets = beginner.first?.workout.blocks.first?.sets ?? 0
+        let advancedSets = advanced.first?.workout.blocks.first?.sets ?? 0
+
+        #expect(advancedSets > beginnerSets)
+    }
+
+    @Test func fourWeeksEndWithDeload() {
+        let exercises = [
+            makeExercise("anca", district: .anche, category: .mobilita),
+            makeExercise("core", district: .core, category: .core),
+            makeExercise("spalle", district: .spalle, category: .mobilita)
+        ]
+
+        let weeks = ProgramPlanner.plan(
+            goal: .mobilita,
+            days: 2,
+            minutes: 20,
+            exercises: exercises,
+            ownedMask: OwnedEquipment.allMask,
+            level: .intermedio
+        )
+
+        #expect(weeks.count == 4)
+        #expect(weeks.last?.isDeload == true)
+        #expect(weeks.last?.days.first?.workout.blocks.first?.sets == 1)
+    }
+}
+
+struct MonthlyPlanTests {
+    @Test func planAdvancesAndStops() {
+        let weeks = (1...4).map { _ in ["0": UUID().uuidString] }
+        let plan = MonthlyPlan(startDate: Date(), currentWeek: 1, weeks: weeks)
+
+        #expect(plan.weekNumber == 1)
+        #expect(!plan.isLastWeek)
+        #expect(plan.advanced().weekNumber == 2)
+        #expect(plan.advanced().advanced().advanced().isLastWeek)
+        #expect(plan.advanced().advanced().advanced().advanced().weekNumber == 4)
+        #expect(plan.rewound().weekNumber == 1)
+        #expect(plan.program(forWeek: 1).count == 1)
+    }
+}
+
+// MARK: - Consigli
+
+struct AdviceTests {
+    @Test func readinessStaysInRange() {
+        let advice = ReadinessPlanner.advice(sessions: [], health: HealthMetrics())
+
+        #expect(advice.score >= 0)
+        #expect(advice.score <= 100)
+        #expect(!advice.explanation.isEmpty)
+        #expect(!advice.usesHealth)
+    }
+
+    @Test func painAsksForRecovery() {
+        let sessions = [
+            makeSession(pain: .ginocchia, level: 7),
+            makeSession(pain: .ginocchia, level: 8)
+        ]
+
+        let advice = RecoveryAdvisor.advice(sessions: sessions, workouts: makeWorkouts())
+
+        #expect(advice != nil)
+        #expect(advice?.district == .ginocchia)
+    }
+
+    @Test func lowPainStaysQuiet() {
+        let sessions = [makeSession(pain: .ginocchia, level: 2)]
+
+        #expect(RecoveryAdvisor.advice(sessions: sessions, workouts: makeWorkouts()) == nil)
+    }
+}
+
+// MARK: - Routine di oggi
+
+struct RoutineTests {
+    @Test func routineFollowsWeakZonesAndTime() {
+        let exercises = [
+            makeExercise("anca", district: .anche, category: .mobilita),
+            makeExercise("core", district: .core, category: .core),
+            makeExercise("ginocchia", district: .ginocchia, category: .stabilita)
+        ]
+
+        let routine = TodayRoutinePlanner.suggestion(
+            profile: .standard,
+            exercises: exercises,
+            minutes: 5,
+            pain: [:],
+            weak: [.ginocchia],
+            ownedMask: OwnedEquipment.allMask,
+            dayIndex: 0
+        )
+
+        #expect(routine.isAvailable)
+        #expect(routine.minutes == 5)
+        #expect(routine.exercises.count <= 3)
+        #expect(routine.exercises.contains { $0.district == .ginocchia })
+    }
+}
+
+// MARK: - Ripresa
+
+struct CheckpointTests {
+    @Test func checkpointSurvivesJSON() throws {
+        let checkpoint = SessionCheckpoint(
+            workoutID: UUID(),
+            title: "Prova",
+            goalRaw: TrainingGoal.mobilita.rawValue,
+            circuitRounds: 0,
+            circuitRest: 0,
+            isDeload: false,
+            blocks: [makeBlock("Anca", district: .anche)],
+            stepIndex: 3,
+            elapsedSeconds: 240,
+            stats: SessionStats(workSeconds: 120, completedSets: 2, completedReps: 0, skippedSteps: 0),
+            savedAt: Date()
+        )
+
+        let data = try JSONEncoder().encode(checkpoint)
+        let restored = try JSONDecoder().decode(SessionCheckpoint.self, from: data)
+
+        #expect(restored.title == "Prova")
+        #expect(restored.stepIndex == 3)
+        #expect(restored.blocks.count == 1)
+        #expect(restored.goal == .mobilita)
+    }
 }

@@ -11,6 +11,26 @@ permissions:
   contents: write
 
 jobs:
+  # I test hanno un job loro: se un test fallisce si vede su GitHub, e l'IPA
+  # della build esce lo stesso.
+  test:
+    runs-on: macos-15
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+
+      - name: Test dell'app
+        run: |
+          set -o pipefail
+          xcodebuild test \
+            -project "Mobilità e Core.xcodeproj" \
+            -scheme "Mobilità e Core" \
+            -destination 'platform=iOS Simulator,name=iPhone 16' \
+            CODE_SIGNING_ALLOWED=NO \
+            CODE_SIGNING_REQUIRED=NO
+
   ipa:
     # macos-15 (Xcode 16) ha molta più capacità di macos-26: l'app ha come
     # minimo iOS 17, quindi la compila anche l'SDK iOS 18.

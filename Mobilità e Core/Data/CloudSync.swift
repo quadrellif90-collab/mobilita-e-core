@@ -11,13 +11,7 @@ enum CloudSync {
     static let containerIdentifier = "iCloud.com.organizationName.Mobilit--e-Core"
 
     static var schema: Schema {
-        Schema([
-            Exercise.self,
-            Workout.self,
-            WorkoutSession.self,
-            ProgressPhoto.self,
-            BodyMeasurement.self
-        ])
+        Schema(versionedSchema: SchemaV1.self)
     }
 
     /// Contenitore con il database privato di CloudKit. Se CloudKit non è
@@ -29,7 +23,11 @@ enum CloudSync {
                 cloudKitDatabase: .private(containerIdentifier)
             )
 
-            if let container = try? ModelContainer(for: schema, configurations: [cloudConfiguration]) {
+            if let container = try? ModelContainer(
+                for: schema,
+                migrationPlan: AppMigrationPlan.self,
+                configurations: [cloudConfiguration]
+            ) {
                 return container
             }
             CloudSyncMonitor.shared.reportContainerError(
@@ -38,7 +36,11 @@ enum CloudSync {
         }
 
         let localConfiguration = ModelConfiguration(schema: schema, cloudKitDatabase: .none)
-        if let container = try? ModelContainer(for: schema, configurations: [localConfiguration]) {
+        if let container = try? ModelContainer(
+            for: schema,
+            migrationPlan: AppMigrationPlan.self,
+            configurations: [localConfiguration]
+        ) {
             return container
         }
 

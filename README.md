@@ -144,7 +144,7 @@ Scheda di oggi/      il widget (Home, schermata di blocco, Live Activity)
 | Cartella | Contenuto |
 | --- | --- |
 | `Models/` | Modelli SwiftData e enumerazioni di dominio. |
-| `Data/` | Import, schede predefinite e per sport, trasferimento, statistiche, promemoria, integrazioni, profilo, configurazione CloudKit. |
+| `Data/` | Import, schede predefinite e per sport, trasferimento, statistiche, promemoria, integrazioni, profilo, schema e migrazione, configurazione CloudKit. |
 | `Engine/` | Macchina a stati del player, feedback, voce che guida. |
 | `Views/` | Schede, dettaglio scheda, editor, player, libreria, esercizi, storico, calendario, record, statistiche, impostazioni, promemoria, importazione. |
 | `Resources/` | Libreria degli esercizi in JSON e la tecnica scritta a mano di tutti e 114. |
@@ -214,6 +214,8 @@ Per installare su un dispositivo reale serve abilitare iCloud per l'App ID:
 **Requisiti**: Xcode 26 o successivo (SDK iOS 26), iPhone o iPad con iOS 17 o successivo, nessuna libreria di terze parti (SwiftUI, SwiftData, CloudKit, Swift Charts, PhotosUI, UserNotifications, WidgetKit, ActivityKit, HealthKit, App Intents).
 
 **Build dell'IPA**: il workflow [`.github/workflows/ipa.yml`](.github/workflows/ipa.yml) compila per iPhone senza firma, crea `MobilitaECore.ipa`, lo allega alla release `ipa-build-…` con le note del file [`CHANGELOG.md`](CHANGELOG.md) e lo lascia anche come artefatto. Parte da solo a ogni push su `main` o a mano da **Actions → IPA → Run workflow**.
+
+**Test**: un job separato dello stesso workflow esegue `xcodebuild test` sul simulatore (profilo, generatore, piano di quattro settimane, consigli, routine di oggi, ripresa della sessione). L'esito è indipendente da quello dell'IPA: se un test fallisce si vede su GitHub e la build viene pubblicata lo stesso. Da Xcode: Product → Test.
 
 ---
 

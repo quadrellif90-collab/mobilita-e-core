@@ -4,6 +4,20 @@ Il workflow `.github/workflows/ipa.yml` prende da qui la sezione della build che
 pubblicando e la usa come note della release. Se la sezione di quella build non c'è,
 usa il messaggio dell'ultimo commit.
 
+## Build 34
+
+### Dati al sicuro e test in CI
+
+- Lo schema SwiftData ha una versione dichiarata (v1) e un piano di
+  migrazione: quando i modelli cambieranno, i dati sul telefono e su iCloud si
+  potranno migrare invece di andare persi.
+- La batteria di test dell'app non è più vuota: profilo (JSON e distretti da
+  proteggere), generatore (distretti esclusi e serie per esperienza), piano di
+  quattro settimane (quarta di scarico), consigli (recupero e soglia del
+  dolore), routine di oggi e punto di ripresa della sessione.
+- I test girano in un job separato del workflow: se un test fallisce si vede su
+  GitHub, e l'IPA della build viene pubblicata lo stesso.
+
 ## Build 33
 
 ### Una build nuova si vede dall'app
