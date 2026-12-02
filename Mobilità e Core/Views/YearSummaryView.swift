@@ -44,6 +44,7 @@ struct YearSummaryView: View {
                         numbersCard
                         districtCard
                         recordsCard
+                        achievementsCard
 
                         Text("Calcolato dalle sessioni in storico.")
                             .font(.caption)
@@ -299,6 +300,70 @@ struct YearSummaryView: View {
             }
         }
         .padding(.vertical, 10)
+    }
+
+    // MARK: - Traguardi
+
+    private var achievementsCard: some View {
+        let items = Achievements.all(sessions: sessions)
+        let unlocked = items.filter(\.isUnlocked).count
+
+        return VStack(alignment: .leading, spacing: 12) {
+            HStack {
+                Text("Traguardi")
+                    .font(.title3.bold())
+
+                Spacer(minLength: 8)
+
+                Text("\(unlocked) di \(items.count)")
+                    .font(.caption)
+                    .foregroundStyle(.secondary)
+                    .monospacedDigit()
+            }
+
+            VStack(spacing: 0) {
+                ForEach(Array(items.enumerated()), id: \.element.id) { index, item in
+                    achievementRow(item)
+
+                    if index < items.count - 1 {
+                        Divider()
+                            .padding(.leading, 46)
+                    }
+                }
+            }
+        }
+        .padding(18)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .background(Palette.card, in: RoundedRectangle(cornerRadius: 22, style: .continuous))
+    }
+
+    private func achievementRow(_ item: Achievement) -> some View {
+        HStack(spacing: 12) {
+            IconBadge(
+                symbol: item.symbol,
+                tint: item.isUnlocked ? Palette.amber : Color.secondary,
+                size: 34
+            )
+
+            VStack(alignment: .leading, spacing: 2) {
+                Text(item.title)
+                    .font(.subheadline.weight(.semibold))
+                    .foregroundStyle(item.isUnlocked ? Color.primary : Color.secondary)
+
+                Text(item.detail)
+                    .font(.caption)
+                    .foregroundStyle(.secondary)
+                    .fixedSize(horizontal: false, vertical: true)
+            }
+
+            Spacer(minLength: 6)
+
+            Text(item.progress)
+                .font(.caption2)
+                .foregroundStyle(item.isUnlocked ? Palette.green : Color.secondary)
+                .monospacedDigit()
+        }
+        .padding(.vertical, 9)
     }
 }
 

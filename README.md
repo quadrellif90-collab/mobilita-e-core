@@ -111,7 +111,7 @@ Vuoi compilarlo da te? Apri `Mobilità e Core.xcodeproj` in Xcode, scegli un sim
 - Confronti: due esercizi, due mesi, due sessioni, con «Condividi» che esporta come testo.
 - Statistiche con grafici settimanali e mensili, tempo per distretto, per obiettivo e per attrezzo.
 - La costanza: giorni di fila, record e dodici mesi in quadratini, con «Condividi come immagine».
-- Il tuo anno, obiettivi settimanali e sfida settimanale calcolata sulle ultime quattro settimane.
+- Il tuo anno, obiettivi settimanali, sfida settimanale calcolata sulle ultime quattro settimane e i traguardi di lungo periodo.
 - Report del mese in PDF impaginato, pronto da mandare o stampare.
 
 ### Altro
@@ -251,6 +251,7 @@ Per installare su un dispositivo reale serve abilitare iCloud per l'App ID:
 - Condivisione: apri una sessione dallo Storico, tocca l'icona di condivisione e controlla l'immagine nell'anteprima.
 - Widget piccolo: aggiungi «Scheda di oggi» in misura piccola; deve mostrare scheda, minuti e «Avvia», e il tocco deve aprire il player.
 - CSV: da Statistiche → «Esporta CSV» deve comparire il foglio di condivisione con un file `.csv` che inizia con `Data;Scheda;…`.
+- Traguardi: in «Il tuo anno» (da Statistiche) la card deve mostrare i dieci obiettivi e sbloccare «La prima volta» dopo la prima sessione.
 - Profilo: metti «Ginocchia» fra i distretti da proteggere e genera la settimana: gli esercizi su quel distretto non devono comparire (tranne la mobilità), e i giorni devono partire dai valori del profilo.
 - Avvia una scheda: countdown, serie, recuperi, pausa, salto, riepilogo e voce nello Storico.
 - Cerca la dimostrazione online di un esercizio e salvala: deve comparire nel player.

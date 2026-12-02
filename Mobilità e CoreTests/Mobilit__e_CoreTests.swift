@@ -437,6 +437,24 @@ struct ExportTests {
     }
 }
 
+// MARK: - Traguardi
+
+struct AchievementTests {
+    @Test func firstSessionUnlocksTheFirstOne() {
+        let items = Achievements.all(sessions: [makeSession(pain: .ginocchia, level: 0)])
+
+        #expect(items.first?.isUnlocked == true)
+        #expect(items.filter(\.isUnlocked).count == 1)
+    }
+
+    @Test func emptyHistoryStaysLocked() {
+        let items = Achievements.all(sessions: [])
+
+        #expect(items.allSatisfy { !$0.isUnlocked })
+        #expect(items.first?.progress.contains("di") == true)
+    }
+}
+
 // MARK: - Ripresa
 struct CheckpointTests {
     @Test func checkpointSurvivesJSON() throws {

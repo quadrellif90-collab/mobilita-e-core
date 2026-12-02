@@ -4,6 +4,17 @@ Il workflow `.github/workflows/ipa.yml` prende da qui la sezione della build che
 pubblicando e la usa come note della release. Se la sezione di quella build non c'è,
 usa il messaggio dell'ultimo commit.
 
+## Build 43
+
+### I traguardi
+
+- In «Il tuo anno» c'è la card **«Traguardi»**: dieci obiettivi di lungo periodo
+  (prima sessione, dieci, cinquanta, un'ora, dieci ore, cento serie, tre, sette
+  e trenta giorni di fila, un obiettivo provato per ognuno dei sette), con la
+  spunta quando sono raggiunti e «12 di 100 sessioni» quando mancano.
+- Il conteggio è sulla storia intera, non sull'anno scelto; due test controllano
+  la prima sessione e la storia vuota.
+
 ## Build 42
 
 ### Le sessioni in CSV
