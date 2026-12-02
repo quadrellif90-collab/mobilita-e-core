@@ -62,9 +62,15 @@ final class HealthStore {
         return types
     }
 
-    /// Tipi che l'app scrive: le sessioni come allenamenti.
+    /// Tipi che l'app scrive: le sessioni come allenamenti e il respiro guidato.
     private var shareTypes: Set<HKSampleType> {
-        [HKObjectType.workoutType()]
+        var types: Set<HKSampleType> = [HKObjectType.workoutType()]
+
+        if let mindful = HKObjectType.categoryType(forIdentifier: .mindfulSession) {
+            types.insert(mindful)
+        }
+
+        return types
     }
 
     /// Vero quando l'utente ha dato il permesso di scrivere gli allenamenti.
@@ -136,6 +142,30 @@ final class HealthStore {
             return true
         } catch {
             errorMessage = "Non riesco a scrivere l'allenamento in Salute: \(error.localizedDescription)"
+            return false
+        }
+    }
+
+    /// Scrive il respiro guidato in Salute come minuti di consapevolezza.
+    @discardableResult
+    func saveMindfulSession(startedAt: Date, endedAt: Date) async -> Bool {
+        guard isAvailable else { return false }
+        guard let type = HKObjectType.categoryType(forIdentifier: .mindfulSession) else { return false }
+        guard endedAt > startedAt else { return false }
+
+        let sample = HKCategorySample(
+            type: type,
+            value: HKCategoryValue.notApplicable.rawValue,
+            start: startedAt,
+            end: endedAt
+        )
+
+        do {
+            try await store.save(sample)
+            errorMessage = nil
+            return true
+        } catch {
+            errorMessage = "Non riesco a scrivere il respiro in Salute: \(error.localizedDescription)"
             return false
         }
     }

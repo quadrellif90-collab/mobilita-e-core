@@ -263,6 +263,13 @@ struct BreathingView: View {
 
         modelContext.insert(session)
         try? modelContext.save()
+
+        Task {
+            await HealthStore.shared.saveMindfulSession(
+                startedAt: session.startedAt,
+                endedAt: session.endedAt
+            )
+        }
     }
 }
 

@@ -4,6 +4,18 @@ Il workflow `.github/workflows/ipa.yml` prende da qui la sezione della build che
 pubblicando e la usa come note della release. Se la sezione di quella build non c'è,
 usa il messaggio dell'ultimo commit.
 
+## Build 37
+
+### Respiro in Salute e dati cancellabili
+
+- Il respiro guidato si scrive in Salute come **minuti di consapevolezza**,
+  oltre alla sessione nello storico: l'app chiede il permesso di scrittura per
+  quel tipo di dato.
+- In Impostazioni → Dati c'è **«Elimina tutti i dati»**: cancella schede,
+  storico, misure e foto da questo telefono e dal database privato di iCloud,
+  azzera programma, piano, punto di ripresa e profilo, e ricrea subito la
+  libreria degli esercizi e le schede predefinite.
+
 ## Build 36
 
 ### Una settimana più leggera quando serve

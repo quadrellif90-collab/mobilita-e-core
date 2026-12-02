@@ -31,6 +31,7 @@ struct SettingsView: View {
     @State private var showReminders = false
     @State private var showBackup = false
     @State private var showIntro = false
+    @State private var showDeleteAll = false
 
     private let updates = UpdateStore.shared
 
@@ -113,6 +114,33 @@ struct SettingsView: View {
         } else {
             Text(title)
         }
+    }
+
+    /// Cancella i dati dell'utente e ricrea la libreria di partenza.
+    private func deleteAllData() {
+        try? modelContext.delete(model: WorkoutSession.self)
+        try? modelContext.delete(model: Workout.self)
+        try? modelContext.delete(model: Exercise.self)
+        try? modelContext.delete(model: BodyMeasurement.self)
+        try? modelContext.delete(model: ProgressPhoto.self)
+        try? modelContext.save()
+
+        WeeklyProgram.clear()
+        MonthlyPlan.clear()
+        SessionCheckpointStore.clear()
+
+        let defaults = UserDefaults.standard
+        defaults.removeObject(forKey: Profile.storageKey)
+        defaults.removeObject(forKey: OwnedEquipment.key)
+        defaults.removeObject(forKey: "movementScreenScores")
+        defaults.removeObject(forKey: "movementScreenTimestamp")
+        defaults.removeObject(forKey: TodayRoutinePlanner.minutesKey)
+
+        LibraryImporter.bootstrap(context: modelContext)
+        TodayWidgetStore.update(workouts: [], program: [:], sessions: [])
+
+        libraryNote = LibraryImporter.lastProblem
+            ?? "Dati eliminati: libreria e schede predefinite ricreate."
     }
 
     private var monitor: CloudSyncMonitor {
@@ -373,6 +401,18 @@ struct SettingsView: View {
                     }
                 }
 
+                Section {
+                    Button(role: .destructive) {
+                        showDeleteAll = true
+                    } label: {
+                        Label("Elimina tutti i dati", systemImage: "trash")
+                    }
+                } header: {
+                    Text("Dati")
+                } footer: {
+                    Text("Cancella schede, storico, misure e foto da questo telefono e dal database privato di iCloud; la libreria degli esercizi e le schede predefinite vengono ricreate subito dopo.")
+                }
+
                 Section("iCloud") {
                     HStack(alignment: .top, spacing: 12) {
                         Image(systemName: syncSymbol)
@@ -545,6 +585,18 @@ struct SettingsView: View {
             }
             .fullScreenCover(isPresented: $showIntro) {
                 OnboardingView(replay: true)
+            }
+            .confirmationDialog(
+                "Eliminare tutti i dati?",
+                isPresented: $showDeleteAll,
+                titleVisibility: .visible
+            ) {
+                Button("Elimina tutto", role: .destructive) {
+                    deleteAllData()
+                }
+                Button("Annulla", role: .cancel) { }
+            } message: {
+                Text("Schede, storico, misure e foto vengono cancellati da questo telefono e da iCloud. Non si può annullare.")
             }
             .toolbar {
                 ToolbarItem(placement: .topBarTrailing) {
