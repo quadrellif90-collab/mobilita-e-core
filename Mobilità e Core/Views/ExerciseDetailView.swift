@@ -26,6 +26,7 @@ struct ExerciseDetailView: View {
                 videoSection
                 parameters
                 progressCard
+                nextTimeCard
                 instructions
                 goals
             }
@@ -255,6 +256,65 @@ struct ExerciseDetailView: View {
 
     private var progress: ExerciseProgress? {
         SessionAnalytics.progress(for: exercise, sessions: sessions)
+    }
+
+    // MARK: - La prossima volta
+
+    private var progressionAdvice: ProgressionAdvice? {
+        guard let progress = self.progress else { return nil }
+        return ProgressionPlanner.advice(for: exercise, progress: progress, effort: lastEffort)
+    }
+
+    /// Lo sforzo dell'ultima sessione che ha fatto questo esercizio.
+    private var lastEffort: Int? {
+        let latest = sessions.first { session in
+            session.entries.contains { $0.exerciseID == exercise.uid }
+        }
+        guard let effort = latest?.effort, effort > 0 else { return nil }
+        return effort
+    }
+
+    private func adviceTint(_ advice: ProgressionAdvice) -> Color {
+        switch advice.kind {
+        case .increase: return Palette.green
+        case .hold: return Palette.amber
+        case .reduce: return Palette.orange
+        }
+    }
+
+    private var nextTimeCard: some View {
+        Group {
+            if let advice = progressionAdvice {
+                VStack(alignment: .leading, spacing: 12) {
+                    HStack(spacing: 12) {
+                        IconBadge(symbol: advice.symbol, tint: adviceTint(advice), size: 38)
+
+                        VStack(alignment: .leading, spacing: 2) {
+                            Text("La prossima volta")
+                                .font(.caption)
+                                .foregroundStyle(.secondary)
+                            Text(advice.title)
+                                .font(.headline)
+                        }
+
+                        Spacer(minLength: 0)
+                    }
+
+                    Text(advice.detail)
+                        .font(.subheadline)
+                        .foregroundStyle(.secondary)
+                        .fixedSize(horizontal: false, vertical: true)
+
+                    Text("Il consiglio viene dalle ultime volte e dallo sforzo segnato a fine sessione: non è un obbligo.")
+                        .font(.caption2)
+                        .foregroundStyle(.tertiary)
+                        .fixedSize(horizontal: false, vertical: true)
+                }
+                .padding(18)
+                .frame(maxWidth: .infinity, alignment: .leading)
+                .background(Palette.card, in: RoundedRectangle(cornerRadius: 20, style: .continuous))
+            }
+        }
     }
 
     private var progressCard: some View {

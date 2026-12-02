@@ -50,6 +50,7 @@ Nata per chi vuole un lavoro fatto bene sul movimento — non massa — con atte
 - Calendario mensile dei giorni allenati con totali del mese.
 - Record personali per esercizio: meglio, serie completate, tempo totale, ultima esecuzione.
 - Progressi per esercizio: nel dettaglio di un esercizio il grafico delle ultime otto volte, con ripetizioni o secondi per volta, il meglio, il totale e la variazione rispetto alla volta precedente, letti dallo storico.
+- La prossima volta: nel dettaglio di un esercizio una card dice cosa fare la volta dopo — più ripetizioni o secondi, restare, tornare al target — con le serie, i recuperi e il perché, calcolato dalle ultime volte e dallo sforzo segnato a fine sessione.
 - Confronta due esercizi: da Record o dal dettaglio di un esercizio una schermata «Confronta» con due esercizi scelti dalle pillole in alto, il meglio e i totali di serie e ripetizioni affiancati, le ultime otto volte in un grafico con due barre per volta, le volte in cui è stato fatto uno solo e «Condividi» che esporta il confronto come testo.
 - Statistiche con grafici settimanali e mensili di minuti, serie e ripetizioni, tempo per distretto, ripartizione per obiettivo e confronto tra settimane.
 - Statistiche per attrezzo: tempo per corpo libero, elastici e manubri letto dagli attrezzi segnati nelle serie, con il peso migliore con i manubri degli ultimi tre mesi e la data; a pari tempo conta l'attrezzo usato più di recente.
