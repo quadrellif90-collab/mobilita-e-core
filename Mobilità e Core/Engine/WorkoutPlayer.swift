@@ -235,7 +235,7 @@ enum PlanBuilder {
 
 // MARK: - Statistiche
 
-struct SessionStats {
+struct SessionStats: Codable {
     var workSeconds: Int = 0
     var completedSets: Int = 0
     var completedReps: Int = 0
@@ -280,6 +280,11 @@ final class WorkoutPlayer {
     let isDeload: Bool
     /// Quante serie sono state tolte rispetto alla scheda intera.
     let reducedSets: Int
+    /// I blocchi di partenza, per il punto di ripresa.
+    let sourceBlocks: [BlockPlan]
+    /// I giri del circuito e il recupero fra i giri, per il punto di ripresa.
+    let circuitRounds: Int
+    let circuitRest: Int
 
     private(set) var steps: [PlanStep] = []
     private(set) var index: Int = 0
@@ -294,6 +299,8 @@ final class WorkoutPlayer {
     private var timer: Timer?
     private var lastTick: Date?
     private var didStart = false
+    /// Vero quando la sessione riprende da un punto salvato.
+    private var restored = false
 
     init(
         workoutID: UUID,
@@ -330,6 +337,9 @@ final class WorkoutPlayer {
         self.reducedSets = deload
             ? blocks.reduce(0) { $0 + $1.sets } - prepared.reduce(0) { $0 + $1.sets }
             : 0
+        self.sourceBlocks = blocks
+        self.circuitRounds = circuitRounds
+        self.circuitRest = circuitRest
         self.steps = PlanBuilder.steps(
             for: prepared,
             countdown: countdown,
@@ -357,6 +367,35 @@ final class WorkoutPlayer {
             circuitRest: workout.roundRestSeconds,
             deload: deload,
             voice: voice
+        )
+    }
+
+    /// Riprende una sessione dal suo punto salvato.
+    convenience init(checkpoint: SessionCheckpoint) {
+        let defaults = UserDefaults.standard
+        let countdown = defaults.object(forKey: "playerCountdown") as? Int ?? 5
+        let sound = defaults.object(forKey: "playerSound") as? Bool ?? true
+        let haptics = defaults.object(forKey: "playerHaptics") as? Bool ?? true
+        let voice = defaults.object(forKey: "playerVoice") as? Bool ?? false
+
+        self.init(
+            workoutID: checkpoint.workoutID,
+            title: checkpoint.title,
+            goal: checkpoint.goal,
+            blocks: checkpoint.blocks,
+            countdown: countdown,
+            sound: sound,
+            haptics: haptics,
+            circuitRounds: checkpoint.circuitRounds,
+            circuitRest: checkpoint.circuitRest,
+            deload: checkpoint.isDeload,
+            voice: voice
+        )
+
+        restore(
+            index: checkpoint.stepIndex,
+            elapsedSeconds: checkpoint.elapsedSeconds,
+            stats: checkpoint.stats
         )
     }
 
@@ -405,10 +444,12 @@ final class WorkoutPlayer {
     func start() {
         guard !didStart else { return }
         didStart = true
-        startedAt = Date()
+        if !restored {
+            startedAt = Date()
+        }
         lastTick = Date()
         scheduleTimer()
-        prepareCurrentStep(playFeedback: true)
+        prepareCurrentStep(playFeedback: !restored)
     }
 
     func togglePause() {
@@ -468,6 +509,40 @@ final class WorkoutPlayer {
             completedReps: stats.completedReps,
             skippedSteps: stats.skippedSteps,
             entries: stats.entries
+        )
+    }
+
+    // MARK: Ripresa
+
+    /// Riporta il player al passo salvato: statistiche, tempo già fatto e pausa,
+    /// così la sessione non conta il tempo con l'app chiusa.
+    func restore(index savedIndex: Int, elapsedSeconds: Int, stats savedStats: SessionStats) {
+        guard steps.indices.contains(savedIndex) else { return }
+
+        index = savedIndex
+        stats = savedStats
+        startedAt = Date().addingTimeInterval(-Double(max(0, elapsedSeconds)))
+        restored = true
+        isPaused = true
+        prepareCurrentStep(playFeedback: false)
+    }
+
+    /// Il punto di ripresa da salvare, quando la sessione è a metà.
+    func checkpoint() -> SessionCheckpoint? {
+        guard index > 0, !isFinished else { return nil }
+
+        return SessionCheckpoint(
+            workoutID: workoutID,
+            title: title,
+            goalRaw: goal.rawValue,
+            circuitRounds: circuitRounds,
+            circuitRest: circuitRest,
+            isDeload: isDeload,
+            blocks: sourceBlocks,
+            stepIndex: index,
+            elapsedSeconds: durationSeconds,
+            stats: stats,
+            savedAt: Date()
         )
     }
 

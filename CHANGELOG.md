@@ -4,6 +4,20 @@ Il workflow `.github/workflows/ipa.yml` prende da qui la sezione della build che
 pubblicando e la usa come note della release. Se la sezione di quella build non c'è,
 usa il messaggio dell'ultimo commit.
 
+## Build 31
+
+### Riprendi la sessione
+
+- A ogni passo il player salva un punto di ripresa: scheda, passo raggiunto,
+  serie e ripetizioni già fatte, tempo trascorso. Se iOS chiude l'app — o la
+  chiudi tu — in Schede compare **«Sessione interrotta»** con «Riprendi» e
+  «Scarta».
+- La sessione ripresa riparte **in pausa** dal passo salvato, con le
+  statistiche e il tempo già fatti; il tempo con l'app chiusa non entra nella
+  durata.
+- Il punto di ripresa sparisce quando la sessione si salva o si esce con «Esci
+  senza salvare»; dopo un giorno non viene più proposto.
+
 ## Build 30
 
 ### Routine di oggi

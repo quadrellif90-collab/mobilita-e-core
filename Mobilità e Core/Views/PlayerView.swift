@@ -22,6 +22,10 @@ struct PlayerView: View {
         _player = State(initialValue: WorkoutPlayer(workout: workout, deload: isDeload))
     }
 
+    init(checkpoint: SessionCheckpoint) {
+        _player = State(initialValue: WorkoutPlayer(checkpoint: checkpoint))
+    }
+
     var body: some View {
         ZStack {
             Palette.background.ignoresSafeArea()
@@ -53,6 +57,7 @@ struct PlayerView: View {
         }
         .onChange(of: player.currentStep?.id) { _, _ in
             refreshLiveActivity()
+            saveCheckpoint()
         }
         .onChange(of: player.isPaused) { _, _ in
             refreshLiveActivity()
@@ -60,6 +65,7 @@ struct PlayerView: View {
         .onChange(of: scenePhase) { _, phase in
             if phase != .active {
                 player.pause()
+                saveCheckpoint()
             }
         }
         .confirmationDialog("Terminare la sessione?", isPresented: $showExitDialog, titleVisibility: .visible) {
@@ -69,6 +75,7 @@ struct PlayerView: View {
                 dismiss()
             }
             Button("Esci senza salvare", role: .destructive) {
+                SessionCheckpointStore.clear()
                 dismiss()
             }
             Button("Continua", role: .cancel) { }
@@ -334,8 +341,16 @@ struct PlayerView: View {
         modelContext.insert(session)
         savedSession = session
         try? modelContext.save()
+        SessionCheckpointStore.clear()
 
         Task { await HealthStore.shared.save(session) }
+    }
+
+    /// Salva il punto di ripresa a ogni passo: se iOS chiude l'app, la sessione
+    /// si ritrova invece di sparire.
+    private func saveCheckpoint() {
+        guard let checkpoint = player.checkpoint() else { return }
+        SessionCheckpointStore.save(checkpoint)
     }
 
     /// Chiude il riepilogo salvando la nota, la valutazione e il distretto scelti.

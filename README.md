@@ -52,7 +52,7 @@ Vuoi compilarlo da te? Apri `Mobilità e Core.xcodeproj` in Xcode, scegli un sim
 | **Profilo** | Età, altezza e peso, esperienza, giorni e minuti, obiettivo e distretti da proteggere; da qui arrivano generatore e consigli |
 | **Libreria** | 114 esercizi con distretto, categoria, obiettivi e istruzioni, filtri, preferiti, «I miei attrezzi», esercizi tuoi, GIF, video |
 | **Dettaglio esercizio** | Tecnica, errori comuni, respiro, più facile e più difficile, dimostrazione online, progressi, la prossima volta, confronto |
-| **Player** | Countdown, intervalli lavoro/riposo, serie e ripetizioni, pausa, salto, beep, voce che guida, Live Activity |
+| **Player** | Countdown, intervalli lavoro/riposo, serie e ripetizioni, pausa, salto, beep, voce che guida, Live Activity, ripresa della sessione |
 | **Storico** | Sessioni per giorno, dettaglio, calendario, record, confronti, ripeti, esporta |
 | **Statistiche** | Grafici, distretti, obiettivi, attrezzi, report del mese, confronto mesi, il tuo anno, la costanza, la mappa del corpo |
 | **Impostazioni** | Player, profilo personale, primo avvio, promemoria, attrezzi che hai, backup, iCloud, integrazioni |
@@ -62,6 +62,7 @@ Vuoi compilarlo da te? Apri `Mobilità e Core.xcodeproj` in Xcode, scegli un sim
 - Player a schermo intero con countdown prima di ogni esercizio, intervalli lavoro/riposo, serie, ripetizioni o durata, pausa, salto, beep e vibrazione nei secondi finali.
 - Voce che guida: dalle impostazioni un interruttore fa dire alla voce di sistema in italiano l'esercizio, la serie, il target e il recupero («Serie 2 di 3, 12 ripetizioni»), con la musica che si abbassa invece di fermarsi.
 - Schermo sempre acceso durante la sessione.
+- Sessione ripresa: se l'app si chiude a metà, il player ha già salvato il punto di ripresa a ogni passo e in Schede compare «Sessione interrotta» con «Riprendi», che riparte in pausa dallo stesso esercizio con serie e tempo già fatti.
 - Sessione in corso fuori dall'app: la schermata di blocco e la Dynamic Island mostrano fase, esercizio, serie e il tempo che scorre, con «In pausa» quando il player è fermo.
 - Allenamento libero: scegli gli esercizi al volo, imposta serie e recuperi, parti subito — senza creare una scheda.
 - Timer a intervalli: lavoro, recupero e giri senza esercizi, con lo stesso player e la sessione «Timer intervalli» nello storico.
@@ -228,6 +229,7 @@ Per installare su un dispositivo reale serve abilitare iCloud per l'App ID:
 - Al primo avvio: 114 esercizi nella Libreria e 12 schede predefinite (7 per obiettivo + 5 pacchetti sport).
 - Primo avvio su un telefono senza dati: i cinque passi devono finire con i giorni scelti in Schede e con la scheda di oggi nel widget; «Rivedi il primo avvio» in Impostazioni deve salvare il profilo senza cambiare la settimana.
 - Routine di oggi: in un giorno senza scheda la card deve comparire con 5, 10 e 15 minuti, «Cambiala» deve cambiare gli esercizi e «Inizia» deve aprire il player.
+- Ripresa: avvia una scheda, fai due passi, chiudi l'app dal multitasking e riaprila: in Schede deve comparire «Sessione interrotta» con il tempo fatto, e «Riprendi» deve ripartire in pausa dallo stesso esercizio.
 - Profilo: metti «Ginocchia» fra i distretti da proteggere e genera la settimana: gli esercizi su quel distretto non devono comparire (tranne la mobilità), e i giorni devono partire dai valori del profilo.
 - Avvia una scheda: countdown, serie, recuperi, pausa, salto, riepilogo e voce nello Storico.
 - Cerca la dimostrazione online di un esercizio e salvala: deve comparire nel player.

@@ -29,6 +29,8 @@ struct WorkoutsView: View {
     @State private var deloadDismissed = false
     @State private var showPlayer = false
     @State private var routineSeed = 0
+    @State private var checkpoint: SessionCheckpoint?
+    @State private var resumedCheckpoint: SessionCheckpoint?
 
     private struct ImportPayload: Identifiable {
         let data: Data
@@ -197,6 +199,7 @@ struct WorkoutsView: View {
         NavigationStack {
             ScrollView {
                 VStack(alignment: .leading, spacing: 18) {
+                    resumeCard
                     deloadCard
                     recoveryCard
                     header
@@ -254,6 +257,7 @@ struct WorkoutsView: View {
             .background(Palette.background)
             .onAppear {
                 program = WeeklyProgram.load()
+                checkpoint = SessionCheckpointStore.load()
                 TodayWidgetStore.update(workouts: workouts, program: program, sessions: sessions)
                 Task { await ProgramReminders.schedule(workouts: workouts, program: program) }
             }
@@ -334,9 +338,16 @@ struct WorkoutsView: View {
                 }
             }
             .fullScreenCover(isPresented: $showPlayer) {
-                if let startedWorkout {
+                if let resumedCheckpoint {
+                    PlayerView(checkpoint: resumedCheckpoint)
+                } else if let startedWorkout {
                     PlayerView(workout: startedWorkout, isDeload: startedDeload)
                 }
+            }
+            .onChange(of: showPlayer) { _, showing in
+                guard !showing else { return }
+                resumedCheckpoint = nil
+                checkpoint = SessionCheckpointStore.load()
             }
             .fileImporter(
                 isPresented: $showImporter,
@@ -353,6 +364,69 @@ struct WorkoutsView: View {
             } message: {
                 Text(importError ?? "")
             }
+        }
+    }
+
+    /// La sessione interrotta si riprende esattamente da dove era.
+    @ViewBuilder
+    private var resumeCard: some View {
+        if let checkpoint {
+            VStack(alignment: .leading, spacing: 12) {
+                HStack(spacing: 12) {
+                    IconBadge(symbol: "arrow.clockwise.circle", tint: Palette.orange, size: 42)
+
+                    VStack(alignment: .leading, spacing: 2) {
+                        Text("SESSIONE INTERROTTA")
+                            .font(.caption.weight(.bold))
+                            .kerning(1.1)
+                            .foregroundStyle(Palette.orange)
+                        Text(checkpoint.title)
+                            .font(.title3.bold())
+                            .fixedSize(horizontal: false, vertical: true)
+                    }
+
+                    Spacer(minLength: 0)
+                }
+
+                Text("\(checkpoint.stepIndex) passi fatti · \(checkpoint.elapsedSeconds.clockString) · salvata il \(checkpoint.savedAt.formatted(date: .abbreviated, time: .shortened))")
+                    .font(.caption)
+                    .foregroundStyle(.secondary)
+                    .fixedSize(horizontal: false, vertical: true)
+
+                HStack(spacing: 10) {
+                    Button {
+                        resumedCheckpoint = checkpoint
+                        startedWorkout = nil
+                        showPlayer = true
+                    } label: {
+                        Label("Riprendi", systemImage: "play.fill")
+                            .font(.subheadline.weight(.semibold))
+                            .frame(maxWidth: .infinity)
+                    }
+                    .buttonStyle(.borderedProminent)
+                    .controlSize(.large)
+                    .buttonBorderShape(.capsule)
+                    .tint(Palette.orange)
+
+                    Button {
+                        SessionCheckpointStore.clear()
+                        withAnimation(.snappy) {
+                            self.checkpoint = nil
+                        }
+                    } label: {
+                        Text("Scarta")
+                            .font(.subheadline.weight(.semibold))
+                            .frame(maxWidth: .infinity)
+                    }
+                    .buttonStyle(.bordered)
+                    .controlSize(.large)
+                    .buttonBorderShape(.capsule)
+                    .tint(Color.secondary)
+                }
+            }
+            .padding(18)
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .background(Palette.card, in: RoundedRectangle(cornerRadius: 22, style: .continuous))
         }
     }
 
