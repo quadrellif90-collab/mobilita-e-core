@@ -5,12 +5,8 @@ on:
   push:
     branches: [main]
 
-# Un tentativo per volta, senza annullare quello in coda: una build annullata
-# non produce né l'IPA né la release.
-concurrency:
-  group: ipa-${{ github.ref }}
-  cancel-in-progress: false
-
+# Nessun gruppo di concorrenza: una build non deve aspettare un'altra (e non
+# viene annullata da un push nuovo), così ognuna arriva alla sua release.
 permissions:
   contents: write
 
