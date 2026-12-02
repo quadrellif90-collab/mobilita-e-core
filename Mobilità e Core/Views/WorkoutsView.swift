@@ -10,7 +10,13 @@ import UniformTypeIdentifiers
 struct WorkoutsView: View {
     @Environment(\.modelContext) private var modelContext
     @Query private var workouts: [Workout]
+    @Query(sort: \Exercise.name) private var exercises: [Exercise]
     @Query(sort: \WorkoutSession.startedAt, order: .reverse) private var sessions: [WorkoutSession]
+
+    @AppStorage(OwnedEquipment.key) private var ownedMask = OwnedEquipment.allMask
+    @AppStorage(TodayRoutinePlanner.minutesKey) private var routineMinutes = 10
+    @AppStorage("movementScreenScores") private var movementScores = ""
+
     @State private var activeSheet: ActiveSheet?
     @State private var sportFilter: Sport?
     @State private var onlyFavorites = false
@@ -22,6 +28,7 @@ struct WorkoutsView: View {
     @State private var startedDeload = false
     @State private var deloadDismissed = false
     @State private var showPlayer = false
+    @State private var routineSeed = 0
 
     private struct ImportPayload: Identifiable {
         let data: Data
@@ -105,6 +112,44 @@ struct WorkoutsView: View {
         return workouts.first { $0.uid == uid }
     }
 
+    /// Il fastidio più alto per distretto nelle ultime due settimane.
+    private var recentPain: [MuscleDistrict: Int] {
+        let start = Calendar.current.date(byAdding: .day, value: -14, to: Date()) ?? Date()
+        var levels: [MuscleDistrict: Int] = [:]
+
+        for session in sessions where session.startedAt >= start {
+            for entry in session.painEntries where entry.level > 0 {
+                levels[entry.district] = max(levels[entry.district] ?? 0, entry.level)
+            }
+        }
+
+        return levels
+    }
+
+    /// Le zone più deboli dell'ultima valutazione del movimento.
+    private var weakZones: [MuscleDistrict] {
+        MovementScreen.weakest(MovementScreen.scores(from: movementScores)).map(\.district)
+    }
+
+    /// La seduta pronta per oggi, quando il programma non ne ha una.
+    private var routine: TodayRoutine {
+        TodayRoutinePlanner.suggestion(
+            profile: Profile.load(),
+            exercises: exercises,
+            minutes: routineMinutes,
+            pain: recentPain,
+            weak: weakZones,
+            ownedMask: ownedMask,
+            dayIndex: WeeklyProgram.todayIndex(),
+            rotation: routineSeed
+        )
+    }
+
+    /// Perché la routine c'è: nessuna settimana oppure giorno di riposo.
+    private var routineSubtitle: String {
+        program.isEmpty ? "Nessuna settimana ancora" : "Oggi riposo"
+    }
+
     private var recoveryAdvice: RecoveryAdvice? {
         RecoveryAdvisor.advice(
             sessions: sessions,
@@ -156,6 +201,7 @@ struct WorkoutsView: View {
                     recoveryCard
                     header
                     todayCard
+                    routineCard
                     weekOverviewCard
                     generatorCard
                     freeSessionCard
@@ -485,6 +531,106 @@ struct WorkoutsView: View {
                 .controlSize(.large)
                 .buttonBorderShape(.capsule)
                 .tint(workout.goal.tint)
+            }
+            .padding(18)
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .background(Palette.card, in: RoundedRectangle(cornerRadius: 22, style: .continuous))
+        }
+    }
+
+    /// Quando il programma non ha una scheda per oggi, la giornata propone
+    /// comunque qualcosa: una routine costruita su profilo, valutazione e dolore.
+    @ViewBuilder
+    private var routineCard: some View {
+        if todayWorkout == nil, !routine.exercises.isEmpty {
+            VStack(alignment: .leading, spacing: 14) {
+                HStack(spacing: 8) {
+                    Image(systemName: "sun.horizon")
+                        .font(.caption.weight(.bold))
+
+                    Text("ROUTINE DI OGGI")
+                        .font(.caption.weight(.bold))
+                        .kerning(1.1)
+
+                    Spacer(minLength: 6)
+
+                    Menu {
+                        ForEach(TodayRoutinePlanner.minuteOptions, id: \.self) { value in
+                            Button {
+                                routineMinutes = value
+                            } label: {
+                                Text("\(value) min")
+                            }
+                        }
+                    } label: {
+                        Text("\(routine.minutes) min")
+                            .font(.caption.weight(.semibold))
+                    }
+                }
+                .foregroundStyle(Palette.accent)
+
+                HStack(spacing: 14) {
+                    IconBadge(symbol: routine.goal.symbol, tint: routine.goal.tint, size: 46)
+
+                    VStack(alignment: .leading, spacing: 3) {
+                        Text("Routine di oggi")
+                            .font(.title3.bold())
+                        Text("\(routineSubtitle) · \(routine.exercises.count) esercizi · circa \(routine.minutes) min")
+                            .font(.caption)
+                            .foregroundStyle(.secondary)
+                            .fixedSize(horizontal: false, vertical: true)
+                    }
+
+                    Spacer(minLength: 6)
+                }
+
+                if !routine.reason.isEmpty {
+                    Text(routine.reason)
+                        .font(.subheadline)
+                        .foregroundStyle(.secondary)
+                        .fixedSize(horizontal: false, vertical: true)
+                }
+
+                FlowLayout(spacing: 6) {
+                    ForEach(routine.exercises.prefix(4), id: \.uid) { exercise in
+                        TagChip(text: exercise.name, tint: Palette.teal)
+                    }
+
+                    if routine.exercises.count > 4 {
+                        TagChip(text: "+\(routine.exercises.count - 4)", tint: .secondary)
+                    }
+                }
+
+                HStack(spacing: 10) {
+                    Button {
+                        startedWorkout = routine.workout()
+                        startedDeload = false
+                        showPlayer = true
+                    } label: {
+                        Label("Inizia", systemImage: "play.fill")
+                            .font(.subheadline.weight(.semibold))
+                            .frame(maxWidth: .infinity)
+                    }
+                    .buttonStyle(.borderedProminent)
+                    .controlSize(.large)
+                    .buttonBorderShape(.capsule)
+                    .tint(Palette.accent)
+
+                    Button {
+                        withAnimation(.snappy) {
+                            routineSeed += 1
+                        }
+                    } label: {
+                        Label("Cambiala", systemImage: "arrow.triangle.2.circlepath")
+                            .font(.subheadline.weight(.semibold))
+                            .frame(maxWidth: .infinity)
+                    }
+                    .buttonStyle(.bordered)
+                    .controlSize(.large)
+                    .buttonBorderShape(.capsule)
+                    .tint(Palette.accent)
+                }
+                .padding(.top, 2)
             }
             .padding(18)
             .frame(maxWidth: .infinity, alignment: .leading)

@@ -4,6 +4,20 @@ Il workflow `.github/workflows/ipa.yml` prende da qui la sezione della build che
 pubblicando e la usa come note della release. Se la sezione di quella build non c'è,
 usa il messaggio dell'ultimo commit.
 
+## Build 30
+
+### Routine di oggi
+
+- Quando il programma non ha una scheda per oggi — nessuna settimana salvata
+  o giorno di riposo — in Schede compare **«Routine di oggi»**: 5, 10 o 15
+  minuti con esercizi di mobilità, stretching e stabilità.
+- La scelta segue il profilo: prima i distretti che fanno male nel diario
+  delle ultime due settimane, poi le zone deboli della valutazione del
+  movimento, poi quelli da proteggere, infine una rotazione sul giorno.
+- «Cambiala» propone subito un'altra combinazione; «Inizia» apre il player e
+  la sessione finisce nello storico con il nome «Routine di oggi», senza
+  aggiungere una scheda alle tue.
+
 ## Build 29
 
 ### Primo avvio in cinque passi
