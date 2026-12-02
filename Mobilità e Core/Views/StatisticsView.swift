@@ -68,6 +68,7 @@ struct StatisticsView: View {
                     metricPicker
                     comparisonCard
                     consistencyCard
+                    bodyMapCard
                     reportCard
                     monthsComparisonCard
                     yearCard
@@ -141,6 +142,43 @@ struct StatisticsView: View {
         let current = Consistency.streak(sessions: sessions)
         guard current > 0 else { return "Nessun giorno di fila: basta un allenamento" }
         return "\(current) giorni di fila · record \(Consistency.bestStreak(sessions: sessions))"
+    }
+
+    // MARK: - Mappa del corpo
+
+    private var bodyMapCard: some View {
+        NavigationLink {
+            BodyMapView(mode: .training)
+        } label: {
+            VStack(alignment: .leading, spacing: 12) {
+                HStack(spacing: 12) {
+                    IconBadge(symbol: "figure.stand", tint: Palette.teal, size: 42)
+
+                    VStack(alignment: .leading, spacing: 2) {
+                        Text("La mappa del corpo")
+                            .font(.title3.bold())
+                        Text("Dove hai lavorato negli ultimi 28 giorni")
+                            .font(.caption)
+                            .foregroundStyle(.secondary)
+                    }
+
+                    Spacer(minLength: 0)
+
+                    Image(systemName: "chevron.right")
+                        .font(.caption.weight(.semibold))
+                        .foregroundStyle(.tertiary)
+                }
+
+                Text("Una zona per ogni distretto: più è piena, più tempo hai lavorato lì. Tocca una zona per vedere i minuti e gli esercizi della libreria.")
+                    .font(.subheadline)
+                    .foregroundStyle(.secondary)
+                    .fixedSize(horizontal: false, vertical: true)
+            }
+            .padding(18)
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .background(Palette.card, in: RoundedRectangle(cornerRadius: 22, style: .continuous))
+        }
+        .buttonStyle(.plain)
     }
 
     // MARK: - Selettore

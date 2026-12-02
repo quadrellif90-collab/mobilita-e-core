@@ -117,6 +117,7 @@ struct PainDiaryView: View {
         ScrollView {
             VStack(alignment: .leading, spacing: 18) {
                 districtsCard
+                mapRow
                 weeksCard
                 noteCard
             }
@@ -152,6 +153,35 @@ struct PainDiaryView: View {
         .sheet(isPresented: $showEditor) {
             PainLogSheet(sessions: sessions)
         }
+    }
+
+    /// La mappa del corpo, per segnare dove fa male.
+    private var mapRow: some View {
+        NavigationLink {
+            BodyMapView(mode: .pain)
+        } label: {
+            HStack(spacing: 12) {
+                IconBadge(symbol: "figure.stand", tint: Palette.rose, size: 42)
+
+                VStack(alignment: .leading, spacing: 2) {
+                    Text("Mappa del dolore")
+                        .font(.headline)
+                    Text("Tocca la zona che ti dà fastidio")
+                        .font(.caption)
+                        .foregroundStyle(.secondary)
+                }
+
+                Spacer(minLength: 0)
+
+                Image(systemName: "chevron.right")
+                    .font(.caption.weight(.semibold))
+                    .foregroundStyle(.tertiary)
+            }
+            .padding(16)
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .background(Palette.card, in: RoundedRectangle(cornerRadius: 20, style: .continuous))
+        }
+        .buttonStyle(.plain)
     }
 
     private var districtsCard: some View {
