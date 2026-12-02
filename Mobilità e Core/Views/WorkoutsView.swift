@@ -37,6 +37,7 @@ struct WorkoutsView: View {
         case intervalTimer
         case breathing
         case program
+        case generator
         case importWorkout(ImportPayload)
 
         var id: String {
@@ -48,6 +49,7 @@ struct WorkoutsView: View {
             case .intervalTimer: return "timer"
             case .breathing: return "breath"
             case .program: return "program"
+            case .generator: return "generator"
             case .importWorkout(let payload): return "import-\(payload.id)"
             }
         }
@@ -151,6 +153,7 @@ struct WorkoutsView: View {
                     header
                     todayCard
                     weekOverviewCard
+                    generatorCard
                     freeSessionCard
                     intervalTimerCard
                     breathingCard
@@ -226,6 +229,12 @@ struct WorkoutsView: View {
                         } label: {
                             Label("Importa scheda", systemImage: "square.and.arrow.down")
                         }
+                        Divider()
+                        Button {
+                            activeSheet = .generator
+                        } label: {
+                            Label("Genera la settimana", systemImage: "wand.and.stars")
+                        }
                     } label: {
                         Image(systemName: "plus")
                     }
@@ -268,6 +277,8 @@ struct WorkoutsView: View {
                     BreathingView()
                 case .program:
                     WeeklyProgramView()
+                case .generator:
+                    ProgramGeneratorView()
                 case .importWorkout(let payload):
                     WorkoutImportView(data: payload.data, fileName: payload.fileName)
                 }
@@ -525,6 +536,35 @@ struct WorkoutsView: View {
                         .font(.subheadline.weight(.semibold))
                         .foregroundStyle(.primary)
                     Text("Sette giorni, schede e minuti")
+                        .font(.caption)
+                        .foregroundStyle(.secondary)
+                        .multilineTextAlignment(.leading)
+                }
+
+                Spacer()
+
+                Image(systemName: "chevron.right")
+                    .font(.caption.weight(.semibold))
+                    .foregroundStyle(.tertiary)
+            }
+            .padding(16)
+            .background(Palette.card, in: RoundedRectangle(cornerRadius: 20, style: .continuous))
+        }
+        .buttonStyle(.plain)
+    }
+
+    private var generatorCard: some View {
+        Button {
+            activeSheet = .generator
+        } label: {
+            HStack(spacing: 14) {
+                IconBadge(symbol: "wand.and.stars", tint: Palette.indigo, size: 44)
+
+                VStack(alignment: .leading, spacing: 3) {
+                    Text("Genera la settimana")
+                        .font(.subheadline.weight(.semibold))
+                        .foregroundStyle(.primary)
+                    Text("Obiettivo, giorni e minuti: la compongo io")
                         .font(.caption)
                         .foregroundStyle(.secondary)
                         .multilineTextAlignment(.leading)

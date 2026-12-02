@@ -38,6 +38,7 @@ Nata per chi vuole un lavoro fatto bene sul movimento — non massa — con atte
 - Ricerca: barra in Libreria e in Schede. Nella Libreria filtra gli esercizi per nome e per istruzioni insieme ai filtri, in Schede cerca il titolo delle schede e anche le schede che contengono un esercizio scritto nella ricerca; quando non c'è nessun risultato il messaggio mostra il testo cercato e il comando per togliere la ricerca.
 - Schede personalizzate: editor completo con fasi, riordino dei blocchi, serie/ripetizioni/durata, recuperi, attrezzi e carichi.
 - Modalità circuito: interruttore nell'editor con 2–6 giri e recupero tra i giri; il player esegue tutti gli esercizi di un giro di seguito, una serie ciascuno, mostrando «Giro 2 di 3» e il recupero solo tra i giri.
+- Genera la settimana: in Schede, dal «+», si scelgono obiettivo, giorni (2–5) e minuti (15, 20, 30 o 40); l'app compone i giorni con esercizi diversi, due o tre serie e i recuperi presi dalla libreria, usando solo gli attrezzi scelti nelle impostazioni. «Salva come programma» mette i giorni nelle schede e nel programma settimanale, «Avvia il primo giorno» parte subito.
 - Schede preferite: stella dal tocco prolungato sulla scheda e dal dettaglio, sezione «Preferite» in cima alla lista e filtro dedicato accanto ai pacchetti per sport; la stella resta sul dispositivo e viaggia con la sincronizzazione.
 
 **Storico e progressi**
