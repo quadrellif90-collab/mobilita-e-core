@@ -4,6 +4,15 @@ Il workflow `.github/workflows/ipa.yml` prende da qui la sezione della build che
 pubblicando e la usa come note della release. Se la sezione di quella build non c'è,
 usa il messaggio dell'ultimo commit.
 
+## Build 26
+
+### Una sola app da firmare
+
+- L'IPA per il sideload non contiene più il widget: senza iCloud l'App Group non
+  esiste e l'estensione impediva di rifirmare l'app con un identificativo nuovo,
+  come fa SideStore con un Apple ID gratuito. L'app è un pacchetto unico e si
+  installa anche quando SideStore cambia l'identificativo.
+
 ## Build 25
 
 ### Icona e avvio

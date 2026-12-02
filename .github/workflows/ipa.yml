@@ -68,6 +68,10 @@ jobs:
         run: |
           mkdir -p Payload
           ditto "build/Build/Products/Release-iphoneos/MobilitaECore.app" "Payload/MobilitaECore.app"
+          # La variante per il sideload non porta il widget: senza iCloud l'App
+          # Group non esiste, e l'estensione impedisce di rifirmare l'app con un
+          # identificativo nuovo (SideStore ne usa uno suo con l'Apple ID gratuito).
+          rm -rf "Payload/MobilitaECore.app/PlugIns"
           ditto -c -k --sequesterRsrc --keepParent Payload "MobilitaECore.ipa"
           ls -lh "MobilitaECore.ipa"
           /usr/libexec/PlistBuddy -c 'Print :CFBundleShortVersionString' "Payload/MobilitaECore.app/Info.plist" || true
