@@ -11,6 +11,7 @@ struct ExerciseDetailView: View {
     let exercise: Exercise
 
     @Environment(\.dismiss) private var dismiss
+    @Environment(\.openURL) private var openURL
     @Environment(\.modelContext) private var modelContext
     @State private var showEditor = false
     @State private var confirmDelete = false
@@ -112,10 +113,50 @@ struct ExerciseDetailView: View {
             GifPickerField(gifData: gifBinding)
 
             GifLinkField(gifData: gifBinding)
+
+            demoCard
         }
         .padding(18)
         .frame(maxWidth: .infinity, alignment: .leading)
         .background(Palette.card, in: RoundedRectangle(cornerRadius: 20, style: .continuous))
+    }
+
+    /// La dimostrazione online: non serve caricare niente, si cerca e si guarda.
+    private var demoCard: some View {
+        VStack(alignment: .leading, spacing: 10) {
+            HStack(spacing: 8) {
+                Image(systemName: "magnifyingglass")
+                    .font(.subheadline)
+                    .foregroundStyle(Palette.accent)
+
+                Text("Dimostrazione online")
+                    .font(.subheadline.weight(.semibold))
+
+                Spacer(minLength: 0)
+            }
+
+            Text("Non serve caricare nulla: la ricerca apre YouTube con il nome dell'esercizio e la dimostrazione si guarda lì, oppure scegli tu la GIF o il video da tenere nell'esercizio.")
+                .font(.footnote)
+                .foregroundStyle(.secondary)
+                .fixedSize(horizontal: false, vertical: true)
+
+            Button {
+                if let url = YouTubeLink.searchURL(query: exercise.name) {
+                    openURL(url)
+                }
+            } label: {
+                Label("Cerca su YouTube", systemImage: "play.rectangle")
+                    .font(.subheadline.weight(.semibold))
+                    .frame(maxWidth: .infinity)
+            }
+            .buttonStyle(.bordered)
+            .controlSize(.large)
+            .buttonBorderShape(.capsule)
+            .tint(Palette.accent)
+        }
+        .padding(14)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .background(Palette.inset, in: RoundedRectangle(cornerRadius: 16, style: .continuous))
     }
 
     private var gifBinding: Binding<Data?> {

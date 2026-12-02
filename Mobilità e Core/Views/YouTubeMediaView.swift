@@ -8,6 +8,18 @@ import WebKit
 
 /// Lettura dei link di YouTube: id, indirizzo del lettore e copertina.
 enum YouTubeLink {
+    /// La ricerca della dimostrazione di un esercizio, senza caricare video.
+    static func searchURL(query: String) -> URL? {
+        let trimmed = query.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard !trimmed.isEmpty else { return nil }
+
+        var components = URLComponents(string: "https://www.youtube.com/results")
+        components?.queryItems = [
+            URLQueryItem(name: "search_query", value: "\(trimmed) esercizio come si fa")
+        ]
+        return components?.url
+    }
+
     static func videoID(from link: String) -> String? {
         let trimmed = link.trimmingCharacters(in: .whitespacesAndNewlines)
         guard !trimmed.isEmpty else { return nil }
