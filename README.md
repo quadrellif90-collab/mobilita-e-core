@@ -1,113 +1,149 @@
-# Mobilità e Core
+<h1 align="center">Mobilità e Core</h1>
 
-App iOS per allenarsi con metodo: **mobilità, stabilità, core, prevenzione, tonificazione, recupero e stretching**, con schede già pronte, schede personali, esercizi tuoi e un player guidato a timer.
+<p align="center">
+  <strong>Il tuo allenamento. I tuoi dati. Il tuo telefono.</strong><br>
+  <sub>Mobilità, stabilità, core, prevenzione e recupero. Offline, on‑device, senza account.</sub>
+</p>
 
-Nata per chi vuole un lavoro fatto bene sul movimento — non massa — con attenzione a stabilità, core, prevenzione degli infortuni e recupero, più pacchetti mirati per corsa, calcio, tennis, nuoto e sci.
+<p align="center">
+  <img alt="Piattaforme" src="https://img.shields.io/badge/piattaforme-iPhone%20%C2%B7%20iPad-0f766e?style=flat-square">
+  <img alt="iOS" src="https://img.shields.io/badge/iOS-26-111827?style=flat-square">
+  <img alt="Nessun account" src="https://img.shields.io/badge/account-nessuno-0f766e?style=flat-square">
+  <img alt="Solo sul telefono" src="https://img.shields.io/badge/dati-solo%20sul%20telefono-0f766e?style=flat-square">
+  <img alt="Licenza" src="https://img.shields.io/badge/licenza-tutti%20i%20diritti%20riservati-b91c1c?style=flat-square">
+  <img alt="Ultima release" src="https://img.shields.io/github/v/release/quadrellif90-collab/mobilita-e-core?style=flat-square&label=build">
+  <img alt="Workflow IPA" src="https://img.shields.io/github/actions/workflow/status/quadrellif90-collab/mobilita-e-core/ipa.yml?style=flat-square&label=IPA">
+</p>
+
+<p align="center">
+  <a href="https://github.com/quadrellif90-collab/mobilita-e-core/releases/latest">⬇ Scarica</a> ·
+  <a href="Docs/Installazione.md">📲 Installazione</a> ·
+  <a href="CHANGELOG.md">Note di ogni build</a> ·
+  <a href="#funzioni">Funzioni</a> ·
+  <a href="#struttura">Struttura</a> ·
+  <a href="#dati-privacy-e-icloud">Privacy</a> ·
+  <a href="LICENSE">Licenza</a>
+</p>
+
+---
+
+## Scarica
+
+| Piattaforma | File | Note |
+| --- | --- | --- |
+| **iPhone · iPad** | [`MobilitaECore.ipa`](https://github.com/quadrellif90-collab/mobilita-e-core/releases/latest) | IPA **senza firma**: lo firmi tu con l'Apple ID |
+| **Mac · Simulatore** | progetto Xcode | `Mobilità e Core.xcodeproj`, richiede Xcode 26 |
+
+**Primo avvio.** Apri l'`.ipa` in **SideStore**, **AltStore** o **Sideloadly**, firmalo con il tuo Apple ID e conferma: si installa sopra la versione che hai già, quindi schede, storico, misure e foto restano dove sono.
+
+> **Non è sull'App Store e non c'è un server.** L'IPA arriva dalle release di questo repository: aggiornare significa installare il file nuovo sopra quello vecchio, non scaricare da un negozio.
+
+Vuoi compilarlo da te? Apri `Mobilità e Core.xcodeproj` in Xcode, scegli un simulatore iPhone e premi Run. Al primo avvio l'app importa la libreria degli esercizi e crea le schede predefinite.
 
 ---
 
 ## Funzioni
 
-**Allenamento**
+| Schermata | Cosa fa |
+| --- | --- |
+| **Schede** | Schede predefinite e personali, pacchetti per sport, preferite, ricerca, settimana di scarico, programma settimanale, genera la settimana, avviso di recupero |
+| **Dettaglio scheda** | Blocchi con fasi, serie, recuperi, attrezzi e carichi, riscaldamento prima, duplica, esporta, avvia |
+| **Libreria** | 114 esercizi con distretto, categoria, obiettivi e istruzioni, filtri, preferiti, «I miei attrezzi», esercizi tuoi, GIF, video |
+| **Dettaglio esercizio** | Tecnica, errori comuni, respiro, più facile e più difficile, dimostrazione online, progressi, la prossima volta, confronto |
+| **Player** | Countdown, intervalli lavoro/riposo, serie e ripetizioni, pausa, salto, beep, voce che guida, Live Activity |
+| **Storico** | Sessioni per giorno, dettaglio, calendario, record, confronti, ripeti, esporta |
+| **Statistiche** | Grafici, distretti, obiettivi, attrezzi, report del mese, confronto mesi, il tuo anno, la costanza, la mappa del corpo |
+| **Impostazioni** | Player, promemoria, attrezzi che hai, backup, iCloud, integrazioni |
+
+### Allenamento
+
 - Player a schermo intero con countdown prima di ogni esercizio, intervalli lavoro/riposo, serie, ripetizioni o durata, pausa, salto, beep e vibrazione nei secondi finali.
 - Voce che guida: dalle impostazioni un interruttore fa dire alla voce di sistema in italiano l'esercizio, la serie, il target e il recupero («Serie 2 di 3, 12 ripetizioni»), con la musica che si abbassa invece di fermarsi.
 - Schermo sempre acceso durante la sessione.
-- Dimostrazione online: se un esercizio non ha GIF né video, il dettaglio offre «Cerca la dimostrazione»: la prima volta scarica una volta sola il catalogo libero di **wger.de** (licenza **CC BY-SA 4**, con autore e fonte) e cerca il nome dell'esercizio, poi mostra l'immagine con l'attribuzione e i pulsanti «Guarda il video» (mp4 in loop) e «Salva nell'esercizio». Se il nome non c'è, propone «Cerca su YouTube». Nessun video da caricare.
-- Le dimostrazioni arrivano da internet: il catalogo resta in una cache sul telefono (fuori dal backup) e si rinnova ogni mese; le immagini e i video non vengono copiati nell'app se non li salvi.
-- Video da YouTube per ogni esercizio: si incolla il link, nel dettaglio compare la copertina con il play, il video si guarda dentro l'app e nel player va in riproduzione automatica (muto, in loop) al posto della GIF. Il link resta nell'esercizio e nel backup completo.
-- Video dal dispositivo facoltativo (mp4 da File, massimo 30 secondi), in alternativa: nel dettaglio si riproduce con un pulsante play, nel player va in loop muto con il timer e non viene salvato nel file della scheda.
-- Riepilogo finale e salvataggio della sessione in storico.
+- Sessione in corso fuori dall'app: la schermata di blocco e la Dynamic Island mostrano fase, esercizio, serie e il tempo che scorre, con «In pausa» quando il player è fermo.
 - Allenamento libero: scegli gli esercizi al volo, imposta serie e recuperi, parti subito — senza creare una scheda.
-- Timer a intervalli: lavoro, recupero e giri senza esercizi, con lo stesso player (beep, vibrazione, schermo acceso) e la sessione «Timer intervalli» nello storico.
-- Respiro guidato: schemi 4-4-4-4, 4-7-8 e 6-6 con cerchio che si allarga e si stringe, vibrazione a ogni cambio di fase e sessione «Respiro» nello storico.
-- Programma settimanale: una scheda per ogni giorno della settimana, con riposo possibile; la scheda di oggi compare in cima a Schede con «Inizia».
-- La settimana in un colpo d'occhio: da Schede una schermata «La settimana» con i sette giorni, la scheda di ognuno con serie e recupero, i minuti e il totale della settimana; oggi è segnato, il riposo è scritto, le settimane si passano con le frecce e toccando un giorno si apre la scheda o si cambia l'assegnazione.
-- Widget della scheda di oggi: dalla schermata Home di iOS, nelle dimensioni medie, mostra il nome della scheda di oggi con i minuti e «Tocca per aprire il player»; se oggi è riposo mostra «Oggi riposo» con il prossimo giorno allenato, e nella settimana di scarico lo segna. Dalla schermata di blocco compaiono le versioni in linea, in cerchio (i minuti) e in riquadro (nome, minuti e scarico), tutte con il tocco che apre il player.
-- Avvio rapido: dalla schermata di blocco e da Siri o dai comandi rapidi («Avvia la scheda di oggi con Mobilità e Core») si apre il player sulla scheda del giorno, senza cercarla a mano.
-- Ripeti una sessione dallo storico: stessi esercizi, parametri, attrezzi e recuperi, senza salvare nessuna scheda.
-- Riscaldamento prima della scheda: nel dettaglio una card propone due esercizi di mobilità sui distretti della scheda, con una serie e la loro durata; «Riscaldati prima» li esegue nel player con beep e recuperi e poi la scheda, senza aggiungerli alla scheda e senza entrare nel file esportato.
-- Settimana di scarico: ogni quarta settimana dalla prima sessione salvata, in cima a Schede compare la card «Settimana di scarico» con «Inizia leggero», che avvia la scheda di oggi con una serie in meno per ogni esercizio, e «Rimanda», che sposta l'avviso alla settimana dopo; nel player una riga «Scarico · N serie in meno» resta in cima per tutta la sessione.
-- Sessione in corso fuori dall'app: la schermata di blocco e la Dynamic Island mostrano fase, esercizio, serie e il tempo che scorre, con «In pausa» quando il player è fermo, il prossimo esercizio e il segno della settimana di scarico; l'attività si chiude da sola quando la sessione finisce o la lasci.
+- Timer a intervalli: lavoro, recupero e giri senza esercizi, con lo stesso player e la sessione «Timer intervalli» nello storico.
+- Respiro guidato: schemi 4-4-4-4, 4-7-8 e 6-6 con cerchio che si allarga e si stringe e vibrazione a ogni cambio di fase.
+- Programma settimanale: una scheda per ogni giorno, con riposo possibile; la scheda di oggi compare in cima a Schede con «Inizia».
+- La settimana in un colpo d'occhio: i sette giorni in fila con scheda, minuti e totale della settimana; toccando un giorno si apre la scheda o si cambia l'assegnazione.
+- Genera la settimana: in Schede, dal «+», si scelgono obiettivo, giorni e minuti; l'app compone i giorni con esercizi diversi, due o tre serie e i recuperi della libreria, usando solo gli attrezzi che hai.
+- Widget della scheda di oggi: dalla schermata Home nelle dimensioni medie, e dalla schermata di blocco in linea, in cerchio e in riquadro.
+- Avvio rapido: dalla schermata di blocco e da Siri o dai comandi rapidi si apre il player sulla scheda del giorno.
+- Ripeti una sessione: stessi esercizi, parametri, attrezzi e recuperi, senza salvare nessuna scheda.
+- Riscaldamento prima della scheda: due esercizi di mobilità sui distretti della scheda, eseguiti nel player e non aggiunti alla scheda.
+- Settimana di scarico: ogni quarta settimana, «Inizia leggero» riduce una serie per esercizio, e nel player «Scarico · N serie in meno» resta in cima.
 
-**Contenuti**
+### Contenuti
+
 - Libreria di 114 esercizi in italiano con distretto, categoria, obiettivi, istruzioni, icona e parametri predefiniti.
 - 7 schede predefinite, una per obiettivo: mobilità, stabilità, core, recupero infortuni, prevenzione, tonificazione, cut.
-- 5 pacchetti per sport (corsa, calcio, tennis, nuoto, sci) con riscaldamento, lavoro, defaticamento e stretching sui distretti sollecitati.
+- 5 pacchetti per sport (corsa, calcio, tennis, nuoto, sci) con riscaldamento, lavoro, defaticamento e stretching.
+- Tecnica per ogni esercizio: passi numerati, errori comuni, respiro, più facile e più difficile, scritti a mano per **tutti e 114** e modificabili dall'editor.
+- Dimostrazione online: se un esercizio non ha GIF né video, il dettaglio cerca la dimostrazione nel catalogo libero di **wger.de** (CC BY-SA 4, con autore e fonte) e, se non c'è, su YouTube: niente da caricare.
 - Esercizi personali: creazione, modifica, eliminazione, icona e GIF.
-- Tecnica per ogni esercizio: i passi di esecuzione numerati, gli errori comuni, come respirare e la versione più facile e più difficile, scritti a mano per **tutti e 114 esercizi** della libreria (uno per riga per passi e errori). I testi si possono cambiare dall'editor; se un campo è vuoto, tornano le indicazioni generali della categoria con il suggerimento del distretto, segnate come generali.
-- Esercizi preferiti: stella nella libreria, sezione «Preferiti» in cima e filtro dedicato, con la stella anche nel dettaglio.
-- I miei attrezzi: nelle impostazioni scegli corpo libero, elastici leggeri, medi o forti e manubri; nella Libreria il filtro «I miei attrezzi» mostra solo gli esercizi eseguibili con quello che hai, gli altri portano scritto l'attrezzo mancante e nel dettaglio delle schede le voci da fare con un attrezzo che non hai sono segnate prima di iniziare.
-- Ricerca: barra in Libreria e in Schede. Nella Libreria filtra gli esercizi per nome e per istruzioni insieme ai filtri, in Schede cerca il titolo delle schede e anche le schede che contengono un esercizio scritto nella ricerca; quando non c'è nessun risultato il messaggio mostra il testo cercato e il comando per togliere la ricerca.
-- Schede personalizzate: editor completo con fasi, riordino dei blocchi, serie/ripetizioni/durata, recuperi, attrezzi e carichi.
-- Modalità circuito: interruttore nell'editor con 2–6 giri e recupero tra i giri; il player esegue tutti gli esercizi di un giro di seguito, una serie ciascuno, mostrando «Giro 2 di 3» e il recupero solo tra i giri.
-- Genera la settimana: in Schede, dal «+», si scelgono obiettivo, giorni (2–5) e minuti (15, 20, 30 o 40); l'app compone i giorni con esercizi diversi, due o tre serie e i recuperi presi dalla libreria, usando solo gli attrezzi scelti nelle impostazioni. «Salva come programma» mette i giorni nelle schede e nel programma settimanale, «Avvia il primo giorno» parte subito.
-- Schede preferite: stella dal tocco prolungato sulla scheda e dal dettaglio, sezione «Preferite» in cima alla lista e filtro dedicato accanto ai pacchetti per sport; la stella resta sul dispositivo e viaggia con la sincronizzazione.
+- Esercizi preferiti e schede preferite: stella nella libreria e in Schede, sezione in cima e filtro dedicato.
+- I miei attrezzi: corpo libero, elastici e manubri, con il filtro in Libreria e le voci da evitare segnate nel dettaglio.
+- Ricerca in Libreria e in Schede, per nome, istruzioni e titolo, con il messaggio quando non c'è nessun risultato.
+- Schede personalizzate: editor completo con fasi, riordino, serie, recuperi, attrezzi e carichi.
+- Modalità circuito: 2–6 giri con recupero tra i giri, e nel player «Giro 2 di 3».
+- Esporta e importa una scheda come file leggibile, con anteprima e riepilogo degli esercizi mancanti.
 
-**Storico e progressi**
-- Storico per giorno con dettaglio di ogni sessione: esercizi, serie, ripetizioni, secondi lavorati, attrezzi e carichi.
-- Note e sensazioni a fine sessione: nota facoltativa, sforzo da 1 a 10 e distretto più sollecitato, nel dettaglio della sessione e nell'export.
-- Diario del dolore: fastidio da 0 a 10 per distretto a fine sessione, con medie per distretto, grafico delle ultime quattro settimane e avviso medico.
-- Avviso di recupero: quando il fastidio delle ultime tre sessioni è alto (media da 6 in su), in cima a Schede compare la card «Oggi meglio recuperare» che spiega e apre «Ritorno dopo infortunio» o «Mobilità quotidiana», scelta sul distretto segnato nel diario.
-- Valutazione del movimento: dalle Integrazioni cinque prove (squat profondo, piegamento in avanti, mano dietro la schiena, equilibrio su una gamba, tenuta del core), ciascuna con un punteggio da «non riesco» a «facile». Il punteggio da 0 a 100 mostra la barra di ogni zona, dice quali due zone allenare nelle prossime quattro settimane con le schede predefinite da cui partire, si condivide come testo e si rifà ogni quattro settimane.
-- Foto dei progressi: una foto per mese davanti e di lato, da Foto o dalla fotocamera, con confronto tra due mesi; restano sul dispositivo e fuori dal backup.
-- Misure del corpo: una rilevazione al mese con peso e circonferenze di vita, torace e coscia, con la variazione rispetto al mese prima, il grafico delle ultime sei rilevazioni e la possibilità di aggiornare o eliminare una rilevazione; restano sul dispositivo e fuori dal backup.
-- Calendario mensile dei giorni allenati con totali del mese.
-- Record personali per esercizio: meglio, serie completate, tempo totale, ultima esecuzione.
-- Progressi per esercizio: nel dettaglio di un esercizio il grafico delle ultime otto volte, con ripetizioni o secondi per volta, il meglio, il totale e la variazione rispetto alla volta precedente, letti dallo storico.
-- La prossima volta: nel dettaglio di un esercizio una card dice cosa fare la volta dopo — più ripetizioni o secondi, restare, tornare al target — con le serie, i recuperi e il perché, calcolato dalle ultime volte e dallo sforzo segnato a fine sessione.
-- Confronta due esercizi: da Record o dal dettaglio di un esercizio una schermata «Confronta» con due esercizi scelti dalle pillole in alto, il meglio e i totali di serie e ripetizioni affiancati, le ultime otto volte in un grafico con due barre per volta, le volte in cui è stato fatto uno solo e «Condividi» che esporta il confronto come testo.
-- Statistiche con grafici settimanali e mensili di minuti, serie e ripetizioni, tempo per distretto, ripartizione per obiettivo e confronto tra settimane.
-- Statistiche per attrezzo: tempo per corpo libero, elastici e manubri letto dagli attrezzi segnati nelle serie, con il peso migliore con i manubri degli ultimi tre mesi e la data; a pari tempo conta l'attrezzo usato più di recente.
-- La mappa del corpo: dalle Statistiche una figura da guardare davanti e dietro, con una zona per distretto, piena secondo i minuti lavorati negli ultimi 28 giorni; toccando una zona si vedono minuti ed esercizi della libreria. Dal Diario del dolore la stessa mappa segna il fastidio medio per distretto e quante sessioni con dolore ci sono state.
-- Report del mese: dalle Statistiche una schermata «Report» con sessioni, minuti e serie del mese, il confronto con il mese prima, il distretto più allenato con la sua quota e l'elenco delle sessioni per giorno; «Condividi» crea un PDF impaginato con riepilogo, grafico dei minuti a settimana, tabella delle sessioni e note sulle sensazioni.
-- Confronta due mesi: dalle Statistiche due mesi scelti con le pillole in alto, sessioni, minuti, serie, ripetizioni e minuti a sessione affiancati con la variazione in frecce colorate, i tre esercizi cresciuti di più e «Condividi» che esporta il confronto come testo.
-- Riepilogo dell'anno «Il tuo anno»: sessioni, ore di movimento, ripetizioni, serie e giorni attivi, distretto più allenato con la sua quota di tempo, mese migliore e i tre record principali con la data; le frecce cambiano anno e «Condividi» esporta il riepilogo come testo.
-- Obiettivi settimanali di sessioni e minuti, con anello di progresso, confronto con la settimana scorsa e le ultime quattro settimane.
-- La costanza: dalle Statistiche i giorni di fila e il record, più i dodici mesi in quadratini (uno per giorno, pieni secondo i minuti, con l'etichetta del mese) e «Condividi come immagine» che salva la mappa come foto.
-- Sfida settimanale calcolata sulle ultime quattro settimane (per esempio +10% di minuti), con accetta o ignora, anello di progresso fino a domenica e storico delle sfide raggiunte o mancate.
-- Confronto tra due sessioni: minuti, serie e ripetizioni con la variazione, esercizi in comune e quelli presenti in una sola sessione.
-- Esportazione delle sessioni in un file di testo condivisibile.
+### Storico e progressi
 
-**Altro**
-- Integrazioni: da Impostazioni una schermata che collega **Apple Salute** in lettura (battito a riposo, variabilità cardiaca, sonno e allenamenti) e in scrittura, perché ogni sessione entra in Salute come allenamento, e **Intervals.icu** incollando la chiave API personale (variabilità, battito a riposo, sonno, forma e fatica, con le attività di Strava e Garmin che Intervals importa), e calcola carico acuto e cronico, punteggio di recupero e la prossima seduta consigliata; la chiave resta nel portachiavi dell'iPhone, mai nei sorgenti né nel backup. Strava, Garmin, Whoop e Oura sono elencati con quello che darebbero e richiedono un accesso OAuth con l'app registrata sul loro sito, ma i loro dati arrivano già da Salute e da Intervals.
-- Sincronizzazione con il database privato di iCloud (SwiftData + CloudKit) con indicatore di stato nelle impostazioni.
-- Esporta e importa una scheda come file leggibile, con anteprima e riepilogo degli esercizi mancanti prima di confermare.
-- Backup completo su file: esercizi con GIF e video, schede personalizzate e storico in un unico file, con ripristino che aggiunge o sostituisce e salta i doppioni.
-- Promemoria settimanali come notifiche locali (giorni e orario).
-- Promemoria dei giorni di allenamento: nelle impostazioni un interruttore e l'orario; nei giorni del programma arriva un avviso locale con la scheda del giorno («Oggi: Core solido · 28 min»), nei giorni di riposo no, e gli avvisi si aggiornano quando cambia il programma.
-- Installazione sul telefono: [`Docs/Installazione.md`](Docs/Installazione.md) spiega il link di installazione e, in alternativa, il sideload dell'IPA allegato alle release `ipa-build-…` dal workflow GitHub (oppure scaricato dall'artefatto); ogni aggiornamento si installa sopra la versione precedente senza perdere i dati.
+- Storico per giorno con dettaglio di ogni sessione: esercizi, serie, ripetizioni, secondi, attrezzi e carichi.
+- Note e sensazioni a fine sessione: nota facoltativa, sforzo da 1 a 10 e distretto più sollecitato.
+- Diario del dolore: fastidio da 0 a 10 per distretto, medie, grafico delle ultime quattro settimane e avviso medico.
+- Avviso di recupero: quando il fastidio delle ultime tre sessioni è alto, in cima a Schede compare «Oggi meglio recuperare».
+- Valutazione del movimento: cinque prove con punteggio, barra di ogni zona, piano per quattro settimane e condivisione.
+- Foto dei progressi e misure del corpo, con confronto tra due mesi e variazione rispetto al mese prima.
+- Calendario mensile dei giorni allenati, record personali per esercizio, progressi per esercizio e la prossima volta.
+- Confronti: due esercizi, due mesi, due sessioni, con «Condividi» che esporta come testo.
+- Statistiche con grafici settimanali e mensili, tempo per distretto, per obiettivo e per attrezzo.
+- La costanza: giorni di fila, record e dodici mesi in quadratini, con «Condividi come immagine».
+- Il tuo anno, obiettivi settimanali e sfida settimanale calcolata sulle ultime quattro settimane.
+- Report del mese in PDF impaginato, pronto da mandare o stampare.
+
+### Altro
+
+- Integrazioni: **Apple Salute** in lettura (battito a riposo, variabilità, sonno e allenamenti) e in scrittura (ogni sessione entra in Salute come allenamento), e **Intervals.icu** con la chiave API personale.
+- La chiave di Intervals resta nel portachiavi dell'iPhone, mai nei sorgenti né nel backup.
+- Sincronizzazione con il database privato di iCloud (SwiftData + CloudKit), con indicatore di stato nelle impostazioni.
+- Backup completo su file: esercizi con GIF e video, schede personalizzate e storico, con ripristino che aggiunge o sostituisce e salta i doppioni.
+- Promemoria settimanali e dei giorni di allenamento come notifiche locali (giorni e orario).
 - Interfaccia in italiano, nessun account, nessuna dipendenza esterna.
-
----
-
-## Requisiti
-
-- Xcode 26 o successivo (SDK iOS 26).
-- iPhone o iPad con iOS 26.
-- Nessuna libreria di terze parti: solo SwiftUI, SwiftData, CloudKit, Swift Charts, PhotosUI, UserNotifications, WidgetKit, ActivityKit, HealthKit e App Intents.
-
-## Avviare il progetto
-
-1. Apri `Mobilità e Core.xcodeproj` in Xcode.
-2. Scegli un simulatore iPhone e premi Run.
-3. Al primo avvio l'app importa la libreria degli esercizi e crea le schede predefinite.
 
 ---
 
 ## Struttura
 
+```
+Mobilità e Core/
+├── Models/          Exercise, Workout, WorkoutSession, BlockPlan, BodyMeasurement,
+│                    ProgressPhoto e le enumerazioni (distretti, categorie, obiettivi,
+│                    fasi, sport, attrezzi, modalità)
+├── Data/            libreria, schede predefinite e per sport, trasferimento delle
+│                    schede, statistiche, promemoria, integrazioni, backup, iCloud
+├── Engine/          player (WorkoutPlayer, PlanBuilder), feedback e voce che guida
+├── Views/           tutte le schermate
+├── Resources/       ExerciseLibrary.json e la tecnica scritta a mano (4 file)
+├── Intents/         «Avvia la scheda di oggi» per Siri e i comandi rapidi
+└── Utils/           ApiKeyManager: chiavi nel portachiavi del telefono
+Scheda di oggi/      il widget (Home, schermata di blocco, Live Activity)
+```
+
 | Cartella | Contenuto |
 | --- | --- |
-| `Models/` | Modelli SwiftData (`Exercise`, `Workout`, `WorkoutSession`), `BlockPlan`, enumerazioni di dominio (distretti, categorie, obiettivi, fasi, sport, attrezzi). |
-| `Data/` | Import della libreria `ExerciseLibrary.json`, schede predefinite e per sport, trasferimento delle schede, statistiche, promemoria, configurazione CloudKit. |
-| `Engine/` | Macchina a stati del player (`WorkoutPlayer`, `PlanBuilder`) e feedback (suoni di sistema e vibrazioni). |
-| `Views/` | Tutte le schermate: Schede, dettaglio scheda, editor, player, libreria, esercizi, storico, calendario, record, statistiche, impostazioni, promemoria, importazione. |
-| `Resources/` | Libreria degli esercizi in JSON e la tecnica scritta a mano di tutti e 114 esercizi, in quattro file. |
-| `Utils/` | `ApiKeyManager`: le chiavi delle integrazioni nel portachiavi del dispositivo, mai nei sorgenti. |
+| `Models/` | Modelli SwiftData e enumerazioni di dominio. |
+| `Data/` | Import, schede predefinite e per sport, trasferimento, statistiche, promemoria, integrazioni, configurazione CloudKit. |
+| `Engine/` | Macchina a stati del player, feedback, voce che guida. |
+| `Views/` | Schede, dettaglio scheda, editor, player, libreria, esercizi, storico, calendario, record, statistiche, impostazioni, promemoria, importazione. |
+| `Resources/` | Libreria degli esercizi in JSON e la tecnica scritta a mano di tutti e 114. |
+| `Intents/` | Comandi rapidi per Siri: apri il player sulla scheda di oggi. |
+| `Utils/` | `ApiKeyManager`: le chiavi delle integrazioni nel portachiavi, mai nei sorgenti. |
 
 ### Formato del file di scheda
 
-L'esportazione produce un JSON leggibile (cartella temporanea, poi condiviso con il foglio di condivisione di iOS). Le chiavi sono in italiano:
+L'esportazione produce un JSON leggibile (cartella temporanea, poi condiviso con il foglio di condivisione di iOS). Le chiavi sono in italiano e un esempio completo è in [`Docs/Esempio-scheda.json`](Docs/Esempio-scheda.json):
 
 ```json
 {
@@ -142,9 +178,7 @@ L'esportazione produce un JSON leggibile (cartella temporanea, poi condiviso con
 }
 ```
 
-Un esempio completo è in [`Docs/Esempio-scheda.json`](Docs/Esempio-scheda.json): si importa da **Schede → + → Importa scheda**.
-
-All'importazione gli esercizi non più presenti in libreria vengono saltati: l'anteprima elenca i nomi mancanti e quanti esercizi verranno importati prima di confermare. Le fasi, i parametri, gli attrezzi, i carichi e le note vengono conservati; nome e icona degli esercizi vengono ripresi dalla libreria.
+Si importa da **Schede → + → Importa scheda**. Gli esercizi non più presenti in libreria vengono saltati: l'anteprima elenca i nomi mancanti prima di confermare.
 
 ---
 
@@ -152,17 +186,32 @@ All'importazione gli esercizi non più presenti in libreria vengono saltati: l'a
 
 - I dati stanno sul dispositivo e, se iCloud è attivo, nel **database privato** dell'utente: nessun server dell'app.
 - Le sessioni si scrivono in Apple Salute come allenamento solo se dai il permesso, e nient'altro viene scritto in Salute.
-- Nessun account, nessun tracciamento, nessuna pubblicità.
-- Le GIF allegate restano nell'archivio dell'app e viaggiano con la sincronizzazione.
+- Le dimostrazioni online sono un catalogo pubblico di wger.de (CC BY-SA 4): l'immagine e il video arrivano da internet e la cache del catalogo resta sul telefono, fuori dal backup.
+- Nessun account, nessun tracciamento, nessuna pubblicità. Le GIF restano nell'archivio dell'app e viaggiano con la sincronizzazione.
 - Le notifiche sono locali: nessun server, si spengono dall'interruttore o dalle impostazioni di iOS.
 
 Per installare su un dispositivo reale serve abilitare iCloud per l'App ID:
 
 1. Su [developer.apple.com](https://developer.apple.com/account/resources/identifiers) abilita **iCloud → CloudKit** per l'identificativo dell'app.
-2. Fra i contenitori deve esserci `iCloud.com.organizationName.Mobilit--e-Core` (lo stesso dichiarato negli entitlement).
+2. Fra i contenitori deve esserci lo stesso dichiarato negli entitlement.
 3. Firma con il tuo team in Xcode e installa: lo stato della sincronizzazione compare in **Impostazioni → iCloud**.
 
-Nel simulatore la sincronizzazione non è verificabile: serve un dispositivo con iCloud attivo, eventualmente due per controllare lo scambio dei dati.
+---
+
+## Sviluppo
+
+**Requisiti**: Xcode 26 o successivo (SDK iOS 26), iPhone o iPad con iOS 26, nessuna libreria di terze parti (SwiftUI, SwiftData, CloudKit, Swift Charts, PhotosUI, UserNotifications, WidgetKit, ActivityKit, HealthKit, App Intents).
+
+**Build dell'IPA**: il workflow [`.github/workflows/ipa.yml`](.github/workflows/ipa.yml) compila per iPhone senza firma, crea `MobilitaECore.ipa`, lo allega alla release `ipa-build-…` con le note del file [`CHANGELOG.md`](CHANGELOG.md) e lo lascia anche come artefatto. Parte da solo a ogni push su `main` o a mano da **Actions → IPA → Run workflow**.
+
+---
+
+## Documentazione
+
+- [Installazione](Docs/Installazione.md): l'IPA dalle release, SideStore, AltStore e Sideloadly, e cosa cambia con un Apple ID gratuito.
+- [Note di ogni build](CHANGELOG.md): cosa è cambiato in ogni versione pubblicata.
+- [Licenza](LICENSE) e [regole su dati e segnalazioni](SECURITY.md).
+- [Esempio di scheda](Docs/Esempio-scheda.json): il file da importare in Schede.
 
 ---
 
@@ -170,10 +219,9 @@ Nel simulatore la sincronizzazione non è verificabile: serve un dispositivo con
 
 - Al primo avvio: 114 esercizi nella Libreria e 12 schede predefinite (7 per obiettivo + 5 pacchetti sport).
 - Avvia una scheda: countdown, serie, recuperi, pausa, salto, riepilogo e voce nello Storico.
-- Aggiungi una GIF a un esercizio e controlla che compaia nel player.
+- Cerca la dimostrazione online di un esercizio e salvala: deve comparire nel player.
 - Crea un esercizio personale e una scheda personalizzata, poi duplicala.
-- Allenamento libero: scegli tre esercizi, modifica le serie, avvia e verifica la sessione salvata.
-- Esporta una scheda, importala su un altro dispositivo o dopo aver cancellato la copia locale: l'anteprima deve elencare gli esercizi e segnalare gli eventuali mancanti.
+- Esporta una scheda e importala dopo aver cancellato la copia locale: l'anteprima deve elencare i mancanti.
 - Storico: calendario del mese, dettaglio sessione, record e statistiche.
 - Promemoria: attiva, scegli un orario a due minuti e metti l'app in background.
 
@@ -182,13 +230,11 @@ Nel simulatore la sincronizzazione non è verificabile: serve un dispositivo con
 ## Note
 
 - Gli esercizi, le schede e i pacchetti sport sono scritti a mano: conviene rileggerli e adattarli al proprio programma.
-- L'app non include GIF dimostrative: ogni esercizio mostra «Nessuna GIF» finché non ne alleghi una.
-- Il contenuto delle schede è a scopo informativo; in caso di infortunio o dolore senti un professionista.
+- La tecnica dei 114 esercizi è una guida, non una consulenza: in caso di infortunio o dolore senti un professionista.
+- Le dimostrazioni di wger.de hanno la licenza CC BY-SA 4: l'attribuzione (fonte e autore) compare nella card e nell'immagine salvata.
 
 ---
 
 ## Licenza
 
-Il codice e i contenuti sono **tutti i diritti riservati**: pubblicati solo per consultazione, senza
-permesso di uso, copia, modifica o distribuzione. Il testo completo è in [`LICENSE`](LICENSE), le
-regole su dati e segnalazioni in [`SECURITY.md`](SECURITY.md).
+Il codice e i contenuti sono **tutti i diritti riservati**: pubblicati solo per consultazione, senza permesso di uso, copia, modifica o distribuzione. Il testo completo è in [`LICENSE`](LICENSE), le regole su dati e segnalazioni in [`SECURITY.md`](SECURITY.md).

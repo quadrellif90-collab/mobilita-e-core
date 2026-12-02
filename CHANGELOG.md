@@ -1,0 +1,133 @@
+# Note di ogni build
+
+Il workflow `.github/workflows/ipa.yml` prende da qui la sezione della build che sta
+pubblicando e la usa come note della release. Se la sezione di quella build non c'è,
+usa il messaggio dell'ultimo commit.
+
+## Build 20
+
+### Dimostrazioni online
+
+- La card «Dimostrazione online» nel dettaglio di un esercizio cerca l'immagine nel
+  catalogo libero di **wger.de** (licenza CC BY-SA 4) e mostra fonte e autore,
+  oppure propone la ricerca su YouTube se il nome non c'è. Nessun video da caricare.
+- Il catalogo resta in cache sul telefono, fuori dal backup, e si rinnova ogni mese.
+- «Guarda il video» riproduce l'mp4 in loop muto; «Salva nell'esercizio» copia
+  l'immagine nell'esercizio.
+
+## Build 19
+
+### Ricerca della dimostrazione
+
+- Se un esercizio non ha GIF né video, il dettaglio apre la ricerca su YouTube con il
+  nome dell'esercizio.
+
+## Build 18
+
+### Tecnica per tutti
+
+- Tecnica, errori comuni, respiro, più facile e più difficile scritti a mano per
+  tutti e 114 gli esercizi della libreria, in quattro file letti all'avvio.
+- I testi si cambiano dall'editor e non vengono sovrascritti se sono già scritti.
+
+## Build 17
+
+### Mappa del corpo e diario del dolore
+
+- Una figura davanti e dietro con una zona per distretto, piena secondo i minuti
+  lavorati negli ultimi 28 giorni, e il tocco che mostra minuti ed esercizi.
+- Dal Diario del dolore la stessa mappa segna il fastidio medio per distretto.
+
+### La prossima volta
+
+- Nel dettaglio di un esercizio una card dice cosa fare la volta dopo, calcolata
+  dalle ultime volte e dallo sforzo segnato a fine sessione.
+
+### La costanza
+
+- Dalle Statistiche i giorni di fila e il record, più i dodici mesi in quadratini con
+  l'etichetta del mese, e «Condividi come immagine».
+
+## Build 16
+
+### Sessione in corso fuori dall'app
+
+- Live Activity nella schermata di blocco e nella Dynamic Island: fase, esercizio,
+  serie, tempo che scorre e prossimo esercizio; si chiude a fine sessione.
+
+### Apple Salute
+
+- Ogni sessione si scrive in Salute come allenamento, con il battito in diretta.
+
+### Valutazione del movimento
+
+- Cinque prove con punteggio da 0 a 100, barra di ogni zona, due zone da allenare
+  nelle prossime quattro settimane e condivisione come testo.
+
+### Genera la settimana
+
+- Obiettivo, giorni e minuti: l'app compone i giorni con gli esercizi della libreria
+  che usano solo gli attrezzi che hai, e «Salva come programma» li mette in Schede e
+  nel programma settimanale.
+
+### Voce che guida
+
+- La voce di sistema dice esercizio, serie e recupero, abbassando la musica.
+
+## Build 15
+
+### Genera la settimana
+
+- Dal «+» in Schede: obiettivo, giorni e minuti, con «Avvia il primo giorno».
+
+## Build 14
+
+### Widget e avvio rapido
+
+- Widget della scheda di oggi nella schermata Home e di blocco, in linea, cerchio e
+  riquadro, con il tocco che apre il player.
+- Siri e i comandi rapidi aprono il player sulla scheda di oggi.
+
+## Build 13
+
+### Tecnica nell'esercizio
+
+- Passi, errori comuni, respiro, più facile e più difficile nell'editor e nel dettaglio.
+
+## Build 12
+
+### La costanza, la mappa e i confronti
+
+- Mesi in quadratini, mappa del corpo, confronto di due mesi, di due esercizi, di due
+  sessioni, report del mese in PDF e statistiche per attrezzo.
+
+## Build 11
+
+### Il tuo anno, obiettivi, sfida e settimana
+
+- Riepilogo dell'anno, obiettivi settimanali, sfida settimanale, la settimana in un
+  colpo d'occhio, programma settimanale e promemoria dei giorni.
+
+## Build 10
+
+### Player, storico e progressi
+
+- Player a schermo intero con countdown, intervalli, beep e vibrazione, timer a
+  intervalli, respiro guidato, allenamento libero.
+- Storico con calendario, dettaglio sessione, note, diario del dolore, foto, misure,
+  record, progressi e confronti.
+
+## Build 9
+
+### Contenuti e schede
+
+- Libreria di 114 esercizi, 7 schede predefinite e 5 pacchetti per sport, modalità
+  circuito, schede personalizzate, importazione ed esportazione, ricerca e preferiti.
+
+## Build 1 – 8
+
+### Base
+
+- Modelli SwiftData, player, libreria, schede, storico, statistiche, impostazioni,
+  integrazioni con Apple Salute e Intervals.icu, sincronizzazione iCloud, backup
+  completo, notifiche locali e interfaccia in italiano.

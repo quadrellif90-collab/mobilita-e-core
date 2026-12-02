@@ -2,6 +2,8 @@
 
 L'app non passa dall'App Store: si installa sul telefono e si aggiorna sopra la versione che hai già, senza disinstallarla e senza perdere i dati (schede, esercizi personali, storico, misure, foto, chiave di Intervals).
 
+Cosa è cambiato in ogni versione è in [`CHANGELOG.md`](../CHANGELOG.md); il resto dell'app è in [`README.md`](../README.md).
+
 Ci sono due strade.
 
 ## A. Link di installazione Milq (consigliata)
@@ -18,8 +20,7 @@ Serve un computer (Mac o Windows) e il tuo Apple ID. La firma avviene sul comput
 
 ### Ottenere il file .ipa
 
-- **Dall'iPhone, il più semplice:** su GitHub apri **Releases** e scarica `MobilitaECore.ipa` dall'ultima release `ipa-build-…`. Il file arriva direttamente in File, senza scompattare niente, e si apre in SideStore, AltStore o Sideloadly.
-- Dalla scheda **Actions** → **IPA**: quando la build è verde, l'artefatto **MobilitaECore** contiene lo stesso `.ipa` dentro uno zip da scompatare. Resta 30 giorni.
+- Dal repository su GitHub: **Releases** → l'ultima `ipa-build-…` → `MobilitaECore.ipa`, il file si scarica direttamente in File. In alternativa la scheda **Actions** → **IPA**: quando la build è verde, l'artefatto **MobilitaECore** contiene lo stesso `.ipa` dentro uno zip da scompatare.
 - Se la build parte da sola a ogni push su `main`, il job può restare in coda: i runner macOS di GitHub sono pochi. Se l'esecuzione viene annullata prima di trovare un runner, aprilo e premi **Re-run all jobs**; il file prodotto è identico.
 - Con un Mac e Xcode: `Product → Archive`, poi `Distribute App → Custom → Copy` e dal pacchetto `Products/Applications` crei la cartella `Payload` con dentro `Mobilità e Core.app`, e la comprimi in `.zip` rinominandola `.ipa`.
 

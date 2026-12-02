@@ -5,11 +5,11 @@ on:
   push:
     branches: [main]
 
-# Un solo tentativo per volta: se arriva un altro push mentre la build è in coda,
-# il tentativo vecchio viene annullato e resta in attesa solo il più recente.
+# Un tentativo per volta, senza annullare quello in coda: una build annullata
+# non produce né l'IPA né la release.
 concurrency:
   group: ipa-${{ github.ref }}
-  cancel-in-progress: true
+  cancel-in-progress: false
 
 permissions:
   contents: write
@@ -22,6 +22,7 @@ jobs:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
           persist-credentials: false
+          fetch-depth: 0
 
       - name: Versioni di Xcode disponibili
         run: |
@@ -50,18 +51,38 @@ jobs:
           ditto "build/Build/Products/Release-iphoneos/Mobilità e Core.app" "Payload/Mobilità e Core.app"
           ditto -c -k --sequesterRsrc --keepParent Payload "MobilitaECore.ipa"
           ls -lh "MobilitaECore.ipa"
+          /usr/libexec/PlistBuddy -c 'Print :CFBundleShortVersionString' "Payload/Mobilità e Core.app/Info.plist" || true
           /usr/libexec/PlistBuddy -c 'Print :CFBundleVersion' "Payload/Mobilità e Core.app/Info.plist" || true
+
+      - name: Prepara le note della release
+        run: |
+          VER=$(/usr/libexec/PlistBuddy -c 'Print :CFBundleVersion' "Payload/Mobilità e Core.app/Info.plist")
+          {
+            echo "IPA senza firma, aggiornato alla build $VER."
+            echo
+            echo "### Come installare"
+            echo "1. Scarica **MobilitaECore.ipa** qui sotto."
+            echo "2. Aprilo in SideStore, AltStore o Sideloadly e firmalo con il tuo Apple ID."
+            echo "3. Conferma: si installa sopra la versione che hai, e schede, storico, misure e foto restano."
+            echo
+            if [ -f CHANGELOG.md ] && grep -q "^## Build $VER" CHANGELOG.md; then
+              sed -n "/^## Build $VER/,/^## Build /p" CHANGELOG.md | sed '$d'
+            else
+              echo "### Cosa è cambiato"
+              git log -1 --pretty='- %s'
+            fi
+            echo
+            echo "Documentazione: https://github.com/quadrellif90-collab/mobilita-e-core/blob/main/Docs/Installazione.md"
+          } > "Note-release.md"
 
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
           name: MobilitaECore
           path: MobilitaECore.ipa
+          if-no-files-found: error
           retention-days: 30
 
-      # Copia del file nella Release: dall'iPhone l'IPA si scarica direttamente,
-      # senza scompattare l'artefatto e senza i 30 giorni di scadenza.
-      - name: Allega l'IPA alla Release
-        continue-on-error: true
+      - name: Pubblica la release con le note
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
@@ -70,4 +91,5 @@ jobs:
           if gh release view "$TAG" >/dev/null 2>&1; then gh release delete "$TAG" --yes --cleanup-tag; fi
           gh release create "$TAG" "MobilitaECore.ipa" \
             --title "Mobilità e Core · build $VER" \
-            --notes "IPA senza firma, aggiornato alla build $VER: aprilo in SideStore, AltStore o Sideloadly e firmalo con il tuo Apple ID."
+            --notes-file "Note-release.md" \
+            --latest
