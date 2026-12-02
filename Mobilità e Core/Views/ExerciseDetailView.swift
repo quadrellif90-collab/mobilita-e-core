@@ -15,6 +15,11 @@ struct ExerciseDetailView: View {
     @Environment(\.modelContext) private var modelContext
     @State private var showEditor = false
     @State private var confirmDelete = false
+    @State private var demo: RemoteDemo?
+    @State private var demoSearching = false
+    @State private var demoMissed = false
+    @State private var demoSaved = false
+    @State private var demoVideo: RemoteDemo?
 
     @Query(sort: \WorkoutSession.startedAt, order: .reverse) private var sessions: [WorkoutSession]
 
@@ -84,6 +89,12 @@ struct ExerciseDetailView: View {
         .sheet(isPresented: $showEditor) {
             ExerciseEditorView(exercise: exercise)
         }
+        .sheet(item: $demoVideo) { demo in
+            if let url = demo.video {
+                RemoteVideoView(url: url)
+                    .ignoresSafeArea()
+            }
+        }
         .confirmationDialog("Eliminare questo esercizio?", isPresented: $confirmDelete, titleVisibility: .visible) {
             Button("Elimina", role: .destructive) { deleteExercise() }
             Button("Annulla", role: .cancel) { }
@@ -121,7 +132,7 @@ struct ExerciseDetailView: View {
         .background(Palette.card, in: RoundedRectangle(cornerRadius: 20, style: .continuous))
     }
 
-    /// La dimostrazione online: non serve caricare niente, si cerca e si guarda.
+    /// La dimostrazione online: si cerca nella banca dati libera, senza caricare niente.
     private var demoCard: some View {
         VStack(alignment: .leading, spacing: 10) {
             HStack(spacing: 8) {
@@ -133,30 +144,175 @@ struct ExerciseDetailView: View {
                     .font(.subheadline.weight(.semibold))
 
                 Spacer(minLength: 0)
+
+                if demo != nil {
+                    TagChip(text: "CC BY-SA", tint: Palette.green)
+                }
             }
 
-            Text("Non serve caricare nulla: la ricerca apre YouTube con il nome dell'esercizio e la dimostrazione si guarda lì, oppure scegli tu la GIF o il video da tenere nell'esercizio.")
+            Text("La cerco in una banca dati libera (wger.de, licenza CC BY-SA) e, se non c'è, su YouTube: non devi caricare niente. Immagine e video arrivano da internet e restano nell'esercizio solo se li salvi.")
                 .font(.footnote)
                 .foregroundStyle(.secondary)
                 .fixedSize(horizontal: false, vertical: true)
 
-            Button {
-                if let url = YouTubeLink.searchURL(query: exercise.name) {
-                    openURL(url)
+            if demoSearching {
+                VStack(alignment: .leading, spacing: 6) {
+                    ProgressView(value: library.progress)
+                        .tint(Palette.accent)
+
+                    Text("Scarico il catalogo delle dimostrazioni, una volta sola: \(Int(library.progress * 100)) per cento.")
+                        .font(.caption)
+                        .foregroundStyle(.secondary)
                 }
-            } label: {
-                Label("Cerca su YouTube", systemImage: "play.rectangle")
-                    .font(.subheadline.weight(.semibold))
-                    .frame(maxWidth: .infinity)
+            } else {
+                Button {
+                    searchDemo()
+                } label: {
+                    Label("Cerca la dimostrazione", systemImage: "sparkle.magnifyingglass")
+                        .font(.subheadline.weight(.semibold))
+                        .frame(maxWidth: .infinity)
+                }
+                .buttonStyle(.borderedProminent)
+                .controlSize(.large)
+                .buttonBorderShape(.capsule)
+                .tint(Palette.accent)
             }
-            .buttonStyle(.bordered)
-            .controlSize(.large)
-            .buttonBorderShape(.capsule)
-            .tint(Palette.accent)
+
+            if let demo {
+                demoView(demo)
+            } else if demoMissed {
+                Text("Non ho trovato una dimostrazione con questo nome: la cerco su YouTube.")
+                    .font(.footnote)
+                    .foregroundStyle(Palette.orange)
+                    .fixedSize(horizontal: false, vertical: true)
+
+                Button {
+                    if let url = YouTubeLink.searchURL(query: exercise.name) {
+                        openURL(url)
+                    }
+                } label: {
+                    Label("Cerca su YouTube", systemImage: "play.rectangle")
+                        .font(.subheadline.weight(.semibold))
+                        .frame(maxWidth: .infinity)
+                }
+                .buttonStyle(.bordered)
+                .controlSize(.large)
+                .buttonBorderShape(.capsule)
+                .tint(Palette.accent)
+            }
+
+            if let message = library.errorMessage {
+                Text(message)
+                    .font(.footnote)
+                    .foregroundStyle(Palette.orange)
+                    .fixedSize(horizontal: false, vertical: true)
+            }
         }
         .padding(14)
         .frame(maxWidth: .infinity, alignment: .leading)
         .background(Palette.inset, in: RoundedRectangle(cornerRadius: 16, style: .continuous))
+    }
+
+    /// L'immagine trovata, con l'attribuzione che la licenza richiede.
+    private func demoView(_ demo: RemoteDemo) -> some View {
+        VStack(alignment: .leading, spacing: 8) {
+            AsyncImage(url: demo.image) { phase in
+                switch phase {
+                case .success(let image):
+                    image
+                        .resizable()
+                        .scaledToFit()
+                case .failure:
+                    Color.clear.frame(height: 120)
+                default:
+                    ProgressView()
+                        .frame(maxWidth: .infinity, minHeight: 120)
+                }
+            }
+            .frame(maxWidth: .infinity)
+            .background(Color.black.opacity(0.04), in: RoundedRectangle(cornerRadius: 14, style: .continuous))
+            .clipShape(RoundedRectangle(cornerRadius: 14, style: .continuous))
+
+            Text("\(demo.name) · \(demo.credit)")
+                .font(.caption2)
+                .foregroundStyle(.secondary)
+                .fixedSize(horizontal: false, vertical: true)
+
+            HStack(spacing: 8) {
+                if demo.video != nil {
+                    Button {
+                        demoVideo = demo
+                    } label: {
+                        Label("Guarda il video", systemImage: "play.fill")
+                            .font(.subheadline.weight(.semibold))
+                            .frame(maxWidth: .infinity)
+                    }
+                    .buttonStyle(.bordered)
+                    .controlSize(.large)
+                    .buttonBorderShape(.capsule)
+                    .tint(Palette.accent)
+                }
+
+                if demo.image != nil {
+                    Button {
+                        saveDemo(demo)
+                    } label: {
+                        Label(
+                            demoSaved ? "Salvata" : "Salva nell'esercizio",
+                            systemImage: demoSaved ? "checkmark" : "square.and.arrow.down"
+                        )
+                        .font(.subheadline.weight(.semibold))
+                        .frame(maxWidth: .infinity)
+                    }
+                    .buttonStyle(.bordered)
+                    .controlSize(.large)
+                    .buttonBorderShape(.capsule)
+                    .tint(Palette.accent)
+                    .disabled(demoSaved)
+                }
+            }
+
+            if let page = demo.page {
+                Button("Apri su wger.de") { openURL(page) }
+                    .font(.caption)
+                    .foregroundStyle(.secondary)
+            }
+        }
+    }
+
+    private var library: DemoLibrary {
+        DemoLibrary.shared
+    }
+
+    /// Cerca la dimostrazione per nome nella banca dati libera.
+    private func searchDemo() {
+        demoSearching = true
+        demoMissed = false
+        demoSaved = false
+        demo = nil
+
+        Task {
+            await library.refreshIfNeeded()
+
+            let found = library.match(exercise.name)
+            demo = found
+            demoMissed = found == nil
+            demoSearching = false
+        }
+    }
+
+    /// Salva l'immagine trovata nell'esercizio, così resta anche senza internet.
+    private func saveDemo(_ demo: RemoteDemo) {
+        guard let url = demo.image else { return }
+
+        Task {
+            guard let (data, _) = try? await URLSession.shared.data(from: url) else { return }
+
+            exercise.gifData = data
+            ExerciseImageCache.clear(uid: exercise.uid)
+            try? modelContext.save()
+            demoSaved = true
+        }
     }
 
     private var gifBinding: Binding<Data?> {
