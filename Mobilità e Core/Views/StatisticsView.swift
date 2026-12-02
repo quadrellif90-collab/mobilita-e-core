@@ -67,6 +67,7 @@ struct StatisticsView: View {
                 } else {
                     metricPicker
                     comparisonCard
+                    consistencyCard
                     reportCard
                     monthsComparisonCard
                     yearCard
@@ -97,6 +98,49 @@ struct StatisticsView: View {
                 MonthComparisonView()
             }
         }
+    }
+
+    // MARK: - Costanza
+
+    private var consistencyCard: some View {
+        NavigationLink {
+            ConsistencyView()
+        } label: {
+            VStack(alignment: .leading, spacing: 12) {
+                HStack(spacing: 12) {
+                    IconBadge(symbol: "flame.fill", tint: Palette.teal, size: 42)
+
+                    VStack(alignment: .leading, spacing: 2) {
+                        Text("La costanza")
+                            .font(.title3.bold())
+                        Text(consistencySubtitle)
+                            .font(.caption)
+                            .foregroundStyle(.secondary)
+                    }
+
+                    Spacer(minLength: 0)
+
+                    Image(systemName: "chevron.right")
+                        .font(.caption.weight(.semibold))
+                        .foregroundStyle(.tertiary)
+                }
+
+                Text("I dodici mesi in quadratini, come su GitHub: un quadratino per giorno e quanto ti sei mosso. Si condivide come immagine.")
+                    .font(.subheadline)
+                    .foregroundStyle(.secondary)
+                    .fixedSize(horizontal: false, vertical: true)
+            }
+            .padding(18)
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .background(Palette.card, in: RoundedRectangle(cornerRadius: 22, style: .continuous))
+        }
+        .buttonStyle(.plain)
+    }
+
+    private var consistencySubtitle: String {
+        let current = Consistency.streak(sessions: sessions)
+        guard current > 0 else { return "Nessun giorno di fila: basta un allenamento" }
+        return "\(current) giorni di fila · record \(Consistency.bestStreak(sessions: sessions))"
     }
 
     // MARK: - Selettore

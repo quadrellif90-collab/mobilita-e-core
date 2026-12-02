@@ -57,6 +57,7 @@ Nata per chi vuole un lavoro fatto bene sul movimento — non massa — con atte
 - Confronta due mesi: dalle Statistiche due mesi scelti con le pillole in alto, sessioni, minuti, serie, ripetizioni e minuti a sessione affiancati con la variazione in frecce colorate, i tre esercizi cresciuti di più e «Condividi» che esporta il confronto come testo.
 - Riepilogo dell'anno «Il tuo anno»: sessioni, ore di movimento, ripetizioni, serie e giorni attivi, distretto più allenato con la sua quota di tempo, mese migliore e i tre record principali con la data; le frecce cambiano anno e «Condividi» esporta il riepilogo come testo.
 - Obiettivi settimanali di sessioni e minuti, con anello di progresso, confronto con la settimana scorsa e le ultime quattro settimane.
+- La costanza: dalle Statistiche i giorni di fila e il record, più i dodici mesi in quadratini (uno per giorno, pieni secondo i minuti, con l'etichetta del mese) e «Condividi come immagine» che salva la mappa come foto.
 - Sfida settimanale calcolata sulle ultime quattro settimane (per esempio +10% di minuti), con accetta o ignora, anello di progresso fino a domenica e storico delle sfide raggiunte o mancate.
 - Confronto tra due sessioni: minuti, serie e ripetizioni con la variazione, esercizi in comune e quelli presenti in una sola sessione.
 - Esportazione delle sessioni in un file di testo condivisibile.
