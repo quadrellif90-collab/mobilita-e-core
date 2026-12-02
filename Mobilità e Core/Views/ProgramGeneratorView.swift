@@ -15,9 +15,10 @@ struct ProgramGeneratorView: View {
 
     @AppStorage(OwnedEquipment.key) private var ownedMask = OwnedEquipment.allMask
 
-    @State private var goal: TrainingGoal = .mobilita
-    @State private var days = 3
-    @State private var minutes = 20
+    @State private var goal: TrainingGoal = Profile.load().goal
+    @State private var days = min(5, max(2, Profile.load().sessionsPerWeek))
+    @State private var minutes = Profile.clampedMinutes(Profile.load().minutesPerSession)
+    @State private var profile = Profile.load()
     @State private var plan: [GeneratedDay] = []
     @State private var startedWorkout: Workout?
     @State private var showPlayer = false
@@ -43,6 +44,9 @@ struct ProgramGeneratorView: View {
             .background(Palette.background)
             .navigationTitle("Genera la settimana")
             .navigationBarTitleDisplayMode(.inline)
+            .onAppear {
+                profile = Profile.load()
+            }
             .toolbar {
                 ToolbarItem(placement: .topBarLeading) {
                     Button("Annulla") { dismiss() }
@@ -56,12 +60,24 @@ struct ProgramGeneratorView: View {
             .alert("Nessun esercizio adatto", isPresented: $showEmpty) {
                 Button("OK", role: .cancel) { }
             } message: {
-                Text("Con gli attrezzi scelti non ci sono esercizi per questo obiettivo: aggiungi un attrezzo nelle impostazioni o cambia obiettivo.")
+                Text("Con gli attrezzi scelti non ci sono esercizi per questo obiettivo: aggiungi un attrezzo nelle impostazioni, togli un distretto da proteggere nel profilo o cambia obiettivo.")
             }
         }
     }
 
     // MARK: - Scelte
+
+    private var profileText: String {
+        var parts = [
+            profile.level.title,
+            "\(profile.sessionsPerWeek) giorni",
+            "\(profile.minutesPerSession) min"
+        ]
+        if !profile.limitations.isEmpty {
+            parts.append("da proteggere: \(profile.limitationsText)")
+        }
+        return parts.joined(separator: " · ")
+    }
 
     private var formCard: some View {
         VStack(alignment: .leading, spacing: 14) {
@@ -78,6 +94,31 @@ struct ProgramGeneratorView: View {
 
                 Spacer(minLength: 0)
             }
+
+            NavigationLink {
+                ProfileView()
+            } label: {
+                HStack(spacing: 10) {
+                    IconBadge(symbol: "person.crop.circle", tint: Palette.indigo, size: 30)
+
+                    VStack(alignment: .leading, spacing: 2) {
+                        Text("Dal profilo")
+                            .font(.subheadline.weight(.semibold))
+                            .foregroundStyle(.primary)
+                        Text(profileText)
+                            .font(.caption)
+                            .foregroundStyle(.secondary)
+                            .fixedSize(horizontal: false, vertical: true)
+                    }
+
+                    Spacer(minLength: 0)
+
+                    Image(systemName: "chevron.right")
+                        .font(.caption.weight(.semibold))
+                        .foregroundStyle(.tertiary)
+                }
+            }
+            .buttonStyle(.plain)
 
             Picker("Obiettivo", selection: $goal) {
                 ForEach(TrainingGoal.allCases) { item in
@@ -122,7 +163,7 @@ struct ProgramGeneratorView: View {
         VStack(alignment: .leading, spacing: 8) {
             Text("Come funziona")
                 .font(.headline)
-            Text("Scegli obiettivo e minuti: la settimana usa esercizi diversi ogni giorno, due o tre serie e i recuperi dell'esercizio. Nessuna scheda viene salvata finché non premi «Salva come programma».")
+            Text("Scegli obiettivo e minuti: la settimana usa esercizi diversi ogni giorno, serie ed esercizi che seguono l'esperienza del profilo e i recuperi dell'esercizio. Nessuna scheda viene salvata finché non premi «Salva come programma».")
                 .font(.subheadline)
                 .foregroundStyle(.secondary)
                 .fixedSize(horizontal: false, vertical: true)
@@ -229,12 +270,15 @@ struct ProgramGeneratorView: View {
     }
 
     private func generate() {
+        let stored = profile
         let generated = ProgramGenerator.generate(
             goal: goal,
             days: days,
             minutes: minutes,
             exercises: exercises,
-            ownedMask: ownedMask
+            ownedMask: ownedMask,
+            level: stored.level,
+            avoiding: stored.limitationsSet
         )
 
         withAnimation(.snappy) {

@@ -106,7 +106,11 @@ struct WorkoutsView: View {
     }
 
     private var recoveryAdvice: RecoveryAdvice? {
-        RecoveryAdvisor.advice(sessions: sessions, workouts: workouts)
+        RecoveryAdvisor.advice(
+            sessions: sessions,
+            workouts: workouts,
+            avoiding: Profile.load().limitationsSet
+        )
     }
 
     /// Vero nella settimana di scarico, finché l'avviso non viene rimandato.

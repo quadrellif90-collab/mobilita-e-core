@@ -57,8 +57,16 @@ struct IntegrationsView: View {
         )
     ]
 
-    /// I dati di Salute con sopra quelli di Intervals, quando mancano.
+    /// Il profilo personale, letto dalle preferenze del telefono.
+    private var profile: Profile {
+        Profile.load()
+    }
+
+    /// I dati di Salute con sopra quelli di Intervals, quando mancano; con
+    /// l'interruttore del profilo spento i consigli usano solo lo storico.
     private var metrics: HealthMetrics {
+        guard profile.usesHealth else { return HealthMetrics() }
+
         var merged = health.metrics
 
         if let latest = intervals.latest {
@@ -74,8 +82,14 @@ struct IntegrationsView: View {
         ReadinessPlanner.advice(sessions: sessions, health: metrics)
     }
 
+    /// La scheda predefinita che non carica i distretti da proteggere.
     private var suggestedWorkout: Workout? {
-        workouts.first { $0.isPreset && $0.goal == advice.goal }
+        let matching = workouts.filter {
+            $0.isPreset && $0.goal == advice.goal && !profile.loadsLimitations($0)
+        }
+
+        return matching.first
+            ?? workouts.first { $0.isPreset && $0.goal == advice.goal }
             ?? workouts.first { $0.isPreset }
     }
 

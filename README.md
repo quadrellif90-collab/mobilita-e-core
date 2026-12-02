@@ -48,12 +48,13 @@ Vuoi compilarlo da te? Apri `Mobilità e Core.xcodeproj` in Xcode, scegli un sim
 | --- | --- |
 | **Schede** | Schede predefinite e personali, pacchetti per sport, preferite, ricerca, settimana di scarico, programma settimanale, genera la settimana, avviso di recupero |
 | **Dettaglio scheda** | Blocchi con fasi, serie, recuperi, attrezzi e carichi, riscaldamento prima, duplica, esporta, avvia |
+| **Profilo** | Età, altezza e peso, esperienza, giorni e minuti, obiettivo e distretti da proteggere; da qui arrivano generatore e consigli |
 | **Libreria** | 114 esercizi con distretto, categoria, obiettivi e istruzioni, filtri, preferiti, «I miei attrezzi», esercizi tuoi, GIF, video |
 | **Dettaglio esercizio** | Tecnica, errori comuni, respiro, più facile e più difficile, dimostrazione online, progressi, la prossima volta, confronto |
 | **Player** | Countdown, intervalli lavoro/riposo, serie e ripetizioni, pausa, salto, beep, voce che guida, Live Activity |
 | **Storico** | Sessioni per giorno, dettaglio, calendario, record, confronti, ripeti, esporta |
 | **Statistiche** | Grafici, distretti, obiettivi, attrezzi, report del mese, confronto mesi, il tuo anno, la costanza, la mappa del corpo |
-| **Impostazioni** | Player, promemoria, attrezzi che hai, backup, iCloud, integrazioni |
+| **Impostazioni** | Player, profilo personale, promemoria, attrezzi che hai, backup, iCloud, integrazioni |
 
 ### Allenamento
 
@@ -66,7 +67,7 @@ Vuoi compilarlo da te? Apri `Mobilità e Core.xcodeproj` in Xcode, scegli un sim
 - Respiro guidato: schemi 4-4-4-4, 4-7-8 e 6-6 con cerchio che si allarga e si stringe e vibrazione a ogni cambio di fase.
 - Programma settimanale: una scheda per ogni giorno, con riposo possibile; la scheda di oggi compare in cima a Schede con «Inizia».
 - La settimana in un colpo d'occhio: i sette giorni in fila con scheda, minuti e totale della settimana; toccando un giorno si apre la scheda o si cambia l'assegnazione.
-- Genera la settimana: in Schede, dal «+», si scelgono obiettivo, giorni e minuti; l'app compone i giorni con esercizi diversi, due o tre serie e i recuperi della libreria, usando solo gli attrezzi che hai.
+- Genera la settimana: in Schede, dal «+», si scelgono obiettivo, giorni e minuti; l'app compone i giorni con esercizi diversi, due o tre serie e i recuperi della libreria, usando solo gli attrezzi che hai. Parte dai valori del profilo — un esercizio e una serie in meno per il principiante, in più per l'avanzato — e salta gli esercizi che caricano i distretti da proteggere, tranne la mobilità dolce.
 - Widget della scheda di oggi: dalla schermata Home nelle dimensioni medie, e dalla schermata di blocco in linea, in cerchio e in riquadro.
 - Avvio rapido: dalla schermata di blocco e da Siri o dai comandi rapidi si apre il player sulla scheda del giorno.
 - Ripeti una sessione: stessi esercizi, parametri, attrezzi e recuperi, senza salvare nessuna scheda.
@@ -107,6 +108,7 @@ Vuoi compilarlo da te? Apri `Mobilità e Core.xcodeproj` in Xcode, scegli un sim
 ### Altro
 
 - Integrazioni: **Apple Salute** in lettura (battito a riposo, variabilità, sonno e allenamenti) e in scrittura (ogni sessione entra in Salute come allenamento), e **Intervals.icu** con la chiave API personale.
+- Profilo personale: età, altezza e peso, esperienza, giorni e minuti, obiettivo e distretti da proteggere per infortuni o fastidi; da lì arrivano generatore e consigli — punteggio di recupero, giorni fatti negli ultimi sette, prossima seduta e avviso del diario del dolore — con i dati di Apple Salute solo se l'interruttore è acceso.
 - La chiave di Intervals resta nel portachiavi dell'iPhone, mai nei sorgenti né nel backup.
 - Sincronizzazione con il database privato di iCloud (SwiftData + CloudKit), con indicatore di stato nelle impostazioni.
 - Backup completo su file: esercizi con GIF e video, schede personalizzate e storico, con ripristino che aggiunge o sostituisce e salta i doppioni.
@@ -123,7 +125,8 @@ Mobilità e Core/
 │                    ProgressPhoto e le enumerazioni (distretti, categorie, obiettivi,
 │                    fasi, sport, attrezzi, modalità)
 ├── Data/            libreria, schede predefinite e per sport, trasferimento delle
-│                    schede, statistiche, promemoria, integrazioni, backup, iCloud
+│                    schede, statistiche, promemoria, integrazioni, profilo, backup,
+│                    iCloud
 ├── Engine/          player (WorkoutPlayer, PlanBuilder), feedback e voce che guida
 ├── Views/           tutte le schermate
 ├── Resources/       ExerciseLibrary.json e la tecnica scritta a mano (4 file)
@@ -135,7 +138,7 @@ Scheda di oggi/      il widget (Home, schermata di blocco, Live Activity)
 | Cartella | Contenuto |
 | --- | --- |
 | `Models/` | Modelli SwiftData e enumerazioni di dominio. |
-| `Data/` | Import, schede predefinite e per sport, trasferimento, statistiche, promemoria, integrazioni, configurazione CloudKit. |
+| `Data/` | Import, schede predefinite e per sport, trasferimento, statistiche, promemoria, integrazioni, profilo, configurazione CloudKit. |
 | `Engine/` | Macchina a stati del player, feedback, voce che guida. |
 | `Views/` | Schede, dettaglio scheda, editor, player, libreria, esercizi, storico, calendario, record, statistiche, impostazioni, promemoria, importazione. |
 | `Resources/` | Libreria degli esercizi in JSON e la tecnica scritta a mano di tutti e 114. |
@@ -187,6 +190,7 @@ Si importa da **Schede → + → Importa scheda**. Gli esercizi non più present
 
 - I dati stanno sul dispositivo e, se iCloud è attivo, nel **database privato** dell'utente: nessun server dell'app.
 - Le sessioni si scrivono in Apple Salute come allenamento solo se dai il permesso, e nient'altro viene scritto in Salute.
+- Il profilo (età, altezza, peso e infortuni) sta nelle preferenze del telefono e non passa da nessun server: generatore e consigli lo leggono senza uscire dal dispositivo.
 - Le dimostrazioni online sono un catalogo pubblico di wger.de (CC BY-SA 4): l'immagine e il video arrivano da internet e la cache del catalogo resta sul telefono, fuori dal backup.
 - Nessun account, nessun tracciamento, nessuna pubblicità. Le GIF restano nell'archivio dell'app e viaggiano con la sincronizzazione.
 - Le notifiche sono locali: nessun server, si spengono dall'interruttore o dalle impostazioni di iOS.
@@ -219,6 +223,7 @@ Per installare su un dispositivo reale serve abilitare iCloud per l'App ID:
 ## Verifica manuale consigliata
 
 - Al primo avvio: 114 esercizi nella Libreria e 12 schede predefinite (7 per obiettivo + 5 pacchetti sport).
+- Profilo: metti «Ginocchia» fra i distretti da proteggere e genera la settimana: gli esercizi su quel distretto non devono comparire (tranne la mobilità), e i giorni devono partire dai valori del profilo.
 - Avvia una scheda: countdown, serie, recuperi, pausa, salto, riepilogo e voce nello Storico.
 - Cerca la dimostrazione online di un esercizio e salvala: deve comparire nel player.
 - Crea un esercizio personale e una scheda personalizzata, poi duplicala.

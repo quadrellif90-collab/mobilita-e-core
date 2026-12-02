@@ -24,7 +24,12 @@ enum RecoveryAdvisor {
     static let windowDays = 14
 
     /// Consiglio di recupero, oppure nil quando il fastidio è basso o manca lo storico.
-    static func advice(sessions: [WorkoutSession], workouts: [Workout]) -> RecoveryAdvice? {
+    /// Con `avoiding` le schede che caricano un distretto da proteggere perdono punti.
+    static func advice(
+        sessions: [WorkoutSession],
+        workouts: [Workout],
+        avoiding: Set<MuscleDistrict> = []
+    ) -> RecoveryAdvice? {
         let calendar = Calendar.current
         guard let start = calendar.date(byAdding: .day, value: -windowDays, to: Date()) else { return nil }
 
@@ -69,8 +74,8 @@ enum RecoveryAdvisor {
         }
 
         guard let workout = candidates.max(by: { first, second in
-            let firstScore = score(first, district: district)
-            let secondScore = score(second, district: district)
+            let firstScore = score(first, district: district, avoiding: avoiding)
+            let secondScore = score(second, district: district, avoiding: avoiding)
             if firstScore != secondScore { return firstScore < secondScore }
             return first.goal != .recuperoInfortuni && second.goal == .recuperoInfortuni
         }) else { return nil }
@@ -83,7 +88,17 @@ enum RecoveryAdvisor {
         )
     }
 
-    private static func score(_ workout: Workout, district: MuscleDistrict) -> Int {
-        workout.blocks.filter { $0.district == district }.count
+    /// Più blocchi lavorano il distretto che fa male, meglio è; ogni blocco su un
+    /// distretto da proteggere pesa invece contro.
+    private static func score(
+        _ workout: Workout,
+        district: MuscleDistrict,
+        avoiding: Set<MuscleDistrict>
+    ) -> Int {
+        let focus = workout.blocks.filter { $0.district == district }.count
+        let risk = workout.blocks.filter { block in
+            avoiding.contains(block.district) && block.district != district
+        }.count
+        return focus * 2 - risk * 3
     }
 }

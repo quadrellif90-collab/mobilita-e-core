@@ -83,6 +83,20 @@ struct SettingsView: View {
         return "\(names.joined(separator: ", ")) · \(time)"
     }
 
+    /// Riga del profilo: esperienza, giorni, minuti e distretti da proteggere.
+    private var profileSummary: String {
+        let stored = Profile.load()
+        var parts = [
+            stored.level.title,
+            "\(stored.sessionsPerWeek) giorni",
+            "\(stored.minutesPerSession) min"
+        ]
+        if !stored.limitations.isEmpty {
+            parts.append("da proteggere: \(stored.limitationsText)")
+        }
+        return parts.joined(separator: " · ")
+    }
+
     private var monitor: CloudSyncMonitor {
         CloudSyncMonitor.shared
     }
@@ -145,6 +159,34 @@ struct SettingsView: View {
     var body: some View {
         NavigationStack {
             Form {
+                Section("Persona") {
+                    NavigationLink {
+                        ProfileView()
+                    } label: {
+                        HStack(spacing: 12) {
+                            Image(systemName: "person.crop.circle")
+                                .font(.subheadline)
+                                .foregroundStyle(Palette.indigo)
+                                .frame(width: 26)
+
+                            VStack(alignment: .leading, spacing: 2) {
+                                Text("Profilo")
+                                    .font(.subheadline)
+                                    .foregroundStyle(.primary)
+                                Text(profileSummary)
+                                    .font(.caption)
+                                    .foregroundStyle(.secondary)
+                            }
+
+                            Spacer()
+
+                            Image(systemName: "chevron.right")
+                                .font(.caption.weight(.semibold))
+                                .foregroundStyle(.tertiary)
+                        }
+                    }
+                }
+
                 Section("Player") {
                     Toggle("Suoni", isOn: $sound)
                     Toggle("Vibrazione", isOn: $haptics)

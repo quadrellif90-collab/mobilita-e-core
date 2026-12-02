@@ -4,6 +4,23 @@ Il workflow `.github/workflows/ipa.yml` prende da qui la sezione della build che
 pubblicando e la usa come note della release. Se la sezione di quella build non c'è,
 usa il messaggio dell'ultimo commit.
 
+## Build 28
+
+### Profilo personale collegato a generatore e consigli
+
+- **Profilo** in Impostazioni: età, altezza, peso, esperienza, giorni e minuti a
+  settimana, obiettivo e **distretti da proteggere** per infortuni o fastidi.
+- «Genera la settimana» parte dai giorni, dai minuti e dall'esperienza del
+  profilo: il principiante ha un esercizio e una serie in meno, l'avanzato uno in
+  più, e gli esercizi che lavorano i distretti da proteggere restano fuori,
+  tranne la mobilità dolce.
+- La prossima seduta consigliata, in Schede e in Integrazioni, sceglie fra le
+  schede predefinite quella che non carica i distretti da proteggere e che dura
+  quanto la seduta del profilo.
+- Il profilo mostra i consigli: punteggio di recupero, giorni fatti negli ultimi
+  sette, prossima seduta e avviso del diario del dolore. I dati di Apple Salute
+  entrano solo con l'interruttore acceso.
+
 ## Build 27
 
 ### Sport in più, libreria sotto controllo

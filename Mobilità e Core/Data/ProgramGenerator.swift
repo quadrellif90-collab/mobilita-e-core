@@ -24,14 +24,18 @@ enum ProgramGenerator {
         days: Int,
         minutes: Int,
         exercises: [Exercise],
-        ownedMask: Int
+        ownedMask: Int,
+        level: ExperienceLevel = .intermedio,
+        avoiding: Set<MuscleDistrict> = []
     ) -> [GeneratedDay] {
-        let pool = pool(for: goal, exercises: exercises, ownedMask: ownedMask)
+        let pool = pool(for: goal, exercises: exercises, ownedMask: ownedMask, avoiding: avoiding)
         guard !pool.isEmpty else { return [] }
 
         let count = max(1, min(5, days))
-        let workCount = max(3, min(9, minutes / 5))
-        let sets = max(2, min(3, minutes / 15))
+        let baseWork = max(3, min(9, minutes / 5))
+        let workCount = max(3, min(9, baseWork + level.extraWork))
+        let baseSets = max(2, min(3, minutes / 15))
+        let sets = max(2, min(4, baseSets + level.extraSet))
 
         var result: [GeneratedDay] = []
 
@@ -70,18 +74,34 @@ enum ProgramGenerator {
         return result
     }
 
-    /// Gli esercizi che lavorano l'obiettivo e si fanno con gli attrezzi che hai.
-    static func pool(for goal: TrainingGoal, exercises: [Exercise], ownedMask: Int) -> [Exercise] {
+    /// Gli esercizi che lavorano l'obiettivo, si fanno con gli attrezzi che hai e
+    /// non caricano i distretti da proteggere: di questi resta la mobilità dolce.
+    static func pool(
+        for goal: TrainingGoal,
+        exercises: [Exercise],
+        ownedMask: Int,
+        avoiding: Set<MuscleDistrict> = []
+    ) -> [Exercise] {
         let categories = categories(for: goal)
 
-        return exercises
-            .filter { exercise in
-                OwnedEquipment.owns(exercise.equipment, mask: ownedMask)
-                    && (exercise.goals.contains(goal) || categories.contains(exercise.category))
-            }
-            .sorted { first, second in
-                first.name.localizedCaseInsensitiveCompare(second.name) == .orderedAscending
-            }
+        let matching = exercises.filter { exercise in
+            OwnedEquipment.owns(exercise.equipment, mask: ownedMask)
+                && (exercise.goals.contains(goal) || categories.contains(exercise.category))
+        }
+
+        let pool: [Exercise]
+        if avoiding.isEmpty {
+            pool = matching
+        } else {
+            let safe = matching.filter { !avoiding.contains($0.district) }
+            let gentle = matching.filter { avoiding.contains($0.district) && $0.category == .mobilita }
+            let combined = safe + gentle
+            pool = combined.isEmpty ? matching : combined
+        }
+
+        return pool.sorted { first, second in
+            first.name.localizedCaseInsensitiveCompare(second.name) == .orderedAscending
+        }
     }
 
     private static func categories(for goal: TrainingGoal) -> [ExerciseCategory] {
