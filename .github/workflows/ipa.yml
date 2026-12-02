@@ -16,7 +16,9 @@ permissions:
 
 jobs:
   ipa:
-    runs-on: macos-26
+    # macos-15 (Xcode 16) ha molta più capacità di macos-26: l'app ha come
+    # minimo iOS 17, quindi la compila anche l'SDK iOS 18.
+    runs-on: macos-15
     timeout-minutes: 90
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
