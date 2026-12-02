@@ -102,6 +102,9 @@ final class WorkoutSession {
     var focusDistrictRaw: String = ""
     var painData: Data = Data()
     var entriesData: Data = Data()
+    /// Fastidio e registri già decodificati: evitano il JSON a ogni lettura.
+    @Transient private var cachedPain: [PainEntry]?
+    @Transient private var cachedEntries: [ExerciseLog]?
 
     init(
         uid: UUID = UUID(),
@@ -135,6 +138,8 @@ final class WorkoutSession {
         self.focusDistrictRaw = focusDistrict?.rawValue ?? ""
         self.painData = (try? JSONEncoder().encode(pain)) ?? Data()
         self.entriesData = (try? JSONEncoder().encode(entries)) ?? Data()
+        self.cachedPain = pain
+        self.cachedEntries = entries
     }
 
     var goal: TrainingGoal {
@@ -151,8 +156,17 @@ final class WorkoutSession {
     }
 
     var painEntries: [PainEntry] {
-        get { (try? JSONDecoder().decode([PainEntry].self, from: painData)) ?? [] }
-        set { painData = (try? JSONEncoder().encode(newValue)) ?? Data() }
+        get {
+            if let cachedPain { return cachedPain }
+
+            let decoded = (try? JSONDecoder().decode([PainEntry].self, from: painData)) ?? []
+            cachedPain = decoded
+            return decoded
+        }
+        set {
+            painData = (try? JSONEncoder().encode(newValue)) ?? Data()
+            cachedPain = newValue
+        }
     }
 
     /// Vero quando la sessione ha almeno un distretto con fastidio.
@@ -161,7 +175,16 @@ final class WorkoutSession {
     }
 
     var entries: [ExerciseLog] {
-        get { (try? JSONDecoder().decode([ExerciseLog].self, from: entriesData)) ?? [] }
-        set { entriesData = (try? JSONEncoder().encode(newValue)) ?? Data() }
+        get {
+            if let cachedEntries { return cachedEntries }
+
+            let decoded = (try? JSONDecoder().decode([ExerciseLog].self, from: entriesData)) ?? []
+            cachedEntries = decoded
+            return decoded
+        }
+        set {
+            entriesData = (try? JSONEncoder().encode(newValue)) ?? Data()
+            cachedEntries = newValue
+        }
     }
 }

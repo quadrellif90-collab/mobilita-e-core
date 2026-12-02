@@ -22,6 +22,8 @@ final class Workout {
     var createdAt: Date = Date()
     var updatedAt: Date = Date()
     var blocksData: Data = Data()
+    /// I blocchi già decodificati: evita di rifare il JSON a ogni lettura.
+    @Transient private var cachedBlocks: [BlockPlan]?
 
     init(
         uid: UUID = UUID(),
@@ -51,6 +53,7 @@ final class Workout {
         self.createdAt = Date()
         self.updatedAt = Date()
         self.blocksData = (try? JSONEncoder().encode(blocks)) ?? Data()
+        self.cachedBlocks = blocks
     }
 
     var goal: TrainingGoal {
@@ -62,8 +65,17 @@ final class Workout {
     }
 
     var blocks: [BlockPlan] {
-        get { (try? JSONDecoder().decode([BlockPlan].self, from: blocksData)) ?? [] }
-        set { blocksData = (try? JSONEncoder().encode(newValue)) ?? Data() }
+        get {
+            if let cachedBlocks { return cachedBlocks }
+
+            let decoded = (try? JSONDecoder().decode([BlockPlan].self, from: blocksData)) ?? []
+            cachedBlocks = decoded
+            return decoded
+        }
+        set {
+            blocksData = (try? JSONEncoder().encode(newValue)) ?? Data()
+            cachedBlocks = newValue
+        }
     }
 
     var exerciseCount: Int { blocks.count }

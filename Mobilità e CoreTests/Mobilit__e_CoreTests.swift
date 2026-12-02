@@ -455,6 +455,43 @@ struct AchievementTests {
     }
 }
 
+// MARK: - Cache dei modelli
+
+struct ModelCacheTests {
+    @Test func blocksRoundTripThroughTheCache() {
+        let workout = Workout(
+            title: "Prova",
+            subtitle: "",
+            focus: "",
+            goal: .mobilita,
+            isPreset: false,
+            blocks: [makeBlock("Anca", district: .anche)]
+        )
+
+        #expect(workout.blocks.count == 1)
+
+        var updated = workout.blocks
+        updated[0].sets = 4
+        workout.blocks = updated
+
+        #expect(workout.blocks.first?.sets == 4)
+    }
+
+    @Test func sessionEntriesRoundTripThroughTheCache() {
+        let session = makeSession(pain: .ginocchia, level: 3)
+
+        #expect(session.painEntries.first?.level == 3)
+
+        session.painEntries = [PainEntry(district: .spalle, level: 5)]
+        #expect(session.painEntries.first?.district == .spalle)
+
+        session.entries = [
+            ExerciseLog(exerciseID: "anca", name: "Anca", symbol: "figure", sets: 2, reps: 0, seconds: 60)
+        ]
+        #expect(session.entries.count == 1)
+    }
+}
+
 // MARK: - Ripresa
 struct CheckpointTests {
     @Test func checkpointSurvivesJSON() throws {

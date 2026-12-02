@@ -4,6 +4,17 @@ Il workflow `.github/workflows/ipa.yml` prende da qui la sezione della build che
 pubblicando e la usa come note della release. Se la sezione di quella build non c'è,
 usa il messaggio dell'ultimo commit.
 
+## Build 45
+
+### Meno lavoro a ogni schermata
+
+- Le schede e le sessioni non decodificano più il JSON dei blocchi e dei
+  registri a ogni lettura: il risultato resta in una cache non salvata, che si
+  riempie al primo accesso dopo l'avvio.
+- Il risparmio si vede nelle liste lunghe — Schede, Storico, Statistiche — e
+  nelle card che leggono gli stessi blocchi più volte; due test controllano che
+  lettura e scrittura restino coerenti.
+
 ## Build 44
 
 ### Il peso da Apple Salute
