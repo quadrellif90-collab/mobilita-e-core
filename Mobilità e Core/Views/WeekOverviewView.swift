@@ -14,6 +14,7 @@ struct WeekOverviewView: View {
     @State private var weekOffset = 0
     @State private var program: [Int: UUID] = [:]
     @State private var assignTarget: AssignTarget?
+    @State private var showLighten = false
 
     private struct AssignTarget: Identifiable {
         let day: Int
@@ -140,6 +141,16 @@ struct WeekOverviewView: View {
         }
         .sheet(item: $assignTarget) { target in
             assignSheet(day: target.day)
+        }
+        .confirmationDialog(
+            "Alleggerire i giorni che restano?",
+            isPresented: $showLighten,
+            titleVisibility: .visible
+        ) {
+            Button("Alleggerisci") { lightenWeek() }
+            Button("Annulla", role: .cancel) { }
+        } message: {
+            Text("Le schede di oggi e dei prossimi giorni diventano copie con una serie in meno. Le originali restano nelle tue schede.")
         }
     }
 
@@ -286,15 +297,39 @@ struct WeekOverviewView: View {
     // MARK: - Nota
 
     private var footerCard: some View {
-        HStack(alignment: .top, spacing: 14) {
-            IconBadge(symbol: "calendar", tint: Palette.accent, size: 40)
+        VStack(alignment: .leading, spacing: 12) {
+            HStack(alignment: .top, spacing: 14) {
+                IconBadge(symbol: "calendar", tint: Palette.accent, size: 40)
 
-            Text("Tocca un giorno per aprire la scheda o cambiarla.")
-                .font(.subheadline)
-                .foregroundStyle(.secondary)
-                .fixedSize(horizontal: false, vertical: true)
+                Text("Tocca un giorno per aprire la scheda o cambiarla.")
+                    .font(.subheadline)
+                    .foregroundStyle(.secondary)
+                    .fixedSize(horizontal: false, vertical: true)
 
-            Spacer(minLength: 0)
+                Spacer(minLength: 0)
+            }
+
+            if lightenCount > 0 {
+                Button {
+                    showLighten = true
+                } label: {
+                    Label(
+                        "Alleggerisci i giorni che restano (\(lightenCount))",
+                        systemImage: "arrow.down.right.circle"
+                    )
+                    .font(.subheadline.weight(.semibold))
+                    .frame(maxWidth: .infinity)
+                }
+                .buttonStyle(.bordered)
+                .controlSize(.large)
+                .buttonBorderShape(.capsule)
+                .tint(Palette.accent)
+
+                Text("Quando il recupero è basso o il fastidio alto: le schede vengono copiate con una serie in meno, le originali restano in Schede.")
+                    .font(.footnote)
+                    .foregroundStyle(.secondary)
+                    .fixedSize(horizontal: false, vertical: true)
+            }
         }
         .padding(18)
         .frame(maxWidth: .infinity, alignment: .leading)
@@ -364,6 +399,33 @@ struct WeekOverviewView: View {
                 }
             }
         }
+    }
+
+    // MARK: - Alleggerisci
+
+    /// Quanti giorni della settimana in corso hanno una scheda da alleggerire.
+    private var lightenCount: Int {
+        guard weekOffset == 0 else { return 0 }
+
+        let today = WeeklyProgram.todayIndex()
+        return (today...6).filter { program[$0] != nil }.count
+    }
+
+    private func lightenWeek() {
+        let today = WeeklyProgram.todayIndex()
+        let result = WeekAdapter.lighten(program: program, workouts: workouts, from: today)
+        guard !result.workouts.isEmpty else { return }
+
+        for workout in result.workouts {
+            modelContext.insert(workout)
+        }
+        try? modelContext.save()
+
+        WeeklyProgram.save(result.program)
+        program = result.program
+
+        TodayWidgetStore.update(workouts: workouts + result.workouts, program: program, sessions: sessions)
+        Task { await ProgramReminders.schedule(workouts: workouts, program: program) }
     }
 
     private func assign(day: Int, uid: UUID?) {

@@ -81,6 +81,30 @@ private func makeWorkouts() -> [Workout] {
     ]
 }
 
+private func makeWorkout(goal: TrainingGoal, district: MuscleDistrict, sets: Int) -> Workout {
+    Workout(
+        title: "Prova",
+        subtitle: "",
+        focus: "",
+        goal: goal,
+        isPreset: true,
+        blocks: [
+            BlockPlan(
+                phase: .lavoro,
+                exerciseID: district.rawValue,
+                name: "Prova",
+                symbol: "figure.flexibility",
+                district: district,
+                mode: .durata,
+                sets: sets,
+                reps: 0,
+                workSeconds: 30,
+                restSeconds: 20
+            )
+        ]
+    )
+}
+
 // MARK: - Profilo
 
 struct ProfileTests {
@@ -269,8 +293,41 @@ struct RoutineTests {
     }
 }
 
-// MARK: - Ripresa
+// MARK: - Settimana alleggerita
 
+struct WeekAdapterTests {
+    @Test func lightenCopiesRemainingDays() {
+        let first = makeWorkout(goal: .mobilita, district: .anche, sets: 3)
+        let second = makeWorkout(goal: .core, district: .core, sets: 2)
+
+        let result = WeekAdapter.lighten(
+            program: [2: first.uid, 4: second.uid],
+            workouts: [first, second],
+            from: 2
+        )
+
+        #expect(result.workouts.count == 2)
+        #expect(result.program[2] != first.uid)
+        #expect(result.program[4] != second.uid)
+        #expect(result.workouts.first?.blocks.first?.sets == 2)
+        #expect(result.workouts.first?.title.contains("leggera") == true)
+    }
+
+    @Test func lightenSkipsDaysWithoutWorkout() {
+        let workout = makeWorkout(goal: .mobilita, district: .anche, sets: 2)
+
+        let result = WeekAdapter.lighten(
+            program: [2: workout.uid],
+            workouts: [workout],
+            from: 5
+        )
+
+        #expect(result.workouts.isEmpty)
+        #expect(result.program[2] == workout.uid)
+    }
+}
+
+// MARK: - Ripresa
 struct CheckpointTests {
     @Test func checkpointSurvivesJSON() throws {
         let checkpoint = SessionCheckpoint(

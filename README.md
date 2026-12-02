@@ -72,6 +72,7 @@ Vuoi compilarlo da te? Apri `Mobilità e Core.xcodeproj` in Xcode, scegli un sim
 - Genera la settimana: in Schede, dal «+», si scelgono obiettivo, giorni e minuti; l'app compone i giorni con esercizi diversi, due o tre serie e i recuperi della libreria, usando solo gli attrezzi che hai. Parte dai valori del profilo — un esercizio e una serie in meno per il principiante, in più per l'avanzato — e salta gli esercizi che caricano i distretti da proteggere, tranne la mobilità dolce.
 - Routine di oggi: nei giorni senza scheda (nessuna settimana salvata o giorno di riposo) in Schede compare una seduta di 5, 10 o 15 minuti costruita su diario del dolore, zone deboli della valutazione e distretti da proteggere, con «Cambiala» che propone un'altra combinazione.
 - Piano di quattro settimane: dal generatore si sceglie «Quattro settimane»; il volume sale nelle prime tre e la quarta è di scarico, «Salva il piano» mette tutte le schede nelle tue e la card in Schede fa passare alla settimana dopo, che diventa programma, widget e promemoria.
+- Settimana più leggera: in «La settimana», «Alleggerisci i giorni che restano» copia le schede da oggi in avanti con una serie in meno e «leggera» nel titolo, senza toccare le originali.
 - Widget della scheda di oggi: dalla schermata Home nelle dimensioni medie, e dalla schermata di blocco in linea, in cerchio e in riquadro.
 - Avvio rapido: dalla schermata di blocco e da Siri o dai comandi rapidi si apre il player sulla scheda del giorno.
 - Ripeti una sessione: stessi esercizi, parametri, attrezzi e recuperi, senza salvare nessuna scheda.
@@ -238,6 +239,7 @@ Per installare su un dispositivo reale serve abilitare iCloud per l'App ID:
 - Piano: genera «Quattro settimane» e salvalo; in Schede deve comparire «Settimana 1 di 4» e «Passa alla settimana 2» deve cambiare la scheda di oggi, il widget e il numero nella card.
 - Aggiornamenti: in Impostazioni → Informazioni «Controlla aggiornamenti» deve mostrare la build pubblicata su GitHub con la data del controllo; con una build vecchia installata deve comparire anche la card in Schede.
 - Azioni rapide: tieni premuta l'icona e scegli «Timer intervalli»: deve aprirsi il timer; ripeti con «Scheda di oggi» dopo aver chiuso l'app.
+- Alleggerisci: assegna due giorni nella settimana in corso e premi «Alleggerisci i giorni che restano»: le schede diventate «leggera» devono avere una serie in meno, e il widget deve passare a quelle.
 - Profilo: metti «Ginocchia» fra i distretti da proteggere e genera la settimana: gli esercizi su quel distretto non devono comparire (tranne la mobilità), e i giorni devono partire dai valori del profilo.
 - Avvia una scheda: countdown, serie, recuperi, pausa, salto, riepilogo e voce nello Storico.
 - Cerca la dimostrazione online di un esercizio e salvala: deve comparire nel player.

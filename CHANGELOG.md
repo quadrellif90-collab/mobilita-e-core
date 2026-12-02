@@ -4,6 +4,18 @@ Il workflow `.github/workflows/ipa.yml` prende da qui la sezione della build che
 pubblicando e la usa come note della release. Se la sezione di quella build non c'è,
 usa il messaggio dell'ultimo commit.
 
+## Build 36
+
+### Una settimana più leggera quando serve
+
+- In «La settimana» c'è **«Alleggerisci i giorni che restano»**: le schede da
+  oggi in avanti vengono copiate con una serie in meno e «leggera» nel titolo, e
+  programma, widget e promemoria passano alle copie.
+- Le schede originali non si toccano: si possono riassegnare a un giorno quando
+  il recupero torna alto.
+- Il pulsante compare solo nella settimana in corso e dice quanti giorni
+  alleggerirà; un test in più controlla le copie e i giorni senza scheda.
+
 ## Build 35
 
 ### Azioni rapide e documentazione in app
