@@ -274,6 +274,8 @@ final class WorkoutPlayer {
     let goal: TrainingGoal
     let soundEnabled: Bool
     let hapticsEnabled: Bool
+    /// Vero quando la voce dice esercizio, serie e recuperi.
+    let voiceEnabled: Bool
     /// Vero quando la sessione è la versione alleggerita della settimana di scarico.
     let isDeload: Bool
     /// Quante serie sono state tolte rispetto alla scheda intera.
@@ -303,7 +305,8 @@ final class WorkoutPlayer {
         haptics: Bool,
         circuitRounds: Int = 0,
         circuitRest: Int = 0,
-        deload: Bool = false
+        deload: Bool = false,
+        voice: Bool = false
     ) {
         let prepared: [BlockPlan]
 
@@ -322,6 +325,7 @@ final class WorkoutPlayer {
         self.goal = goal
         self.soundEnabled = sound
         self.hapticsEnabled = haptics
+        self.voiceEnabled = voice
         self.isDeload = deload
         self.reducedSets = deload
             ? blocks.reduce(0) { $0 + $1.sets } - prepared.reduce(0) { $0 + $1.sets }
@@ -340,6 +344,7 @@ final class WorkoutPlayer {
         let countdown = defaults.object(forKey: "playerCountdown") as? Int ?? 5
         let sound = defaults.object(forKey: "playerSound") as? Bool ?? true
         let haptics = defaults.object(forKey: "playerHaptics") as? Bool ?? true
+        let voice = defaults.object(forKey: "playerVoice") as? Bool ?? false
         self.init(
             workoutID: workout.uid,
             title: workout.title,
@@ -350,7 +355,8 @@ final class WorkoutPlayer {
             haptics: haptics,
             circuitRounds: workout.isCircuit ? workout.rounds : 0,
             circuitRest: workout.roundRestSeconds,
-            deload: deload
+            deload: deload,
+            voice: voice
         )
     }
 
@@ -439,6 +445,7 @@ final class WorkoutPlayer {
         finishedAt = Date()
         stopTimer()
         Feedback.finish(sound: soundEnabled)
+        VoiceCoach.shared.say("Sessione completata.", enabled: voiceEnabled)
         if hapticsEnabled {
             Feedback.success()
         }
@@ -446,6 +453,7 @@ final class WorkoutPlayer {
 
     func stop() {
         stopTimer()
+        VoiceCoach.shared.stop()
     }
 
     func makeSession() -> WorkoutSession {
@@ -543,6 +551,34 @@ final class WorkoutPlayer {
         case .work:
             Feedback.go(sound: soundEnabled)
             if hapticsEnabled { Feedback.impact(.medium) }
+        }
+
+        announce(step)
+    }
+
+    /// Dice esercizio, serie, target e recupero quando la voce è accesa.
+    private func announce(_ step: PlanStep) {
+        guard voiceEnabled else { return }
+
+        switch step.kind {
+        case .countdown:
+            VoiceCoach.shared.say("Preparati. \(step.name)", enabled: true)
+
+        case .rest:
+            if let next = step.nextName {
+                VoiceCoach.shared.say("Recupero. Poi \(next)", enabled: true)
+            } else {
+                VoiceCoach.shared.say("Recupero \(step.duration) secondi", enabled: true)
+            }
+
+        case .work:
+            let target = step.mode == .reps
+                ? "\(step.targetReps) ripetizioni"
+                : "\(step.duration) secondi"
+            VoiceCoach.shared.say(
+                "\(step.name). Serie \(step.setIndex) di \(step.totalSets). \(target)",
+                enabled: true
+            )
         }
     }
 

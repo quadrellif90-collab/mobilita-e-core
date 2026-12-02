@@ -10,6 +10,7 @@ Nata per chi vuole un lavoro fatto bene sul movimento — non massa — con atte
 
 **Allenamento**
 - Player a schermo intero con countdown prima di ogni esercizio, intervalli lavoro/riposo, serie, ripetizioni o durata, pausa, salto, beep e vibrazione nei secondi finali.
+- Voce che guida: dalle impostazioni un interruttore fa dire alla voce di sistema in italiano l'esercizio, la serie, il target e il recupero («Serie 2 di 3, 12 ripetizioni»), con la musica che si abbassa invece di fermarsi.
 - Schermo sempre acceso durante la sessione.
 - GIF di esecuzione per ogni esercizio, mostrata nel player con il timer: si sceglie dal dispositivo oppure si scarica incollando il link di una GIF animata (https, sotto i 12 MB).
 - Video da YouTube per ogni esercizio: si incolla il link, nel dettaglio compare la copertina con il play, il video si guarda dentro l'app e nel player va in riproduzione automatica (muto, in loop) al posto della GIF. Il link resta nell'esercizio e nel backup completo.

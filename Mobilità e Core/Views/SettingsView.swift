@@ -13,6 +13,7 @@ struct SettingsView: View {
 
     @AppStorage("playerSound") private var sound = true
     @AppStorage("playerHaptics") private var haptics = true
+    @AppStorage("playerVoice") private var voice = false
     @AppStorage("playerCountdown") private var countdown = 5
     @AppStorage("reminderEnabled") private var reminderEnabled = false
     @AppStorage("reminderDaysMask") private var reminderDaysMask = 21
@@ -143,6 +144,7 @@ struct SettingsView: View {
                 Section("Player") {
                     Toggle("Suoni", isOn: $sound)
                     Toggle("Vibrazione", isOn: $haptics)
+                    Toggle("Voce che guida", isOn: $voice)
                     Picker("Countdown iniziale", selection: $countdown) {
                         Text("3 secondi").tag(3)
                         Text("5 secondi").tag(5)
