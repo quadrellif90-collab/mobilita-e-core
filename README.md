@@ -101,6 +101,7 @@ Vuoi compilarlo da te? Apri `Mobilità e Core.xcodeproj` in Xcode, scegli un sim
 - Storico per giorno con dettaglio di ogni sessione: esercizi, serie, ripetizioni, secondi, attrezzi e carichi.
 - Note e sensazioni a fine sessione: nota facoltativa, sforzo da 1 a 10 e distretto più sollecitato.
 - Sforzo per esercizio: nel dettaglio di una sessione ogni esercizio ha il suo sforzo da 1 a 10, che «La prossima volta» usa al posto di quello della sessione.
+- Condividi la sessione: dal suo dettaglio, un'immagine con titolo, data, minuti, serie, esercizi e distretto più sollecitato; se l'immagine non si salva, si condivide il riepilogo come testo.
 - Diario del dolore: fastidio da 0 a 10 per distretto, medie, grafico delle ultime quattro settimane e avviso medico.
 - Avviso di recupero: quando il fastidio delle ultime tre sessioni è alto, in cima a Schede compare «Oggi meglio recuperare».
 - Valutazione del movimento: cinque prove con punteggio, barra di ogni zona, piano per quattro settimane e condivisione.
@@ -246,6 +247,7 @@ Per installare su un dispositivo reale serve abilitare iCloud per l'App ID:
 - Dati: in un'installazione di prova usa «Elimina tutti i dati»: Schede e Storico devono tornare con la libreria ricreata e nessuna sessione; il respiro di due minuti deve comparire in Salute come minuti di consapevolezza.
 - Applica alla settimana: con una scheda in programma e almeno una sessione fatta, apri l'esercizio e premi «Applica alla settimana»: nel dettaglio della scheda serie e recupero devono cambiare.
 - Sforzo per esercizio: in una sessione assegna 8 a un esercizio e riapri il suo dettaglio: il consiglio di «La prossima volta» deve usare quello sforzo.
+- Condivisione: apri una sessione dallo Storico, tocca l'icona di condivisione e controlla l'immagine nell'anteprima.
 - Profilo: metti «Ginocchia» fra i distretti da proteggere e genera la settimana: gli esercizi su quel distretto non devono comparire (tranne la mobilità), e i giorni devono partire dai valori del profilo.
 - Avvia una scheda: countdown, serie, recuperi, pausa, salto, riepilogo e voce nello Storico.
 - Cerca la dimostrazione online di un esercizio e salvala: deve comparire nel player.

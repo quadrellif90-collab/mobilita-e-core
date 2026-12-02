@@ -4,6 +4,15 @@ Il workflow `.github/workflows/ipa.yml` prende da qui la sezione della build che
 pubblicando e la usa come note della release. Se la sezione di quella build non c'è,
 usa il messaggio dell'ultimo commit.
 
+## Build 40
+
+### La sessione da condividere
+
+- Nel dettaglio di una sessione c'è **«Condividi la sessione»**: un'immagine
+  con titolo, data, minuti, serie, esercizi e distretto più sollecitato, da
+  mandare a chi ti allena o tenere da parte.
+- Se l'immagine non si può salvare, si condivide lo stesso riepilogo come testo.
+
 ## Build 39
 
 ### Lo sforzo di ogni esercizio

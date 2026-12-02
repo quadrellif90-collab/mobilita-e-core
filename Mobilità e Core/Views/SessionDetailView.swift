@@ -5,6 +5,7 @@
 
 import SwiftData
 import SwiftUI
+import UIKit
 
 struct SessionDetailView: View {
     let session: WorkoutSession
@@ -15,6 +16,12 @@ struct SessionDetailView: View {
 
     @State private var replayWorkout: Workout?
     @State private var showPlayer = false
+    @State private var shareItem: SessionShare?
+
+    private struct SessionShare: Identifiable {
+        let id = UUID()
+        let items: [Any]
+    }
 
     var body: some View {
         ScrollView {
@@ -36,7 +43,20 @@ struct SessionDetailView: View {
         .background(Palette.background)
         .navigationTitle("Sessione")
         .navigationBarTitleDisplayMode(.inline)
+        .toolbar {
+            ToolbarItem(placement: .topBarTrailing) {
+                Button {
+                    shareImage()
+                } label: {
+                    Image(systemName: "square.and.arrow.up")
+                }
+                .accessibilityLabel("Condividi la sessione")
+            }
+        }
         .safeAreaInset(edge: .bottom) { repeatBar }
+        .sheet(item: $shareItem) { item in
+            ShareSheet(items: item.items)
+        }
         .fullScreenCover(isPresented: $showPlayer) {
             if let replayWorkout {
                 PlayerView(workout: replayWorkout)
@@ -365,5 +385,137 @@ struct SessionDetailView: View {
             blocks: blocks
         )
         showPlayer = true
+    }
+
+    // MARK: - Condivisione
+
+    /// Disegna il riquadro della sessione e lo salva come immagine.
+    private func shareImage() {
+        let card = SessionShareCard(session: session)
+            .frame(width: 360)
+
+        let renderer = ImageRenderer(content: card)
+        renderer.scale = 3
+
+        guard let image = renderer.uiImage, let data = image.pngData() else { return }
+
+        let url = FileManager.default.temporaryDirectory
+            .appendingPathComponent("MobilitaECore-Sessione.png")
+
+        do {
+            try data.write(to: url, options: .atomic)
+            shareItem = SessionShare(items: [url])
+        } catch {
+            shareItem = SessionShare(items: [summaryText])
+        }
+    }
+
+    /// Il testo di riserva, se l'immagine non si può salvare.
+    private var summaryText: String {
+        let minutes = max(1, session.durationSeconds / 60)
+        let date = session.startedAt.formatted(date: .abbreviated, time: .shortened)
+        var lines = [
+            "Mobilità e Core · \(session.workoutTitle)",
+            "\(date) · \(minutes) min · \(session.completedSets) serie"
+        ]
+
+        for entry in session.entries {
+            lines.append("\(entry.name): \(entry.detailText)")
+        }
+
+        return lines.joined(separator: "\n")
+    }
+}
+
+/// Il riquadro della sessione da condividere come immagine.
+private struct SessionShareCard: View {
+    let session: WorkoutSession
+
+    private var minutes: Int {
+        max(1, session.durationSeconds / 60)
+    }
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 16) {
+            HStack(spacing: 8) {
+                Image(systemName: session.goal.symbol)
+                    .font(.subheadline)
+                    .foregroundStyle(session.goal.tint)
+
+                Text("SESSIONE")
+                    .font(.caption.weight(.bold))
+                    .kerning(1.2)
+                    .foregroundStyle(session.goal.tint)
+
+                Spacer(minLength: 0)
+
+                Text("Mobilità e Core")
+                    .font(.caption2)
+                    .foregroundStyle(.secondary)
+            }
+
+            VStack(alignment: .leading, spacing: 4) {
+                Text(session.workoutTitle)
+                    .font(.system(size: 27, weight: .bold, design: .rounded))
+                    .fixedSize(horizontal: false, vertical: true)
+
+                Text(session.startedAt.formatted(date: .abbreviated, time: .shortened))
+                    .font(.caption)
+                    .foregroundStyle(.secondary)
+            }
+
+            HStack(spacing: 10) {
+                stat("\(minutes)", "minuti")
+                stat("\(session.completedSets)", "serie")
+                stat("\(session.entries.count)", "esercizi")
+            }
+
+            if !session.entries.isEmpty {
+                VStack(alignment: .leading, spacing: 6) {
+                    ForEach(session.entries.prefix(5), id: \.id) { entry in
+                        HStack(spacing: 6) {
+                            Image(systemName: entry.symbol)
+                                .font(.caption2)
+                                .foregroundStyle(.secondary)
+                                .frame(width: 14)
+
+                            Text(entry.name)
+                                .font(.caption)
+                                .lineLimit(1)
+
+                            Spacer(minLength: 6)
+
+                            Text(entry.detailText)
+                                .font(.caption2)
+                                .foregroundStyle(.secondary)
+                        }
+                    }
+                }
+            }
+
+            if let focus = session.focusDistrict {
+                Text("Distretto più sollecitato: \(focus.title)")
+                    .font(.caption2)
+                    .foregroundStyle(.secondary)
+            }
+        }
+        .padding(22)
+        .background(Palette.background)
+    }
+
+    private func stat(_ value: String, _ label: String) -> some View {
+        VStack(alignment: .leading, spacing: 2) {
+            Text(value)
+                .font(.system(.title3, design: .rounded).weight(.bold))
+                .foregroundStyle(session.goal.tint)
+                .monospacedDigit()
+
+            Text(label)
+                .font(.caption2)
+                .foregroundStyle(.secondary)
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .padding(12)
+        .background(Palette.card, in: RoundedRectangle(cornerRadius: 14, style: .continuous))
     }
 }
