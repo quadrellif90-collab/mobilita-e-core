@@ -18,6 +18,12 @@ struct ProgressionAdvice {
     let title: String
     let detail: String
     let symbol: String
+    /// Le serie da fare la prossima volta.
+    let sets: Int
+    /// Il target: ripetizioni oppure secondi, secondo la modalità.
+    let target: Int
+    /// Il recupero fra le serie, in secondi.
+    let rest: Int
 }
 
 /// Le regole del consiglio: nessuna AI e nessun server, solo storico e sforzo.
@@ -42,7 +48,10 @@ enum ProgressionPlanner {
                 kind: .reduce,
                 title: "Resta sul target",
                 detail: "L'ultima volta \(last.value) \(unit) su \(target): la prossima volta fai \(sets) serie da \(target) \(unit) e non salire finché non arrivi in fondo senza fatica.",
-                symbol: "arrow.down.right"
+                symbol: "arrow.down.right",
+                sets: sets,
+                target: target,
+                rest: rest
             )
         }
 
@@ -52,7 +61,10 @@ enum ProgressionPlanner {
                 kind: .hold,
                 title: "Prima il recupero",
                 detail: "\(effortText.capitalized): la prossima volta resta su \(sets) serie da \(target) \(unit) e allunga il recupero a \(rest + 15) secondi.",
-                symbol: "pause.circle"
+                symbol: "pause.circle",
+                sets: sets,
+                target: target,
+                rest: rest + 15
             )
         }
 
@@ -67,7 +79,10 @@ enum ProgressionPlanner {
                 kind: .increase,
                 title: "Prova \(next) \(unit)",
                 detail: "Due volte sopra il target con \(effortText): la prossima volta \(sets) serie da \(next) \(unit), con \(rest) secondi di recupero.",
-                symbol: "arrow.up.right"
+                symbol: "arrow.up.right",
+                sets: sets,
+                target: next,
+                rest: rest
             )
         }
 
@@ -78,7 +93,10 @@ enum ProgressionPlanner {
                 kind: .increase,
                 title: "Un passo avanti",
                 detail: "Target raggiunto con \(effortText): la prossima volta prova \(sets) serie da \(next) \(unit), con \(rest) secondi di recupero.",
-                symbol: "arrow.up.right"
+                symbol: "arrow.up.right",
+                sets: sets,
+                target: next,
+                rest: rest
             )
         }
 
@@ -86,7 +104,25 @@ enum ProgressionPlanner {
             kind: .hold,
             title: "Resta qui",
             detail: "\(effortText.capitalized): la prossima volta resta su \(sets) serie da \(target) \(unit); quando lo sforzo scende sotto 7, sali di \(step) \(unit).",
-            symbol: "equal.circle"
+            symbol: "equal.circle",
+            sets: sets,
+            target: target,
+            rest: rest
         )
+    }
+
+    /// Scrive il consiglio in un blocco: serie, ripetizioni o secondi, recupero.
+    static func apply(_ advice: ProgressionAdvice, to block: BlockPlan) -> BlockPlan {
+        var updated = block
+        updated.sets = max(1, advice.sets)
+        updated.restSeconds = max(0, advice.rest)
+
+        if updated.mode == .reps {
+            updated.reps = max(1, advice.target)
+        } else {
+            updated.workSeconds = max(5, advice.target)
+        }
+
+        return updated
     }
 }

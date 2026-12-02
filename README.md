@@ -73,6 +73,7 @@ Vuoi compilarlo da te? Apri `Mobilità e Core.xcodeproj` in Xcode, scegli un sim
 - Routine di oggi: nei giorni senza scheda (nessuna settimana salvata o giorno di riposo) in Schede compare una seduta di 5, 10 o 15 minuti costruita su diario del dolore, zone deboli della valutazione e distretti da proteggere, con «Cambiala» che propone un'altra combinazione.
 - Piano di quattro settimane: dal generatore si sceglie «Quattro settimane»; il volume sale nelle prime tre e la quarta è di scarico, «Salva il piano» mette tutte le schede nelle tue e la card in Schede fa passare alla settimana dopo, che diventa programma, widget e promemoria.
 - Settimana più leggera: in «La settimana», «Alleggerisci i giorni che restano» copia le schede da oggi in avanti con una serie in meno e «leggera» nel titolo, senza toccare le originali.
+- Applica alla settimana: dal dettaglio dell'esercizio, il consiglio di «La prossima volta» si scrive nelle schede della settimana con un tocco: serie, ripetizioni o secondi e recupero.
 - Widget della scheda di oggi: dalla schermata Home nelle dimensioni medie, e dalla schermata di blocco in linea, in cerchio e in riquadro.
 - Avvio rapido: dalla schermata di blocco e da Siri o dai comandi rapidi si apre il player sulla scheda del giorno.
 - Ripeti una sessione: stessi esercizi, parametri, attrezzi e recuperi, senza salvare nessuna scheda.
@@ -242,6 +243,7 @@ Per installare su un dispositivo reale serve abilitare iCloud per l'App ID:
 - Azioni rapide: tieni premuta l'icona e scegli «Timer intervalli»: deve aprirsi il timer; ripeti con «Scheda di oggi» dopo aver chiuso l'app.
 - Alleggerisci: assegna due giorni nella settimana in corso e premi «Alleggerisci i giorni che restano»: le schede diventate «leggera» devono avere una serie in meno, e il widget deve passare a quelle.
 - Dati: in un'installazione di prova usa «Elimina tutti i dati»: Schede e Storico devono tornare con la libreria ricreata e nessuna sessione; il respiro di due minuti deve comparire in Salute come minuti di consapevolezza.
+- Applica alla settimana: con una scheda in programma e almeno una sessione fatta, apri l'esercizio e premi «Applica alla settimana»: nel dettaglio della scheda serie e recupero devono cambiare.
 - Profilo: metti «Ginocchia» fra i distretti da proteggere e genera la settimana: gli esercizi su quel distretto non devono comparire (tranne la mobilità), e i giorni devono partire dai valori del profilo.
 - Avvia una scheda: countdown, serie, recuperi, pausa, salto, riepilogo e voce nello Storico.
 - Cerca la dimostrazione online di un esercizio e salvala: deve comparire nel player.

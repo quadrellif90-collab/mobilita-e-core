@@ -4,6 +4,18 @@ Il workflow `.github/workflows/ipa.yml` prende da qui la sezione della build che
 pubblicando e la usa come note della release. Se la sezione di quella build non c'è,
 usa il messaggio dell'ultimo commit.
 
+## Build 38
+
+### «Applica alla settimana»
+
+- Nel dettaglio di un esercizio, accanto a «La prossima volta» c'è **«Applica
+  alla settimana»**: scrive serie, ripetizioni o secondi e recupero nelle
+  schede della settimana che usano quell'esercizio.
+- Il pulsante dice quante schede aggiorna e, dopo il tocco, conferma quante ne
+  ha cambiate; il widget rilegge i minuti della scheda di oggi.
+- Le regole del consiglio di progressione ora portano anche i valori numerici,
+  non solo il testo: due test controllano ripetizioni e secondi.
+
 ## Build 37
 
 ### Respiro in Salute e dati cancellabili

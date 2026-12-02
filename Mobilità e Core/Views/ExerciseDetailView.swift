@@ -22,6 +22,8 @@ struct ExerciseDetailView: View {
     @State private var demoVideo: RemoteDemo?
 
     @Query(sort: \WorkoutSession.startedAt, order: .reverse) private var sessions: [WorkoutSession]
+    @Query private var workouts: [Workout]
+    @State private var appliedNote: String?
 
     var body: some View {
         ScrollView {
@@ -575,6 +577,59 @@ struct ExerciseDetailView: View {
         return effort
     }
 
+    /// I giorni della settimana in cui è previsto questo esercizio.
+    private var plannedDays: [Int] {
+        let program = WeeklyProgram.load()
+        var days: [Int] = []
+
+        for (day, uid) in program {
+            guard
+                let workout = workouts.first(where: { $0.uid == uid }),
+                workout.blocks.contains(where: { $0.exerciseID == exercise.uid })
+            else { continue }
+
+            days.append(day)
+        }
+
+        return days.sorted()
+    }
+
+    /// Scrive serie, target e recupero nelle schede della settimana.
+    private func applyAdvice(_ advice: ProgressionAdvice) {
+        let program = WeeklyProgram.load()
+        var changed = 0
+
+        for uid in Set(program.values) {
+            guard let workout = workouts.first(where: { $0.uid == uid }) else { continue }
+
+            var blocks = workout.blocks
+            var touched = false
+
+            for index in blocks.indices where blocks[index].exerciseID == exercise.uid {
+                blocks[index] = ProgressionPlanner.apply(advice, to: blocks[index])
+                touched = true
+            }
+
+            guard touched else { continue }
+
+            workout.blocks = blocks
+            workout.updatedAt = Date()
+            changed += 1
+        }
+
+        guard changed > 0 else {
+            appliedNote = "Nessuna scheda della settimana usa questo esercizio."
+            return
+        }
+
+        try? modelContext.save()
+        TodayWidgetStore.update(workouts: workouts, program: program, sessions: sessions)
+
+        appliedNote = changed == 1
+            ? "Scheda aggiornata: \(advice.sets) serie, \(advice.target) \(exercise.mode == .reps ? "ripetizioni" : "secondi")."
+            : "\(changed) schede aggiornate."
+    }
+
     private func adviceTint(_ advice: ProgressionAdvice) -> Color {
         switch advice.kind {
         case .increase: return Palette.green
@@ -605,6 +660,36 @@ struct ExerciseDetailView: View {
                         .font(.subheadline)
                         .foregroundStyle(.secondary)
                         .fixedSize(horizontal: false, vertical: true)
+
+                    if !plannedDays.isEmpty {
+                        Button {
+                            applyAdvice(advice)
+                        } label: {
+                            Label("Applica alla settimana", systemImage: "calendar.badge.plus")
+                                .font(.subheadline.weight(.semibold))
+                                .frame(maxWidth: .infinity)
+                        }
+                        .buttonStyle(.bordered)
+                        .controlSize(.large)
+                        .buttonBorderShape(.capsule)
+                        .tint(Palette.accent)
+
+                        Text(
+                            plannedDays.count == 1
+                                ? "Aggiorna la scheda del giorno in cui lo fai."
+                                : "Aggiorna le \(plannedDays.count) schede della settimana in cui lo fai."
+                        )
+                        .font(.caption2)
+                        .foregroundStyle(.tertiary)
+                        .fixedSize(horizontal: false, vertical: true)
+                    }
+
+                    if let appliedNote {
+                        Label(appliedNote, systemImage: "checkmark.circle")
+                            .font(.footnote)
+                            .foregroundStyle(Palette.green)
+                            .fixedSize(horizontal: false, vertical: true)
+                    }
 
                     Text("Il consiglio viene dalle ultime volte e dallo sforzo segnato a fine sessione: non è un obbligo.")
                         .font(.caption2)

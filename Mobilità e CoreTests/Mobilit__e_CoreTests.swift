@@ -327,6 +327,58 @@ struct WeekAdapterTests {
     }
 }
 
+// MARK: - Progressione
+
+struct ProgressionTests {
+    @Test func applyWritesSetsTargetAndRest() {
+        let block = makeBlock("Anca", district: .anche)
+        let advice = ProgressionAdvice(
+            kind: .increase,
+            title: "Prova",
+            detail: "",
+            symbol: "arrow.up.right",
+            sets: 3,
+            target: 40,
+            rest: 25
+        )
+
+        let updated = ProgressionPlanner.apply(advice, to: block)
+
+        #expect(updated.sets == 3)
+        #expect(updated.workSeconds == 40)
+        #expect(updated.restSeconds == 25)
+    }
+
+    @Test func applyKeepsTheRepsMode() {
+        let block = BlockPlan(
+            phase: .lavoro,
+            exerciseID: "anca",
+            name: "Anca",
+            symbol: "figure.flexibility",
+            district: .anche,
+            mode: .reps,
+            sets: 2,
+            reps: 10,
+            workSeconds: 0,
+            restSeconds: 20
+        )
+        let advice = ProgressionAdvice(
+            kind: .increase,
+            title: "Prova",
+            detail: "",
+            symbol: "arrow.up.right",
+            sets: 3,
+            target: 12,
+            rest: 20
+        )
+
+        let updated = ProgressionPlanner.apply(advice, to: block)
+
+        #expect(updated.reps == 12)
+        #expect(updated.workSeconds == 0)
+    }
+}
+
 // MARK: - Ripresa
 struct CheckpointTests {
     @Test func checkpointSurvivesJSON() throws {
