@@ -17,6 +17,9 @@ struct SessionDetailView: View {
     @State private var replayWorkout: Workout?
     @State private var showPlayer = false
     @State private var shareItem: SessionShare?
+    @State private var showCheckin = false
+    @State private var checkinSaved = false
+    @State private var pendingReplay: Workout?
 
     private struct SessionShare: Identifiable {
         let id = UUID()
@@ -60,6 +63,14 @@ struct SessionDetailView: View {
         .fullScreenCover(isPresented: $showPlayer) {
             if let replayWorkout {
                 PlayerView(workout: replayWorkout)
+            }
+        }
+        .sheet(isPresented: $showCheckin, onDismiss: checkinClosed) {
+            NavigationStack {
+                DailyCheckinView { _ in
+                    checkinSaved = true
+                    showCheckin = false
+                }
             }
         }
     }
@@ -376,7 +387,7 @@ struct SessionDetailView: View {
         let blocks = replayBlocks()
         guard !blocks.isEmpty else { return }
 
-        replayWorkout = Workout(
+        let workout = Workout(
             title: session.workoutTitle,
             subtitle: "Ripetuta il \(Date().formatted(.dateTime.day().month(.wide)))",
             focus: session.goal.tagline,
@@ -384,7 +395,37 @@ struct SessionDetailView: View {
             isPreset: false,
             blocks: blocks
         )
+
+        guard DailyCheckin.load() == nil else {
+            start(workout)
+            return
+        }
+
+        pendingReplay = workout
+        showCheckin = true
+    }
+
+    /// Parte con la ripetizione adatta a come stai oggi.
+    private func start(_ workout: Workout) {
+        let adapted = DailyCheckin.load()?.session(for: workout, exercises: exercises)
+            ?? .full(workout)
+
+        replayWorkout = adapted.workout
         showPlayer = true
+    }
+
+    /// Il questionario si è chiuso: si parte con la seduta adatta a oggi.
+    private func checkinClosed() {
+        guard checkinSaved else {
+            pendingReplay = nil
+            return
+        }
+
+        checkinSaved = false
+
+        guard let workout = pendingReplay else { return }
+        pendingReplay = nil
+        start(workout)
     }
 
     // MARK: - Condivisione

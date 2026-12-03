@@ -21,6 +21,8 @@ usa il messaggio dell'ultimo commit.
   muscolo nel riepilogo («Ginocchia · vasto mediale · fastidio 6 su 10»): le
   indicazioni già salvate restano, senza il piccolo muscolo.
 - «Fatto» chiude la figura e torna alla schermata, «Togli tutto» azzera la zona.
+- Le domande arrivano anche dal widget «Avvia», da Siri e da «Ripeti sessione»
+  nello Storico: prima come stai, poi la seduta adatta; senza risposte non parte.
 - Con malattia la seduta di recupero è davvero di recupero: nel player porta
   l'obiettivo del recupero infortuni, non quello della mobilità.
 

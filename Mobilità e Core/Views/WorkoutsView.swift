@@ -1219,15 +1219,14 @@ struct WorkoutsView: View {
         try? modelContext.save()
     }
 
-    /// Apre il player sulla scheda di oggi, come dal tocco sul widget.
+    /// Apre il player sulla scheda di oggi, come dal tocco sul widget: prima
+    /// però chiede come stai, una volta al giorno.
     private func openToday() {
         program = WeeklyProgram.load()
 
         guard let workout = todayWorkout else { return }
 
-        startedWorkout = workout
-        startedDeload = isDeloadWeek
-        showPlayer = true
+        start(workout, deload: isDeloadWeek)
     }
 
     /// Apre lo strumento chiesto dalle azioni rapide dell'icona.
