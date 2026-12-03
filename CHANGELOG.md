@@ -4,6 +4,17 @@ Il workflow `.github/workflows/ipa.yml` prende da qui la sezione della build che
 pubblicando e la usa come note della release. Se la sezione di quella build non c'è,
 usa il messaggio dell'ultimo commit.
 
+## Build 52
+
+### Lo schema torna quello della build 48
+
+- I movimenti degli esercizi non stanno più nei dati salvati: la tabella scritta
+  a mano resta in `ExerciseMovements.json`, si legge una volta e resta in memoria
+  ([MovementLibrary.swift](Mobilità%20e%20Core/Data/MovementLibrary.swift)).
+- Così il database torna lo schema della build 48, quella che si apriva: un
+  archivio aperto con la 49 o la 50 si riallinea da solo, e se non ci riesce
+  l'app parte lo stesso con lo schema semplice o vuota in memoria.
+
 ## Build 51
 
 ### I comandi nella Live Activity

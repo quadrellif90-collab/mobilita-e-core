@@ -36,8 +36,6 @@ final class Exercise {
     var harderText: String = ""
     @Attribute(.externalStorage) var gifData: Data?
     @Attribute(.externalStorage) var videoData: Data?
-    /// I tipi di movimento dell'esercizio (trazione, spinta, rotazione…).
-    var movementRaws: [String] = []
 
     init(
         uid: String,
@@ -61,8 +59,7 @@ final class Exercise {
         mistakes: String = "",
         breathing: String = "",
         easierText: String = "",
-        harderText: String = "",
-        movements: [MovementType] = []
+        harderText: String = ""
     ) {
         self.uid = uid
         self.name = name
@@ -87,11 +84,12 @@ final class Exercise {
         self.breathing = breathing
         self.easierText = easierText
         self.harderText = harderText
-        self.movementRaws = movements.map(\.rawValue)
     }
 
+    /// I tipi di movimento (trazione, spinta, rotazione…) dalla tabella scritta
+    /// a mano: non stanno nei dati, così lo schema dell'archivio non cambia.
     var movements: Set<MovementType> {
-        Set(movementRaws.compactMap { MovementType(rawValue: $0) })
+        MovementLibrary.movements(for: uid)
     }
 
     var district: MuscleDistrict {

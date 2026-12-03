@@ -439,14 +439,10 @@ struct ExportTests {
 
 // MARK: - Movimenti e fisioterapista
 
-private func makeMovementExercise(
-    _ name: String,
-    district: MuscleDistrict,
-    movements: [MovementType]
-) -> Exercise {
+private func makeMovementExercise(_ uid: String, district: MuscleDistrict) -> Exercise {
     Exercise(
-        uid: name,
-        name: name,
+        uid: uid,
+        name: uid,
         district: district,
         category: .mobilita,
         goals: [.mobilita],
@@ -455,15 +451,14 @@ private func makeMovementExercise(
         mode: .durata,
         seconds: 30,
         reps: 10,
-        rest: 20,
-        movements: movements
+        rest: 20
     )
 }
 
 struct MovementTests {
     @Test func poolPrefersTheWantedMovement() {
-        let push = makeMovementExercise("Spinta", district: .spalle, movements: [.spinta])
-        let traction = makeMovementExercise("Trazione", district: .schiena, movements: [.trazione])
+        let push = makeMovementExercise("ton-squat", district: .spalle)
+        let traction = makeMovementExercise("ton-rematore-elastico", district: .schiena)
 
         let pool = ProgramGenerator.pool(
             for: .mobilita,
@@ -472,12 +467,12 @@ struct MovementTests {
             wanted: [.trazione]
         )
 
-        #expect(pool.first?.movements.contains(.trazione) == true)
+        #expect(pool.first?.uid == "ton-rematore-elastico")
     }
 
     @Test func poolSkipsOnlyAvoidedMovements() {
-        let onlyPush = makeMovementExercise("Spinta", district: .spalle, movements: [.spinta])
-        let mixed = makeMovementExercise("Misto", district: .schiena, movements: [.spinta, .stabilizzazione])
+        let onlyPush = makeMovementExercise("ton-squat", district: .spalle)
+        let mixed = makeMovementExercise("mob-anca-airplane", district: .anche)
 
         let pool = ProgramGenerator.pool(
             for: .mobilita,
@@ -487,7 +482,7 @@ struct MovementTests {
         )
 
         #expect(pool.count == 1)
-        #expect(pool.first?.uid == "Misto")
+        #expect(pool.first?.uid == "mob-anca-airplane")
     }
 }
 
