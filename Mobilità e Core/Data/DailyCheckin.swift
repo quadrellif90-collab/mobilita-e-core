@@ -210,7 +210,7 @@ struct DailyCheckin: Codable, Equatable {
             )
 
             if routine.isAvailable {
-                return .recovery(routine.workout())
+                return .recovery(routine.workout().withGoal(.recuperoInfortuni))
             }
         }
 
@@ -254,6 +254,22 @@ private extension Workout {
             subtitle: subtitle,
             focus: focus,
             goal: goal,
+            isPreset: false,
+            blocks: blocks,
+            sport: sport,
+            isCircuit: isCircuit,
+            rounds: rounds,
+            roundRestSeconds: roundRestSeconds
+        )
+    }
+
+    /// Una copia con un altro obiettivo: la seduta di recupero di oggi.
+    func withGoal(_ newGoal: TrainingGoal) -> Workout {
+        Workout(
+            title: title,
+            subtitle: subtitle,
+            focus: focus,
+            goal: newGoal,
             isPreset: false,
             blocks: blocks,
             sport: sport,
