@@ -4,6 +4,28 @@ Il workflow `.github/workflows/ipa.yml` prende da qui la sezione della build che
 pubblicando e la usa come note della release. Se la sezione di quella build non c'è,
 usa il messaggio dell'ultimo commit.
 
+## Build 56
+
+### Come stai oggi, prima di ogni seduta
+
+- Prima della prima seduta di ogni giorno l'app chiede come stai: come ti senti
+  da «scarico» a «alla grande», il fastidio da 0 a 10 con la zona, se è cambiato
+  qualcosa (meglio, peggio, un infortunio nuovo o una malattia), se serve una
+  revisione del fisioterapista e una nota. Le domande tornano il giorno dopo.
+- Le risposte cambiano la seduta di oggi: una giornata stanca, un fastidio da 4
+  in su o un peggioramento tolgono una serie a ogni esercizio; sopra 7, con una
+  giornata scarica o una malattia ne tolgono due.
+- Con malattia, fastidio da 8 o un infortunio grave la scheda diventa una seduta
+  di recupero: mobilità dolce e respiro, senza carico.
+- In Schede la card «Come stai oggi» mostra le risposte e cosa cambia, con
+  «Rispondi» oppure «Cambia come stai»; se serve una revisione del
+  fisioterapista c'è anche il collegamento alle sue indicazioni.
+- «Inizia» nella scheda di oggi, nella routine di oggi, nello scarico e nel
+  dettaglio della scheda chiede prima come stai; con le domande già risposte si
+  parte subito con l'adattamento del giorno.
+- Se le domande si chiudono senza rispondere, la seduta non parte: si riprende
+  dal pulsante, e le domande tornano.
+
 ## Build 55
 
 ### Il fisioterapista prima di generare

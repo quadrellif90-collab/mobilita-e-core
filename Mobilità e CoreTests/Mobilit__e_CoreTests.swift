@@ -549,6 +549,54 @@ struct ClinicalPlanTests {
     }
 }
 
+// MARK: - Come stai oggi
+
+struct DailyCheckinTests {
+    @Test func hardDayTakesASetOff() {
+        let checkin = DailyCheckin(feeling: 2, painLevel: 5)
+        let workout = makeWorkout(goal: .mobilita, district: .anche, sets: 3)
+
+        let session = checkin.session(for: workout, exercises: [])
+
+        #expect(!checkin.needsRest)
+        #expect(checkin.setReduction == 1)
+        #expect(session.workout.blocks.first?.sets == 2)
+        #expect(!session.isRecovery)
+    }
+
+    @Test func illnessAsksForRecovery() {
+        let checkin = DailyCheckin(feeling: 3, painLevel: 2, changeRaw: CheckinChange.malattia.rawValue)
+        let workout = makeWorkout(goal: .mobilita, district: .anche, sets: 3)
+        let exercises = [makeExercise("anca", district: .anche, category: .mobilita)]
+
+        let session = checkin.session(for: workout, exercises: exercises)
+
+        #expect(checkin.needsRest)
+        #expect(session.isRecovery)
+        #expect(session.workout.goal == .recuperoInfortuni)
+    }
+
+    @Test func fineDayKeepsTheWorkout() {
+        let checkin = DailyCheckin(feeling: 5, painLevel: 0)
+        let workout = makeWorkout(goal: .mobilita, district: .anche, sets: 3)
+
+        let session = checkin.session(for: workout, exercises: [])
+
+        #expect(checkin.setReduction == 0)
+        #expect(session.title == "La scheda intera")
+        #expect(session.workout.blocks.first?.sets == 3)
+    }
+
+    @Test func yesterdayIsNotToday() {
+        var checkin = DailyCheckin(feeling: 4)
+        checkin.day = Calendar.current.date(byAdding: .day, value: -1, to: Date()) ?? Date()
+        defer { DailyCheckin.clear() }
+        checkin.save()
+
+        #expect(DailyCheckin.load() == nil)
+    }
+}
+
 // MARK: - Traguardi
 
 struct AchievementTests {

@@ -16,7 +16,16 @@ struct WorkoutDetailView: View {
     @State private var activeSheet: ActiveSheet?
     @State private var exportURL: URL?
     @State private var startAdapted = true
+    @State private var showCheckin = false
+    @State private var checkinSaved = false
+    @State private var pendingStart: PendingStart?
     @AppStorage("ownedEquipmentMask") private var ownedEquipment = OwnedEquipment.allMask
+
+    /// Cosa stava per partire quando sono arrivate le domande di oggi.
+    private enum PendingStart {
+        case workout
+        case warmup(WarmupPlanner.Suggestion)
+    }
 
     private enum ActiveSheet: Identifiable {
         case block(BlockPlan)
@@ -121,6 +130,14 @@ struct WorkoutDetailView: View {
             case .export:
                 if let exportURL {
                     ShareSheet(items: [exportURL])
+                }
+            }
+        }
+        .sheet(isPresented: $showCheckin, onDismiss: checkinClosed) {
+            NavigationStack {
+                DailyCheckinView { _ in
+                    checkinSaved = true
+                    showCheckin = false
                 }
             }
         }
@@ -289,21 +306,59 @@ struct WorkoutDetailView: View {
     }
 
     private func startWarmup(_ suggestion: WarmupPlanner.Suggestion) {
-        let warmup = Workout(
-            title: workout.title,
-            subtitle: workout.subtitle,
-            focus: workout.focus,
-            goal: workout.goal,
-            isPreset: false,
-            blocks: suggestion.blocks + startWorkout().blocks,
-            sport: workout.sport,
-            isCircuit: workout.isCircuit,
-            rounds: workout.rounds,
-            roundRestSeconds: workout.roundRestSeconds
-        )
+        begin(.warmup(suggestion))
+    }
 
-        warmupWorkout = warmup
+    /// Prima di partire chiede come stai oggi: le domande tornano una volta al
+    /// giorno, prima della prima seduta.
+    private func begin(_ start: PendingStart) {
+        guard DailyCheckin.load() == nil else {
+            launch(start)
+            return
+        }
+
+        pendingStart = start
+        showCheckin = true
+    }
+
+    /// La seduta di oggi: intera, con meno serie o di recupero.
+    private func launch(_ start: PendingStart) {
+        let session = DailyCheckin.load()?.session(for: startWorkout(), exercises: exercises)
+            ?? .full(startWorkout())
+
+        switch start {
+        case .workout:
+            warmupWorkout = session.workout
+        case .warmup(let suggestion):
+            warmupWorkout = Workout(
+                title: workout.title,
+                subtitle: workout.subtitle,
+                focus: workout.focus,
+                goal: workout.goal,
+                isPreset: false,
+                blocks: suggestion.blocks + session.workout.blocks,
+                sport: workout.sport,
+                isCircuit: workout.isCircuit,
+                rounds: workout.rounds,
+                roundRestSeconds: workout.roundRestSeconds
+            )
+        }
+
         showPlayer = true
+    }
+
+    /// Il questionario si è chiuso: si parte con la seduta adatta a oggi.
+    private func checkinClosed() {
+        guard checkinSaved else {
+            pendingStart = nil
+            return
+        }
+
+        checkinSaved = false
+
+        guard let start = pendingStart else { return }
+        pendingStart = nil
+        launch(start)
     }
 
     private var startBar: some View {
@@ -329,8 +384,7 @@ struct WorkoutDetailView: View {
             }
 
             Button {
-                warmupWorkout = startWorkout()
-                showPlayer = true
+                begin(.workout)
             } label: {
                 Label("Inizia allenamento", systemImage: "play.fill")
                     .font(.headline)

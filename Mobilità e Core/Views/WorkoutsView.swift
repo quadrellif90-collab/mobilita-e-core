@@ -33,6 +33,11 @@ struct WorkoutsView: View {
     @State private var checkpoint: SessionCheckpoint?
     @State private var resumedCheckpoint: SessionCheckpoint?
     @State private var monthlyPlan: MonthlyPlan?
+    @State private var dailyCheckin: DailyCheckin?
+    @State private var showCheckin = false
+    @State private var checkinSaved = false
+    @State private var pendingWorkout: Workout?
+    @State private var pendingDeload = false
 
     private let updates = UpdateStore.shared
 
@@ -207,6 +212,7 @@ struct WorkoutsView: View {
                     deloadCard
                     recoveryCard
                     header
+                    checkinCard
                     todayCard
                     routineCard
                     weekOverviewCard
@@ -265,6 +271,7 @@ struct WorkoutsView: View {
                 program = WeeklyProgram.load()
                 checkpoint = SessionCheckpointStore.load()
                 monthlyPlan = MonthlyPlan.load()
+                dailyCheckin = DailyCheckin.load()
                 TodayWidgetStore.update(workouts: workouts, program: program, sessions: sessions)
                 let advice = ReadinessPlanner.advice(sessions: sessions, health: HealthStore.shared.metrics)
                 TodayWidgetStore.updateReadiness(score: advice.score, title: advice.title)
@@ -365,6 +372,14 @@ struct WorkoutsView: View {
 
                 let advice = ReadinessPlanner.advice(sessions: sessions, health: HealthStore.shared.metrics)
                 TodayWidgetStore.updateReadiness(score: advice.score, title: advice.title)
+            }
+            .sheet(isPresented: $showCheckin, onDismiss: checkinClosed) {
+                NavigationStack {
+                    DailyCheckinView { _ in
+                        checkinSaved = true
+                        showCheckin = false
+                    }
+                }
             }
             .fileImporter(
                 isPresented: $showImporter,
@@ -474,9 +489,7 @@ struct WorkoutsView: View {
 
                 HStack(spacing: 10) {
                     Button {
-                        startedWorkout = workout
-                        startedDeload = true
-                        showPlayer = true
+                        start(workout, deload: true)
                     } label: {
                         Label("Inizia leggero", systemImage: "play.fill")
                             .font(.subheadline.weight(.semibold))
@@ -573,6 +586,136 @@ struct WorkoutsView: View {
         }
     }
 
+    /// Le domande di oggi: come stai, se è cambiato qualcosa, se serve il
+    /// fisioterapista. Le risposte alleggeriscono la scheda o la cambiano in
+    /// una seduta di recupero.
+    @ViewBuilder
+    private var checkinCard: some View {
+        if todayWorkout != nil || !routine.exercises.isEmpty {
+            VStack(alignment: .leading, spacing: 12) {
+                HStack(spacing: 12) {
+                    IconBadge(symbol: "heart.text.square", tint: checkinTint, size: 42)
+
+                    VStack(alignment: .leading, spacing: 2) {
+                        Text("COME STAI OGGI")
+                            .font(.caption.weight(.bold))
+                            .kerning(1.1)
+                            .foregroundStyle(checkinTint)
+                        Text(dailyCheckin?.summary ?? "Prima di allenarti, dimmi come stai")
+                            .font(.subheadline.weight(.semibold))
+                            .fixedSize(horizontal: false, vertical: true)
+                    }
+
+                    Spacer(minLength: 0)
+                }
+
+                Text(checkinDetail)
+                    .font(.subheadline)
+                    .foregroundStyle(.secondary)
+                    .fixedSize(horizontal: false, vertical: true)
+
+                if let dailyCheckin, dailyCheckin.needsPhysio {
+                    NavigationLink {
+                        ClinicalPlanView()
+                    } label: {
+                        Label("Aggiorna le indicazioni del fisioterapista", systemImage: "cross.case")
+                            .font(.subheadline.weight(.semibold))
+                            .frame(maxWidth: .infinity)
+                    }
+                    .buttonStyle(.bordered)
+                    .controlSize(.large)
+                    .buttonBorderShape(.capsule)
+                    .tint(Palette.rose)
+                }
+
+                if dailyCheckin == nil {
+                    Button {
+                        pendingWorkout = nil
+                        showCheckin = true
+                    } label: {
+                        Label("Rispondi", systemImage: "checklist")
+                            .font(.subheadline.weight(.semibold))
+                            .frame(maxWidth: .infinity)
+                    }
+                    .buttonStyle(.borderedProminent)
+                    .controlSize(.large)
+                    .buttonBorderShape(.capsule)
+                    .tint(Palette.accent)
+                } else {
+                    Button {
+                        pendingWorkout = nil
+                        showCheckin = true
+                    } label: {
+                        Label("Cambia come stai", systemImage: "arrow.triangle.2.circlepath")
+                            .font(.subheadline.weight(.semibold))
+                            .frame(maxWidth: .infinity)
+                    }
+                    .buttonStyle(.bordered)
+                    .controlSize(.large)
+                    .buttonBorderShape(.capsule)
+                    .tint(Palette.accent)
+                }
+            }
+            .padding(18)
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .background(Palette.card, in: RoundedRectangle(cornerRadius: 22, style: .continuous))
+        }
+    }
+
+    /// Cosa cambia nella seduta di oggi, in una riga.
+    private var checkinDetail: String {
+        guard let dailyCheckin else {
+            return "Come stai, se è cambiato qualcosa, se serve il fisioterapista: la scheda di oggi si alleggerisce o diventa una seduta di recupero."
+        }
+
+        return dailyCheckin.adaptationText + " Le domande tornano domani."
+    }
+
+    private var checkinTint: Color {
+        guard let dailyCheckin else { return Palette.accent }
+        if dailyCheckin.needsPhysio { return Palette.rose }
+        return dailyCheckin.needsRest ? Palette.orange : Palette.accent
+    }
+
+    /// Apre la seduta del giorno, chiedendo prima come stai: le domande
+    /// tornano una volta al giorno, prima della prima seduta.
+    private func start(_ workout: Workout, deload: Bool = false) {
+        pendingWorkout = workout
+        pendingDeload = deload
+
+        guard DailyCheckin.load() == nil else {
+            openPending()
+            return
+        }
+
+        showCheckin = true
+    }
+
+    /// Il questionario si è chiuso: si parte con la scheda adatta a oggi.
+    private func checkinClosed() {
+        dailyCheckin = DailyCheckin.load()
+
+        guard checkinSaved else {
+            pendingWorkout = nil
+            return
+        }
+
+        checkinSaved = false
+        openPending()
+    }
+
+    /// La seduta da passare al player, con le serie che oggi convengono.
+    private func openPending() {
+        guard let workout = pendingWorkout else { return }
+
+        let session = DailyCheckin.load()?.session(for: workout, exercises: exercises) ?? .full(workout)
+
+        startedWorkout = session.workout
+        startedDeload = session.isRecovery ? false : pendingDeload
+        pendingWorkout = nil
+        showPlayer = true
+    }
+
     @ViewBuilder
     private var todayCard: some View {
         if let workout = todayWorkout {
@@ -609,9 +752,7 @@ struct WorkoutsView: View {
                 }
 
                 Button {
-                    startedWorkout = workout
-                    startedDeload = false
-                    showPlayer = true
+                    start(workout)
                 } label: {
                     Label("Inizia", systemImage: "play.fill")
                         .font(.headline)
@@ -694,9 +835,7 @@ struct WorkoutsView: View {
 
                 HStack(spacing: 10) {
                     Button {
-                        startedWorkout = routine.workout()
-                        startedDeload = false
-                        showPlayer = true
+                        start(routine.workout())
                     } label: {
                         Label("Inizia", systemImage: "play.fill")
                             .font(.subheadline.weight(.semibold))
