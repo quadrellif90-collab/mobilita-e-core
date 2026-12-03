@@ -128,6 +128,7 @@ Vuoi compilarlo da te? Apri `Mobilità e Core.xcodeproj` in Xcode, scegli un sim
 - Promemoria settimanali e dei giorni di allenamento come notifiche locali (giorni e orario).
 - Interfaccia in italiano, nessun account, nessuna dipendenza esterna.
 - Accessibilità: i numeri dei record seguono la dimensione del testo di sistema e i grafici dei giorni (settimana e dodici mesi) hanno una descrizione per VoiceOver.
+- Indicazioni del fisioterapista: nel Profilo la zona che fa male, il fastidio, i movimenti da fare e quelli da evitare (trazione, spinta, allungamento, rotazione, stabilizzazione, respiro); guidano generatore, piano di quattro settimane, routine e prossima seduta, e in Libreria c'è il filtro per movimento.
 
 ---
 
@@ -257,6 +258,7 @@ Per installare su un dispositivo reale serve abilitare iCloud per l'App ID:
 - CSV: da Statistiche → «Esporta CSV» deve comparire il foglio di condivisione con un file `.csv` che inizia con `Data;Scheda;…`.
 - Traguardi: in «Il tuo anno» (da Statistiche) la card deve mostrare i dieci obiettivi e sbloccare «La prima volta» dopo la prima sessione.
 - Peso: con il peso registrato in Salute, apri Profilo e usa «Usa il peso di Salute»: il campo Peso deve aggiornarsi.
+- Fisioterapista: nel Profilo metti «Ginocchia», «trazione da fare» e «spinta da evitare», poi genera la settimana: gli esercizi di sola spinta devono restare fuori e quelli di trazione devono venire per primi; in Libreria il filtro «Trazione» deve dare i rematori.
 - Profilo: metti «Ginocchia» fra i distretti da proteggere e genera la settimana: gli esercizi su quel distretto non devono comparire (tranne la mobilità), e i giorni devono partire dai valori del profilo.
 - Avvia una scheda: countdown, serie, recuperi, pausa, salto, riepilogo e voce nello Storico.
 - Cerca la dimostrazione online di un esercizio e salvala: deve comparire nel player.

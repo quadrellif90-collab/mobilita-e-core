@@ -33,6 +33,7 @@ struct ExerciseDetailView: View {
                 youtubeSection
                 videoSection
                 parameters
+                movementsCard
                 progressCard
                 nextTimeCard
                 instructions
@@ -559,6 +560,40 @@ struct ExerciseDetailView: View {
         .padding(18)
         .frame(maxWidth: .infinity, alignment: .leading)
         .background(Palette.card, in: RoundedRectangle(cornerRadius: 20, style: .continuous))
+    }
+
+    // MARK: - Movimento
+
+    @ViewBuilder
+    private var movementsCard: some View {
+        if !exercise.movements.isEmpty {
+            VStack(alignment: .leading, spacing: 10) {
+                HStack(spacing: 8) {
+                    Image(systemName: "arrow.triangle.2.circlepath")
+                        .font(.caption.weight(.bold))
+                        .foregroundStyle(Palette.teal)
+
+                    Text("Movimento")
+                        .font(.headline)
+
+                    Spacer(minLength: 0)
+                }
+
+                FlowLayout(spacing: 6) {
+                    ForEach(MovementType.allCases.filter { exercise.movements.contains($0) }) { type in
+                        TagChip(text: type.title, tint: type.tint)
+                    }
+                }
+
+                Text("Un fisioterapista può indicare questi movimenti da fare o da evitare nel Profilo.")
+                    .font(.caption2)
+                    .foregroundStyle(.tertiary)
+                    .fixedSize(horizontal: false, vertical: true)
+            }
+            .padding(18)
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .background(Palette.card, in: RoundedRectangle(cornerRadius: 20, style: .continuous))
+        }
     }
 
     // MARK: - La prossima volta

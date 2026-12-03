@@ -103,6 +103,18 @@ struct Profile: Codable, Equatable {
         return limitationsSet.contains(exercise.district)
     }
 
+    /// I distretti da proteggere: i tuoi limiti e quello indicato dal
+    /// fisioterapista, che conta come una zona da non caricare.
+    var protectedDistricts: Set<MuscleDistrict> {
+        var districts = limitationsSet
+
+        if let district = ClinicalPlan.load()?.district {
+            districts.insert(district)
+        }
+
+        return districts
+    }
+
     /// La durata del profilo, portata alle scelte del generatore.
     static func clampedMinutes(_ minutes: Int) -> Int {
         let options = ProgramGenerator.minuteOptions

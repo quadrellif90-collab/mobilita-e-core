@@ -20,6 +20,7 @@ struct ProfileView: View {
     var body: some View {
         Form {
             personalSection
+            clinicalSection
             trainingSection
             limitationsSection
             healthSection
@@ -60,6 +61,25 @@ struct ProfileView: View {
     }
 
     // MARK: - Allenamento
+
+    /// Le indicazioni del fisioterapista, collegate al generatore.
+    private var clinicalSection: some View {
+        Section {
+            NavigationLink {
+                ClinicalPlanView()
+            } label: {
+                row("Indicazioni del fisioterapista", clinicalSummary)
+            }
+        } header: {
+            Text("Terapia")
+        } footer: {
+            Text("Zona, fastidio e movimenti indicati dal fisioterapista: il generatore evita la zona, mette avanti i movimenti da fare e salta gli esercizi che fanno solo quelli da evitare.")
+        }
+    }
+
+    private var clinicalSummary: String {
+        ClinicalPlan.load()?.summary ?? "Nessuna indicazione"
+    }
 
     private var trainingSection: some View {
         Section {
@@ -272,7 +292,7 @@ struct ProfileView: View {
             if let recovery = RecoveryAdvisor.advice(
                 sessions: sessions,
                 workouts: workouts,
-                avoiding: profile.limitationsSet
+                avoiding: profile.protectedDistricts
             ) {
                 NavigationLink {
                     WorkoutDetailView(workout: recovery.workout)

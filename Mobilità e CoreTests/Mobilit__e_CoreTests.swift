@@ -437,6 +437,94 @@ struct ExportTests {
     }
 }
 
+// MARK: - Movimenti e fisioterapista
+
+private func makeMovementExercise(
+    _ name: String,
+    district: MuscleDistrict,
+    movements: [MovementType]
+) -> Exercise {
+    Exercise(
+        uid: name,
+        name: name,
+        district: district,
+        category: .mobilita,
+        goals: [.mobilita],
+        instructions: "",
+        symbol: "figure.flexibility",
+        mode: .durata,
+        seconds: 30,
+        reps: 10,
+        rest: 20,
+        movements: movements
+    )
+}
+
+struct MovementTests {
+    @Test func poolPrefersTheWantedMovement() {
+        let push = makeMovementExercise("Spinta", district: .spalle, movements: [.spinta])
+        let traction = makeMovementExercise("Trazione", district: .schiena, movements: [.trazione])
+
+        let pool = ProgramGenerator.pool(
+            for: .mobilita,
+            exercises: [push, traction],
+            ownedMask: OwnedEquipment.allMask,
+            wanted: [.trazione]
+        )
+
+        #expect(pool.first?.movements.contains(.trazione) == true)
+    }
+
+    @Test func poolSkipsOnlyAvoidedMovements() {
+        let onlyPush = makeMovementExercise("Spinta", district: .spalle, movements: [.spinta])
+        let mixed = makeMovementExercise("Misto", district: .schiena, movements: [.spinta, .stabilizzazione])
+
+        let pool = ProgramGenerator.pool(
+            for: .mobilita,
+            exercises: [onlyPush, mixed],
+            ownedMask: OwnedEquipment.allMask,
+            avoidedMovements: [.spinta]
+        )
+
+        #expect(pool.count == 1)
+        #expect(pool.first?.uid == "Misto")
+    }
+}
+
+struct ClinicalPlanTests {
+    @Test func summarySaysWhatTheDoctorAsked() {
+        let plan = ClinicalPlan(
+            districtRaw: "ginocchia",
+            painLevel: 6,
+            doRaws: ["trazione"],
+            avoidRaws: ["spinta"],
+            note: "Tre volte al giorno"
+        )
+
+        #expect(plan.isActive)
+        #expect(plan.protectedDistricts == [.ginocchia])
+        #expect(plan.wanted == [.trazione])
+        #expect(plan.summary.contains("Ginocchia"))
+        #expect(plan.summary.contains("fastidio 6"))
+    }
+
+    @Test func profileProtectsTheClinicalDistrict() {
+        ClinicalPlan(districtRaw: "ginocchia", painLevel: 0).save()
+        defer { ClinicalPlan.clear() }
+
+        var profile = Profile.standard
+        profile.limitations = []
+
+        #expect(profile.protectedDistricts == [.ginocchia])
+    }
+
+    @Test func emptyPlanIsNotSaved() {
+        ClinicalPlan().save()
+
+        #expect(ClinicalPlan.load() == nil)
+    }
+}
+
 // MARK: - Traguardi
 
 struct AchievementTests {

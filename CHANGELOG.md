@@ -4,6 +4,22 @@ Il workflow `.github/workflows/ipa.yml` prende da qui la sezione della build che
 pubblicando e la usa come note della release. Se la sezione di quella build non c'è,
 usa il messaggio dell'ultimo commit.
 
+## Build 49
+
+### Le indicazioni del fisioterapista
+
+- Nel Profilo c'è **«Indicazioni del fisioterapista»**: la zona che fa male,
+  il fastidio da 0 a 10, i **movimenti da fare** e quelli **da evitare**
+  (trazione, spinta, allungamento, rotazione, stabilizzazione, respiro) e una
+  nota, con il riepilogo di cosa ha chiesto.
+- La zona indicata conta come distretto da proteggere: il generatore della
+  settimana, il piano di quattro settimane e la routine di oggi la evitano, e la
+  prossima seduta consigliata non la carica.
+- I movimenti da fare mettono avanti gli esercizi che li contengono; quelli da
+  evitare tolgono gli esercizi che fanno solo quelli. Ogni esercizio ha i suoi
+  movimenti (scritti a mano, anche per una libreria già installata), il dettaglio
+  li mostra e in Libreria c'è il filtro per movimento.
+
 ## Build 48
 
 ### L'app si apre di nuovo

@@ -13,6 +13,7 @@ struct LibraryView: View {
     @State private var search = ""
     @State private var category: ExerciseCategory?
     @State private var district: MuscleDistrict?
+    @State private var movement: MovementType?
     @State private var onlyFavorites = false
     @State private var onlyOwned = false
     @AppStorage("ownedEquipmentMask") private var ownedEquipment = OwnedEquipment.allMask
@@ -45,12 +46,13 @@ struct LibraryView: View {
         exercises.filter { exercise in
             let matchesCategory = category == nil || exercise.category == category
             let matchesDistrict = district == nil || exercise.district == district
+            let matchesMovement = movement.map { exercise.movements.contains($0) } ?? true
             let matchesEquipment = !onlyOwned
                 || OwnedEquipment.owns(exercise.equipment, mask: ownedEquipment)
             let matchesSearch = query.isEmpty
                 || exercise.name.localizedStandardContains(query)
                 || exercise.instructions.localizedStandardContains(query)
-            return matchesCategory && matchesDistrict && matchesEquipment && matchesSearch
+            return matchesCategory && matchesDistrict && matchesMovement && matchesEquipment && matchesSearch
         }
     }
 
@@ -163,10 +165,11 @@ struct LibraryView: View {
 
                     ScrollView(.horizontal, showsIndicators: false) {
                         HStack(spacing: 8) {
-                            FilterChip(text: "Tutte", isSelected: category == nil && !onlyFavorites && !onlyOwned) {
+                            FilterChip(text: "Tutte", isSelected: category == nil && !onlyFavorites && !onlyOwned && movement == nil) {
                                 category = nil
                                 onlyFavorites = false
                                 onlyOwned = false
+                                movement = nil
                             }
                             FilterChip(text: "Preferiti", isSelected: onlyFavorites, tint: Palette.amber) {
                                 onlyFavorites.toggle()
@@ -185,6 +188,22 @@ struct LibraryView: View {
                     .padding(.horizontal, -20)
 
                     districtFilter
+
+                    ScrollView(.horizontal, showsIndicators: false) {
+                        HStack(spacing: 8) {
+                            ForEach(MovementType.allCases) { type in
+                                FilterChip(
+                                    text: type.title,
+                                    isSelected: movement == type,
+                                    tint: type.tint
+                                ) {
+                                    movement = movement == type ? nil : type
+                                }
+                            }
+                        }
+                        .padding(.horizontal, 20)
+                    }
+                    .padding(.horizontal, -20)
 
                     if !favoriteGroup.isEmpty {
                         favoritesSection

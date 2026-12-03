@@ -325,3 +325,56 @@ enum Sport: String, Codable, CaseIterable, Identifiable, Hashable {
         }
     }
 }
+
+
+
+/// Il tipo di movimento: quello che il fisioterapista chiede o vieta.
+enum MovementType: String, Codable, CaseIterable, Identifiable, Hashable {
+    case trazione, spinta, allungamento, rotazione, stabilizzazione, respiro
+
+    var id: String { rawValue }
+
+    var title: String {
+        switch self {
+        case .trazione: return "Trazione"
+        case .spinta: return "Spinta"
+        case .allungamento: return "Allungamento"
+        case .rotazione: return "Rotazione"
+        case .stabilizzazione: return "Stabilizzazione"
+        case .respiro: return "Respiro"
+        }
+    }
+
+    var detail: String {
+        switch self {
+        case .trazione: return "Tirare verso di sé: rematori, trazioni, aperture al muro."
+        case .spinta: return "Spingere via da sé: piegamenti, squat, affondi."
+        case .allungamento: return "Allungare il muscolo: stretching e mobilità lenta."
+        case .rotazione: return "Ruotare: cerchi, rotazioni toraciche e del bacino."
+        case .stabilizzazione: return "Tenere l'assetto: plank, equilibrio e controllo."
+        case .respiro: return "Respirare: respirazione diaframmatica e box."
+        }
+    }
+
+    var symbol: String {
+        switch self {
+        case .trazione: return "arrow.down.to.line"
+        case .spinta: return "arrow.up.to.line"
+        case .allungamento: return "arrow.left.and.right"
+        case .rotazione: return "arrow.triangle.2.circlepath"
+        case .stabilizzazione: return "figure.core.training"
+        case .respiro: return "wind"
+        }
+    }
+
+    var tint: Color {
+        switch self {
+        case .trazione: return Palette.blue
+        case .spinta: return Palette.orange
+        case .allungamento: return Palette.purple
+        case .rotazione: return Palette.teal
+        case .stabilizzazione: return Palette.indigo
+        case .respiro: return Palette.green
+        }
+    }
+}

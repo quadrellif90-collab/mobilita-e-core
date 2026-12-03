@@ -31,7 +31,9 @@ enum ProgramPlanner {
         exercises: [Exercise],
         ownedMask: Int,
         level: ExperienceLevel,
-        avoiding: Set<MuscleDistrict> = []
+        avoiding: Set<MuscleDistrict> = [],
+        wanted: Set<MovementType> = [],
+        avoidedMovements: Set<MovementType> = []
     ) -> [PlanWeek] {
         var weeks: [PlanWeek] = []
 
@@ -49,7 +51,9 @@ enum ProgramPlanner {
                 week: week,
                 extraSets: week == 1 || deload ? 0 : 1,
                 extraWork: deload ? -2 : (week == 3 ? 1 : 0),
-                setsOverride: deload ? 1 : nil
+                setsOverride: deload ? 1 : nil,
+                wanted: wanted,
+                avoidedMovements: avoidedMovements
             )
 
             weeks.append(PlanWeek(index: week, days: generated, isDeload: deload))

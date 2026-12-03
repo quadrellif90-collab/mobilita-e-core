@@ -107,7 +107,7 @@ enum TodayRoutinePlanner {
         for district in weak where !priority.contains(district) {
             priority.append(district)
         }
-        for district in profile.limitations where !priority.contains(district) {
+        for district in profile.protectedDistricts where !priority.contains(district) {
             priority.append(district)
         }
 

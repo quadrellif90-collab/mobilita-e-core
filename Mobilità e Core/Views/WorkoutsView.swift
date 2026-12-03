@@ -160,7 +160,7 @@ struct WorkoutsView: View {
         RecoveryAdvisor.advice(
             sessions: sessions,
             workouts: workouts,
-            avoiding: Profile.load().limitationsSet
+            avoiding: Profile.load().protectedDistricts
         )
     }
 

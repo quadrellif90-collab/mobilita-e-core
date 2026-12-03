@@ -30,9 +30,18 @@ enum ProgramGenerator {
         week: Int = 0,
         extraSets: Int = 0,
         extraWork: Int = 0,
-        setsOverride: Int? = nil
+        setsOverride: Int? = nil,
+        wanted: Set<MovementType> = [],
+        avoidedMovements: Set<MovementType> = []
     ) -> [GeneratedDay] {
-        let pool = pool(for: goal, exercises: exercises, ownedMask: ownedMask, avoiding: avoiding)
+        let pool = pool(
+            for: goal,
+            exercises: exercises,
+            ownedMask: ownedMask,
+            avoiding: avoiding,
+            wanted: wanted,
+            avoidedMovements: avoidedMovements
+        )
         guard !pool.isEmpty else { return [] }
 
         let count = max(1, min(5, days))
@@ -91,7 +100,9 @@ enum ProgramGenerator {
         for goal: TrainingGoal,
         exercises: [Exercise],
         ownedMask: Int,
-        avoiding: Set<MuscleDistrict> = []
+        avoiding: Set<MuscleDistrict> = [],
+        wanted: Set<MovementType> = [],
+        avoidedMovements: Set<MovementType> = []
     ) -> [Exercise] {
         let categories = categories(for: goal)
 
@@ -110,8 +121,29 @@ enum ProgramGenerator {
             pool = combined.isEmpty ? matching : combined
         }
 
-        return pool.sorted { first, second in
-            first.name.localizedCaseInsensitiveCompare(second.name) == .orderedAscending
+        // I movimenti da evitare tolgono gli esercizi che fanno solo quelli;
+        // i movimenti da fare mettono avanti gli esercizi che li contengono.
+        let filtered: [Exercise]
+        if avoidedMovements.isEmpty {
+            filtered = pool
+        } else {
+            let allowed = pool.filter { exercise in
+                exercise.movements.isEmpty || !exercise.movements.isSubset(of: avoidedMovements)
+            }
+            filtered = allowed.isEmpty ? pool : allowed
+        }
+
+        return filtered.sorted { first, second in
+            if !wanted.isEmpty {
+                let firstMatch = !first.movements.isDisjoint(with: wanted)
+                let secondMatch = !second.movements.isDisjoint(with: wanted)
+
+                if firstMatch != secondMatch {
+                    return firstMatch
+                }
+            }
+
+            return first.name.localizedCaseInsensitiveCompare(second.name) == .orderedAscending
         }
     }
 

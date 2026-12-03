@@ -406,6 +406,7 @@ struct ProgramGeneratorView: View {
 
     private func generate() {
         let stored = profile
+        let clinical = ClinicalPlan.load()
 
         if mode == .month {
             let weeks = ProgramPlanner.plan(
@@ -415,7 +416,9 @@ struct ProgramGeneratorView: View {
                 exercises: exercises,
                 ownedMask: ownedMask,
                 level: stored.level,
-                avoiding: stored.limitationsSet
+                avoiding: stored.protectedDistricts,
+                wanted: clinical?.wanted ?? [],
+                avoidedMovements: clinical?.avoided ?? []
             )
 
             withAnimation(.snappy) {
@@ -434,7 +437,9 @@ struct ProgramGeneratorView: View {
             exercises: exercises,
             ownedMask: ownedMask,
             level: stored.level,
-            avoiding: stored.limitationsSet
+            avoiding: stored.protectedDistricts,
+            wanted: clinical?.wanted ?? [],
+            avoidedMovements: clinical?.avoided ?? []
         )
 
         withAnimation(.snappy) {

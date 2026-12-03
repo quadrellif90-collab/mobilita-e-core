@@ -23,6 +23,7 @@ enum LibraryImporter {
         seedPresetsIfNeeded(context: context)
         seedSportPackagesIfNeeded(context: context)
         TechniqueImporter.apply(context: context)
+        MovementImporter.apply(context: context)
 
         let exercises = (try? context.fetchCount(FetchDescriptor<Exercise>())) ?? 0
         let workouts = (try? context.fetchCount(FetchDescriptor<Workout>())) ?? 0
@@ -52,6 +53,7 @@ enum LibraryImporter {
         let reps: Int
         let rest: Int
         let instructions: String
+        let movements: [String]?
     }
 
     static func libraryExercises() -> [Exercise] {
@@ -76,7 +78,8 @@ enum LibraryImporter {
                 mode: ExerciseMode(rawValue: item.mode) ?? .durata,
                 seconds: item.seconds,
                 reps: item.reps,
-                rest: item.rest
+                rest: item.rest,
+                movements: (item.movements ?? []).compactMap { MovementType(rawValue: $0) }
             )
         }
     }
