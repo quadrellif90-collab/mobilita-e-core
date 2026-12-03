@@ -8,6 +8,12 @@ Cosa è cambiato in ogni versione è in [`CHANGELOG.md`](../CHANGELOG.md); il re
 
 Ci sono due strade.
 
+## Se l'app non si apre
+
+1. Reinstalla l'IPA sopra la versione che hai: i dati restano.
+2. Se ancora non si apre, l'app mette da parte l'archivio che non si apre e ne crea uno nuovo: apri **Impostazioni → Archivio**, tocca **«Ripristina l'archivio messo da parte»** e riapri l'app.
+3. Se nemmeno così parte, l'app parte vuota: il file messo da parte resta sul telefono, e il problema si segnala senza dati personali.
+
 ## A. Link di installazione Milq (consigliata)
 
 1. Registra il tuo iPhone su [account.milq.ai](https://account.milq.ai?view=publishing).

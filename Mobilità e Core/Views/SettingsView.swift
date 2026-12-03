@@ -32,6 +32,7 @@ struct SettingsView: View {
     @State private var showBackup = false
     @State private var showIntro = false
     @State private var showDeleteAll = false
+    @State private var asideNote: String?
 
     private let updates = UpdateStore.shared
 
@@ -434,6 +435,36 @@ struct SettingsView: View {
                     Text("Libreria, esercizi personali, schede e storico si sincronizzano con il tuo database privato di iCloud.")
                         .font(.footnote)
                         .foregroundStyle(.secondary)
+                }
+
+                Section {
+                    if let asideNote {
+                        Text(asideNote)
+                            .font(.footnote)
+                            .foregroundStyle(.secondary)
+                            .fixedSize(horizontal: false, vertical: true)
+                    }
+
+                    if CloudSync.hasAsideStore() {
+                        Button {
+                            asideNote = CloudSync.restoreAside().map { name in
+                                "Ho rimesso «\(name)» al suo posto: chiudi e riapri l'app per rivedere i dati."
+                            } ?? "Non riesco a rimettere l'archivio al suo posto."
+                        } label: {
+                            Label("Ripristina l'archivio messo da parte", systemImage: "arrow.uturn.backward")
+                        }
+
+                        Text("Quando l'archivio non si apre, l'app lo mette da parte e ne crea uno nuovo: qui lo rimetti al suo posto, e vale al prossimo avvio.")
+                            .font(.footnote)
+                            .foregroundStyle(.secondary)
+                            .fixedSize(horizontal: false, vertical: true)
+                    } else {
+                        Text("Non c'è un archivio messo da parte.")
+                            .font(.footnote)
+                            .foregroundStyle(.secondary)
+                    }
+                } header: {
+                    Text("Archivio")
                 }
 
                 Section("Libreria") {

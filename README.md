@@ -209,6 +209,7 @@ Si importa da **Schede → + → Importa scheda**. Gli esercizi non più present
 - In Apple Salute le sessioni si scrivono come allenamento e il respiro guidato come minuti di consapevolezza, solo se dai il permesso; l'app legge battito a riposo, variabilità, sonno, allenamenti e peso, e nient'altro.
 - Il profilo (età, altezza, peso e infortuni) sta nelle preferenze del telefono e non passa da nessun server: generatore e consigli lo leggono senza uscire dal dispositivo.
 - Sul simulatore il database resta locale: iCloud lì non c'è, e l'app non lo chiede (chiederlo la faceva fermare prima di partire).
+- Se l'archivio non si apre, l'app lo mette da parte con la data nel nome e ne crea uno nuovo, e in Impostazioni → Archivio «Ripristina l'archivio messo da parte» lo rimette al suo posto (vedi [Installazione](Docs/Installazione.md)).
 - Le dimostrazioni online sono un catalogo pubblico di wger.de (CC BY-SA 4): l'immagine e il video arrivano da internet e la cache del catalogo resta sul telefono, fuori dal backup.
 - Nessun account, nessun tracciamento, nessuna pubblicità. Le GIF restano nell'archivio dell'app e viaggiano con la sincronizzazione.
 - Le notifiche sono locali: nessun server, si spengono dall'interruttore o dalle impostazioni di iOS.

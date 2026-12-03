@@ -4,6 +4,18 @@ Il workflow `.github/workflows/ipa.yml` prende da qui la sezione della build che
 pubblicando e la usa come note della release. Se la sezione di quella build non c'è,
 usa il messaggio dell'ultimo commit.
 
+## Build 53
+
+### L'archivio che non si apre non ferma l'app
+
+- Se l'archivio non si apre in nessun modo, l'app lo mette da parte con la data
+  nel nome e ne crea uno nuovo: l'app parte lo stesso, e i dati vecchi restano
+  accanto al nuovo invece di andare persi.
+- In Impostazioni → Archivio c'è **«Ripristina l'archivio messo da parte»**: lo
+  rimette al suo posto e lo dice; vale al prossimo avvio dell'app.
+- Se nemmeno un archivio nuovo si apre, l'app parte vuota e lo scrive, senza
+  chiudersi.
+
 ## Build 52
 
 ### Lo schema torna quello della build 48
