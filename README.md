@@ -48,7 +48,7 @@ Vuoi compilarlo da te? Apri `Mobilità e Core.xcodeproj` in Xcode, scegli un sim
 | --- | --- |
 | **Primo avvio** | Cinque passi con obiettivo, esperienza, giorni e minuti, attrezzi, distretti da proteggere e Apple Salute; compone la prima settimana |
 | **Schede** | Schede predefinite e personali, pacchetti per sport, preferite, ricerca, settimana di scarico, programma settimanale, genera la settimana o il piano di quattro, routine di oggi, avviso di recupero |
-| **Dettaglio scheda** | Blocchi con fasi, serie, recuperi, attrezzi e carichi, riscaldamento prima, duplica, esporta, avvia |
+| **Dettaglio scheda** | Blocchi con fasi, serie, recuperi, attrezzi e carichi, riscaldamento prima, duplica, esporta, avvia; se la scheda lavora la zona indicata dal fisioterapista parte già adattata |
 | **Profilo** | Età, altezza e peso, esperienza, giorni e minuti, obiettivo e distretti da proteggere; da qui arrivano generatore e consigli |
 | **Libreria** | 114 esercizi con distretto, categoria, obiettivi e istruzioni, filtri, preferiti, «I miei attrezzi», esercizi tuoi, GIF, video |
 | **Dettaglio esercizio** | Tecnica, errori comuni, respiro, più facile e più difficile, dimostrazione online, progressi, la prossima volta, confronto |
@@ -69,7 +69,7 @@ Vuoi compilarlo da te? Apri `Mobilità e Core.xcodeproj` in Xcode, scegli un sim
 - Respiro guidato: schemi 4-4-4-4, 4-7-8 e 6-6 con cerchio che si allarga e si stringe e vibrazione a ogni cambio di fase.
 - Programma settimanale: una scheda per ogni giorno, con riposo possibile; la scheda di oggi compare in cima a Schede con «Inizia».
 - La settimana in un colpo d'occhio: i sette giorni in fila con scheda, minuti e totale della settimana; toccando un giorno si apre la scheda o si cambia l'assegnazione.
-- Genera la settimana: in Schede, dal «+», si scelgono obiettivo, giorni e minuti; l'app compone i giorni con esercizi diversi, due o tre serie e i recuperi della libreria, usando solo gli attrezzi che hai. Parte dai valori del profilo — un esercizio e una serie in meno per il principiante, in più per l'avanzato — e salta gli esercizi che caricano i distretti da proteggere, tranne la mobilità dolce.
+- Genera la settimana: in Schede, dal «+», si scelgono obiettivo, giorni e minuti; l'app compone i giorni con esercizi diversi, due o tre serie e i recuperi della libreria, usando solo gli attrezzi che hai. Parte dai valori del profilo — un esercizio e una serie in meno per il principiante, in più per l'avanzato — e salta gli esercizi che caricano i distretti da proteggere, tranne la mobilità dolce. Se il fisioterapista non ha ancora indicato niente, prima di comporre si aprono da sole le sue domande.
 - Routine di oggi: nei giorni senza scheda (nessuna settimana salvata o giorno di riposo) in Schede compare una seduta di 5, 10 o 15 minuti costruita su diario del dolore, zone deboli della valutazione e distretti da proteggere, con «Cambiala» che propone un'altra combinazione.
 - Piano di quattro settimane: dal generatore si sceglie «Quattro settimane»; il volume sale nelle prime tre e la quarta è di scarico, «Salva il piano» mette tutte le schede nelle tue e la card in Schede fa passare alla settimana dopo, che diventa programma, widget e promemoria.
 - Settimana più leggera: in «La settimana», «Alleggerisci i giorni che restano» copia le schede da oggi in avanti con una serie in meno e «leggera» nel titolo, senza toccare le originali.
@@ -128,7 +128,7 @@ Vuoi compilarlo da te? Apri `Mobilità e Core.xcodeproj` in Xcode, scegli un sim
 - Promemoria settimanali e dei giorni di allenamento come notifiche locali (giorni e orario).
 - Interfaccia in italiano, nessun account, nessuna dipendenza esterna.
 - Accessibilità: i numeri dei record seguono la dimensione del testo di sistema e i grafici dei giorni (settimana e dodici mesi) hanno una descrizione per VoiceOver.
-- Indicazioni del fisioterapista: nel Profilo la zona che fa male, il fastidio, i movimenti da fare e quelli da evitare (trazione, spinta, allungamento, rotazione, stabilizzazione, respiro); guidano generatore, piano di quattro settimane, routine e prossima seduta, e in Libreria c'è il filtro per movimento.
+- Indicazioni del fisioterapista: nel Profilo la zona che fa male, il fastidio, i movimenti da fare e quelli da evitare (trazione, spinta, allungamento, rotazione, stabilizzazione, respiro); guidano generatore, piano di quattro settimane, routine e prossima seduta, il generatore le chiede da solo se non ci sono ancora, la scheda che le tocca si avvia adattata, e in Libreria c'è il filtro per movimento.
 
 ---
 
@@ -260,7 +260,7 @@ Per installare su un dispositivo reale serve abilitare iCloud per l'App ID:
 - CSV: da Statistiche → «Esporta CSV» deve comparire il foglio di condivisione con un file `.csv` che inizia con `Data;Scheda;…`.
 - Traguardi: in «Il tuo anno» (da Statistiche) la card deve mostrare i dieci obiettivi e sbloccare «La prima volta» dopo la prima sessione.
 - Peso: con il peso registrato in Salute, apri Profilo e usa «Usa il peso di Salute»: il campo Peso deve aggiornarsi.
-- Fisioterapista: nel Profilo metti «Ginocchia», «trazione da fare» e «spinta da evitare», poi genera la settimana: gli esercizi di sola spinta devono restare fuori e quelli di trazione devono venire per primi; in Libreria il filtro «Trazione» deve dare i rematori.
+- Fisioterapista: nel Profilo metti «Ginocchia», «trazione da fare» e «spinta da evitare», poi genera la settimana: gli esercizi di sola spinta devono restare fuori e quelli di trazione devono venire per primi; in Libreria il filtro «Trazione» deve dare i rematori. Con le indicazioni ancora vuote il generatore deve aprire da solo le domande prima di comporre, e una scheda che lavora la zona deve avere «Adatta all'infortunio» acceso e avviarsi senza quegli esercizi.
 - Comandi nella Live Activity: avvia una scheda, blocca lo schermo e premi «Pausa»: il tempo nel player deve fermarsi; «+15 s» deve allungare il recupero e «Salta il passo» deve passare al successivo.
 - Profilo: metti «Ginocchia» fra i distretti da proteggere e genera la settimana: gli esercizi su quel distretto non devono comparire (tranne la mobilità), e i giorni devono partire dai valori del profilo.
 - Avvia una scheda: countdown, serie, recuperi, pausa, salto, riepilogo e voce nello Storico.

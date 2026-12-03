@@ -518,6 +518,35 @@ struct ClinicalPlanTests {
 
         #expect(ClinicalPlan.load() == nil)
     }
+
+    @Test func protectedDistrictLeavesTheWeek() {
+        let plan = ClinicalPlan(districtRaw: "ginocchia", painLevel: 5)
+        let knees = makeBlock("Squat", district: .ginocchia)
+        let hip = makeBlock("Anca", district: .anche)
+
+        #expect(plan.conflicts(with: [knees, hip]))
+
+        let adapted = plan.adapting([knees, hip])
+
+        #expect(adapted.count == 1)
+        #expect(adapted.first?.district == .anche)
+    }
+
+    @Test func avoidedMovementsLeaveTheWeek() {
+        let plan = ClinicalPlan(avoidRaws: ["spinta"])
+        let push = makeBlock("ton-squat", district: .spalle)
+        let traction = makeBlock("ton-rematore-elastico", district: .schiena)
+
+        #expect(plan.conflicts(with: [push]))
+        #expect(!plan.conflicts(with: [traction]))
+        #expect(plan.adapting([push, traction]).map(\.exerciseID) == ["ton-rematore-elastico"])
+    }
+
+    @Test func weekStaysWholeWhenNothingIsLeft() {
+        let plan = ClinicalPlan(avoidRaws: ["spinta"])
+
+        #expect(plan.adapting([makeBlock("ton-squat", district: .spalle)]).count == 1)
+    }
 }
 
 // MARK: - Traguardi

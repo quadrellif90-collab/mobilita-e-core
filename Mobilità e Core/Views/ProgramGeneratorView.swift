@@ -14,6 +14,7 @@ struct ProgramGeneratorView: View {
     @Query(sort: \Exercise.name) private var exercises: [Exercise]
 
     @AppStorage(OwnedEquipment.key) private var ownedMask = OwnedEquipment.allMask
+    @AppStorage(ClinicalPlan.askedKey) private var clinicalAsked = false
 
     @State private var goal: TrainingGoal = Profile.load().goal
     @State private var days = min(5, max(2, Profile.load().sessionsPerWeek))
@@ -25,6 +26,9 @@ struct ProgramGeneratorView: View {
     @State private var startedWorkout: Workout?
     @State private var showPlayer = false
     @State private var showEmpty = false
+    @State private var clinical: ClinicalPlan?
+    @State private var showClinical = false
+    @State private var generateAfterClinical = false
 
     /// Una settimana sola oppure il piano di quattro.
     private enum PlanMode: String, CaseIterable, Identifiable, Hashable {
@@ -69,6 +73,7 @@ struct ProgramGeneratorView: View {
             .navigationBarTitleDisplayMode(.inline)
             .onAppear {
                 profile = Profile.load()
+                clinical = ClinicalPlan.load()
             }
             .toolbar {
                 ToolbarItem(placement: .topBarLeading) {
@@ -85,6 +90,11 @@ struct ProgramGeneratorView: View {
             } message: {
                 Text("Con gli attrezzi scelti non ci sono esercizi per questo obiettivo: aggiungi un attrezzo nelle impostazioni, togli un distretto da proteggere nel profilo o cambia obiettivo.")
             }
+            .sheet(isPresented: $showClinical, onDismiss: clinicalAskedClosed) {
+                NavigationStack {
+                    ClinicalPlanView(prompt: true)
+                }
+            }
         }
     }
 
@@ -100,6 +110,11 @@ struct ProgramGeneratorView: View {
             parts.append("da proteggere: \(profile.limitationsText)")
         }
         return parts.joined(separator: " · ")
+    }
+
+    /// Quello che ha indicato il fisioterapista, o il promemoria a rispondere.
+    private var clinicalText: String {
+        clinical?.summary ?? "Nessuna indicazione: rispondi prima di generare."
     }
 
     private var formCard: some View {
@@ -143,6 +158,32 @@ struct ProgramGeneratorView: View {
             }
             .buttonStyle(.plain)
 
+            Button {
+                generateAfterClinical = false
+                showClinical = true
+            } label: {
+                HStack(spacing: 10) {
+                    IconBadge(symbol: "cross.case", tint: Palette.rose, size: 30)
+
+                    VStack(alignment: .leading, spacing: 2) {
+                        Text("Dal fisioterapista")
+                            .font(.subheadline.weight(.semibold))
+                            .foregroundStyle(.primary)
+                        Text(clinicalText)
+                            .font(.caption)
+                            .foregroundStyle(.secondary)
+                            .fixedSize(horizontal: false, vertical: true)
+                    }
+
+                    Spacer(minLength: 0)
+
+                    Image(systemName: "chevron.right")
+                        .font(.caption.weight(.semibold))
+                        .foregroundStyle(.tertiary)
+                }
+            }
+            .buttonStyle(.plain)
+
             Picker("Obiettivo", selection: $goal) {
                 ForEach(TrainingGoal.allCases) { item in
                     Text(item.title).tag(item)
@@ -171,6 +212,13 @@ struct ProgramGeneratorView: View {
                 .foregroundStyle(.secondary)
                 .fixedSize(horizontal: false, vertical: true)
 
+            if let clinical, clinical.isActive {
+                Text("La settimana nasce già senza gli esercizi che lavorano la zona indicata o che fanno solo i movimenti da evitare.")
+                    .font(.footnote)
+                    .foregroundStyle(.orange)
+                    .fixedSize(horizontal: false, vertical: true)
+            }
+
             if mode == .month {
                 Text("Il piano dura quattro settimane: nelle prime tre il volume sale, la quarta è di scarico con una serie per esercizio.")
                     .font(.footnote)
@@ -179,7 +227,7 @@ struct ProgramGeneratorView: View {
             }
 
             Button {
-                generate()
+                request()
             } label: {
                 Label(mode == .month ? "Genera il piano" : "Genera la settimana", systemImage: "wand.and.stars")
                     .font(.headline)
@@ -402,6 +450,29 @@ struct ProgramGeneratorView: View {
         .padding(18)
         .frame(maxWidth: .infinity, alignment: .leading)
         .background(Palette.card, in: RoundedRectangle(cornerRadius: 22, style: .continuous))
+    }
+
+    /// Prima di comporre, chiede le indicazioni del fisioterapista se non sono
+    /// mai state chieste: la settimana nasce già senza gli esercizi sbagliati.
+    private func request() {
+        guard clinicalAsked || ClinicalPlan.load() != nil else {
+            generateAfterClinical = true
+            showClinical = true
+            return
+        }
+
+        generate()
+    }
+
+    /// Il questionario si è chiuso: si compone la settimana con le risposte.
+    private func clinicalAskedClosed() {
+        clinical = ClinicalPlan.load()
+        clinicalAsked = true
+
+        guard generateAfterClinical else { return }
+
+        generateAfterClinical = false
+        generate()
     }
 
     private func generate() {

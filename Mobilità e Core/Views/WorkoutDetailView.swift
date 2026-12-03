@@ -15,6 +15,7 @@ struct WorkoutDetailView: View {
     @State private var warmupWorkout: Workout?
     @State private var activeSheet: ActiveSheet?
     @State private var exportURL: URL?
+    @State private var startAdapted = true
     @AppStorage("ownedEquipmentMask") private var ownedEquipment = OwnedEquipment.allMask
 
     private enum ActiveSheet: Identifiable {
@@ -294,7 +295,7 @@ struct WorkoutDetailView: View {
             focus: workout.focus,
             goal: workout.goal,
             isPreset: false,
-            blocks: suggestion.blocks + workout.blocks,
+            blocks: suggestion.blocks + startWorkout().blocks,
             sport: workout.sport,
             isCircuit: workout.isCircuit,
             rounds: workout.rounds,
@@ -307,8 +308,28 @@ struct WorkoutDetailView: View {
 
     private var startBar: some View {
         VStack(spacing: 8) {
+            if let advice = clinicalAdvice {
+                VStack(alignment: .leading, spacing: 6) {
+                    Toggle("Adatta all'infortunio", isOn: $startAdapted)
+
+                    Text("\(advice.summary)")
+                        .font(.caption2)
+                        .foregroundStyle(.secondary)
+                        .fixedSize(horizontal: false, vertical: true)
+
+                    if startAdapted {
+                        Text(adaptedSummary(advice))
+                            .font(.caption2)
+                            .foregroundStyle(Palette.orange)
+                            .fixedSize(horizontal: false, vertical: true)
+                    }
+                }
+                .padding(10)
+                .background(Palette.inset, in: RoundedRectangle(cornerRadius: 14, style: .continuous))
+            }
+
             Button {
-                warmupWorkout = nil
+                warmupWorkout = startWorkout()
                 showPlayer = true
             } label: {
                 Label("Inizia allenamento", systemImage: "play.fill")
@@ -321,7 +342,7 @@ struct WorkoutDetailView: View {
             .buttonBorderShape(.capsule)
             .tint(workout.goal.tint)
 
-            Text("\(workout.exerciseCount) esercizi · circa \(workout.estimatedMinutes) minuti · countdown incluso")
+            Text("\(startWorkout().exerciseCount) esercizi · circa \(startWorkout().estimatedMinutes) minuti · countdown incluso")
                 .font(.caption2)
                 .foregroundStyle(.secondary)
         }
@@ -329,6 +350,42 @@ struct WorkoutDetailView: View {
         .padding(.top, 10)
         .padding(.bottom, 6)
         .background(.bar)
+    }
+
+    /// Le indicazioni del fisioterapista, quando la scheda le tocca.
+    private var clinicalAdvice: ClinicalPlan? {
+        guard let plan = ClinicalPlan.load(), plan.conflicts(with: workout.blocks) else { return nil }
+        return plan
+    }
+
+    private func adaptedSummary(_ advice: ClinicalPlan) -> String {
+        let count = workout.blocks.count - advice.adapting(workout.blocks).count
+        guard count > 0 else { return "Nessun esercizio da togliere: la scheda resta intera." }
+        return count == 1
+            ? "Tolgo 1 esercizio che lavora la zona o i movimenti da evitare."
+            : "Tolgo \(count) esercizi che lavorano la zona o i movimenti da evitare."
+    }
+
+    /// La scheda da avviare: intera, oppure senza gli esercizi che peggiorano
+    /// l'infortunio indicato dal fisioterapista.
+    private func startWorkout() -> Workout {
+        guard let advice = clinicalAdvice, startAdapted else { return workout }
+
+        let blocks = advice.adapting(workout.blocks)
+        guard blocks.count != workout.blocks.count else { return workout }
+
+        return Workout(
+            title: workout.title,
+            subtitle: workout.subtitle,
+            focus: workout.focus,
+            goal: workout.goal,
+            isPreset: false,
+            blocks: blocks,
+            sport: workout.sport,
+            isCircuit: workout.isCircuit,
+            rounds: workout.rounds,
+            roundRestSeconds: workout.roundRestSeconds
+        )
     }
 
     private func exercise(for block: BlockPlan) -> Exercise? {

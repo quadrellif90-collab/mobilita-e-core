@@ -23,6 +23,9 @@ struct ClinicalPlan: Codable, Equatable {
     var createdAt: Date = Date()
 
     static let key = "clinicalPlan"
+    /// Vero quando le domande del fisioterapista sono già state chieste
+    /// almeno una volta prima di generare.
+    static let askedKey = "clinicalAsked"
 
     var district: MuscleDistrict? {
         MuscleDistrict(rawValue: districtRaw)
@@ -69,6 +72,38 @@ struct ClinicalPlan: Codable, Equatable {
         }
 
         return parts.joined(separator: " · ")
+    }
+
+    /// Vero quando la scheda lavora la zona indicata o fa solo i movimenti da
+    /// evitare: prima di iniziare, la scheda va adattata.
+    func conflicts(with blocks: [BlockPlan]) -> Bool {
+        guard isActive else { return false }
+
+        return blocks.contains { block in
+            if let district, block.district == district {
+                return true
+            }
+
+            let movements = MovementLibrary.movements(for: block.exerciseID)
+            return !avoided.isEmpty && !movements.isEmpty && movements.isSubset(of: avoided)
+        }
+    }
+
+    /// La scheda senza i blocchi che lavorano la zona o i movimenti da evitare:
+    /// se resterebbe vuota, la scheda resta intera.
+    func adapting(_ blocks: [BlockPlan]) -> [BlockPlan] {
+        guard isActive else { return blocks }
+
+        let kept = blocks.filter { block in
+            if let district, block.district == district {
+                return false
+            }
+
+            let movements = MovementLibrary.movements(for: block.exerciseID)
+            return avoided.isEmpty || movements.isEmpty || !movements.isSubset(of: avoided)
+        }
+
+        return kept.isEmpty ? blocks : kept
     }
 
     static func load() -> ClinicalPlan? {

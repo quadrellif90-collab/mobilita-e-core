@@ -14,8 +14,18 @@ struct ClinicalPlanView: View {
 
     @State private var plan: ClinicalPlan = ClinicalPlan.load() ?? ClinicalPlan()
 
+    /// Vero quando la schermata si apre prima di comporre la settimana.
+    var prompt = false
+
+    init(prompt: Bool = false) {
+        self.prompt = prompt
+    }
+
     var body: some View {
         Form {
+            if prompt {
+                promptSection
+            }
             districtSection
             wantedSection
             avoidedSection
@@ -32,6 +42,22 @@ struct ClinicalPlanView: View {
                 Button("Fatto") { dismiss() }
                     .fontWeight(.semibold)
             }
+        }
+    }
+
+    // MARK: - Prima di generare
+
+    /// Perché la schermata si apre da sola prima di comporre la settimana.
+    private var promptSection: some View {
+        Section {
+            Text("Prima di comporre la settimana, segna qui quello che ha detto il fisioterapista: la scheda nasce già senza gli esercizi che peggiorano l'infortunio.")
+                .font(.subheadline)
+                .foregroundStyle(.secondary)
+                .fixedSize(horizontal: false, vertical: true)
+        } header: {
+            Text("Prima di generare")
+        } footer: {
+            Text("Se non hai indicazioni, premi «Fatto»: la settimana si compone come sempre.")
         }
     }
 

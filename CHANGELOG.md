@@ -4,6 +4,26 @@ Il workflow `.github/workflows/ipa.yml` prende da qui la sezione della build che
 pubblicando e la usa come note della release. Se la sezione di quella build non c'è,
 usa il messaggio dell'ultimo commit.
 
+## Build 55
+
+### Il fisioterapista prima di generare
+
+- Prima di comporre la settimana o il piano, se il fisioterapista non ha ancora
+  indicato niente, il generatore apre lui le domande: zona, fastidio, movimenti da
+  fare e da evitare. «Fatto» compone subito la settimana con le risposte, che
+  nasce già senza gli esercizi che peggiorano l'infortunio.
+- Le domande si riaprono quando vuoi con «Dal fisioterapista» nella card del
+  generatore, che mostra il riepilogo di quello che c'è scritto; se non hai
+  indicazioni premi «Fatto» e la settimana si compone come sempre.
+- Il generatore evita la zona indicata, mette avanti i movimenti da fare e salta
+  gli esercizi che fanno solo quelli da evitare, in una settimana come nel piano
+  di quattro.
+- La scheda che tocca la zona o i movimenti da evitare si apre già adattata:
+  sopra l'inizio c'è il riepilogo di cosa toglie, e il riscaldamento porta con
+  sé solo gli esercizi che restano, così la seduta non peggiora l'infortunio.
+- Se togliendo gli esercizi la scheda resterebbe vuota, resta intera: meglio la
+  scheda intera che una scheda senza niente.
+
 ## Build 54
 
 ### L'app parte con un archivio nuovo
