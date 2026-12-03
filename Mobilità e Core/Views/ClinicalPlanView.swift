@@ -13,6 +13,7 @@ struct ClinicalPlanView: View {
     @Environment(\.dismiss) private var dismiss
 
     @State private var plan: ClinicalPlan = ClinicalPlan.load() ?? ClinicalPlan()
+    @State private var showPicker = false
 
     /// Vero quando la schermata si apre prima di comporre la settimana.
     var prompt = false
@@ -36,6 +37,15 @@ struct ClinicalPlanView: View {
         .navigationBarTitleDisplayMode(.inline)
         .onChange(of: plan) { _, value in
             value.save()
+        }
+        .sheet(isPresented: $showPicker) {
+            NavigationStack {
+                BodyZonePicker(
+                    selection: districtSetBinding,
+                    spots: spotBinding,
+                    single: true
+                )
+            }
         }
         .toolbar {
             ToolbarItem(placement: .topBarTrailing) {
@@ -65,13 +75,28 @@ struct ClinicalPlanView: View {
 
     private var districtSection: some View {
         Section {
-            Picker("Zona indicata", selection: districtBinding) {
-                Text("Nessuna").tag(MuscleDistrict?.none)
+            Button {
+                showPicker = true
+            } label: {
+                HStack(spacing: 10) {
+                    VStack(alignment: .leading, spacing: 2) {
+                        Text("Zona indicata")
+                            .font(.subheadline.weight(.semibold))
+                            .foregroundStyle(.primary)
+                        Text(zoneText)
+                            .font(.caption)
+                            .foregroundStyle(.secondary)
+                            .fixedSize(horizontal: false, vertical: true)
+                    }
 
-                ForEach(MuscleDistrict.allCases) { district in
-                    Text(district.title).tag(MuscleDistrict?.some(district))
+                    Spacer(minLength: 0)
+
+                    Image(systemName: "chevron.right")
+                        .font(.caption.weight(.semibold))
+                        .foregroundStyle(.tertiary)
                 }
             }
+            .buttonStyle(.plain)
 
             Stepper(value: $plan.painLevel, in: 0...10) {
                 HStack(spacing: 8) {
@@ -85,14 +110,29 @@ struct ClinicalPlanView: View {
         } header: {
             Text("Cosa ha detto il dottore")
         } footer: {
-            Text("La zona indicata diventa un distretto da proteggere: il generatore non mette esercizi che la caricano, come per i tuoi limiti.")
+            Text("Si sceglie sulla figura del corpo, davanti e dietro: la zona diventa un distretto da proteggere e il generatore non mette esercizi che la caricano. Sulla figura puoi scendere ai piccoli muscoli, anche quelli nascosti: la zona resta quella del distretto, ma la nota è più precisa.")
         }
     }
 
-    private var districtBinding: Binding<MuscleDistrict?> {
+    /// "Ginocchia · vasto mediale", oppure "Nessuna".
+    private var zoneText: String {
+        guard let district = plan.district else { return "Nessuna" }
+        guard !plan.spots.isEmpty else { return district.title }
+
+        return "\(district.title) · \(plan.spots.map { $0.title.lowercased() }.sorted().joined(separator: ", "))"
+    }
+
+    private var districtSetBinding: Binding<Set<MuscleDistrict>> {
         Binding(
-            get: { plan.district },
-            set: { plan.districtRaw = $0?.rawValue ?? "" }
+            get: { plan.district.map { [$0] } ?? [] },
+            set: { plan.districtRaw = $0.first?.rawValue ?? "" }
+        )
+    }
+
+    private var spotBinding: Binding<Set<MuscleSpot>> {
+        Binding(
+            get: { plan.spots },
+            set: { plan.spotRaws = $0.map(\.rawValue).sorted() }
         )
     }
 

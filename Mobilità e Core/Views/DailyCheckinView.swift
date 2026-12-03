@@ -14,6 +14,7 @@ struct DailyCheckinView: View {
     @Environment(\.dismiss) private var dismiss
 
     @State private var checkin = DailyCheckin.load() ?? DailyCheckin()
+    @State private var showPicker = false
 
     /// Cosa fare dopo le risposte: per esempio avviare la seduta adattata.
     var onSave: (DailyCheckin) -> Void = { _ in }
@@ -32,6 +33,16 @@ struct DailyCheckinView: View {
         .onChange(of: checkin.painLevel) { _, value in
             if value == 0 {
                 checkin.districtRaw = ""
+                checkin.spotRaws = []
+            }
+        }
+        .sheet(isPresented: $showPicker) {
+            NavigationStack {
+                BodyZonePicker(
+                    selection: districtSetBinding,
+                    spots: spotBinding,
+                    single: true
+                )
             }
         }
         .toolbar {
@@ -97,25 +108,55 @@ struct DailyCheckinView: View {
                 }
             }
 
-            Picker("Dove", selection: districtBinding) {
-                Text("Nessuna zona").tag(MuscleDistrict?.none)
+            Button {
+                showPicker = true
+            } label: {
+                HStack(spacing: 10) {
+                    VStack(alignment: .leading, spacing: 2) {
+                        Text("Dove")
+                            .font(.subheadline.weight(.semibold))
+                            .foregroundStyle(.primary)
+                        Text(zoneText)
+                            .font(.caption)
+                            .foregroundStyle(.secondary)
+                            .fixedSize(horizontal: false, vertical: true)
+                    }
 
-                ForEach(MuscleDistrict.allCases) { district in
-                    Text(district.title).tag(MuscleDistrict?.some(district))
+                    Spacer(minLength: 0)
+
+                    Image(systemName: "chevron.right")
+                        .font(.caption.weight(.semibold))
+                        .foregroundStyle(.tertiary)
                 }
             }
+            .buttonStyle(.plain)
             .disabled(checkin.painLevel == 0)
         } header: {
             Text("Fastidio di oggi")
         } footer: {
-            Text("La zona con fastidio resta fuori dal carico: sopra sette la scheda di oggi toglie due serie a ogni esercizio.")
+            Text("Sulla figura scegli la zona, davanti e dietro, e se serve il piccolo muscolo, anche nascosto. La zona con fastidio resta fuori dal carico: sopra sette la scheda di oggi toglie due serie a ogni esercizio.")
         }
     }
 
-    private var districtBinding: Binding<MuscleDistrict?> {
+    /// "Ginocchia · vasto mediale", oppure "Nessuna zona".
+    private var zoneText: String {
+        guard let district = checkin.district else { return "Nessuna zona" }
+        guard !checkin.spots.isEmpty else { return district.title }
+
+        return "\(district.title) · \(checkin.spots.map { $0.title.lowercased() }.sorted().joined(separator: ", "))"
+    }
+
+    private var districtSetBinding: Binding<Set<MuscleDistrict>> {
         Binding(
-            get: { checkin.district },
-            set: { checkin.districtRaw = $0?.rawValue ?? "" }
+            get: { checkin.district.map { [$0] } ?? [] },
+            set: { checkin.districtRaw = $0.first?.rawValue ?? "" }
+        )
+    }
+
+    private var spotBinding: Binding<Set<MuscleSpot>> {
+        Binding(
+            get: { checkin.spots },
+            set: { checkin.spotRaws = $0.map(\.rawValue).sorted() }
         )
     }
 

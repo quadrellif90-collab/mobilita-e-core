@@ -21,6 +21,8 @@ struct ClinicalPlan: Codable, Equatable {
     /// Cosa ha scritto il fisioterapista, in una riga.
     var note: String = ""
     var createdAt: Date = Date()
+    /// I piccoli muscoli indicati sulla figura, se il dottore è stato preciso.
+    var spotRaws: [String]?
 
     static let key = "clinicalPlan"
     /// Vero quando le domande del fisioterapista sono già state chieste
@@ -44,9 +46,15 @@ struct ClinicalPlan: Codable, Equatable {
         district.map { [$0] } ?? []
     }
 
+    /// I piccoli muscoli indicati, dentro la zona.
+    var spots: Set<MuscleSpot> {
+        Set((spotRaws ?? []).compactMap { MuscleSpot(rawValue: $0) })
+    }
+
     /// Vero quando c'è almeno una cosa indicata.
     var isActive: Bool {
         district != nil || !wanted.isEmpty || !avoided.isEmpty || !note.isEmpty
+            || !spots.isEmpty
     }
 
     /// "Ginocchia · fastidio 6 · fare trazione e stabilizzazione".
@@ -57,6 +65,9 @@ struct ClinicalPlan: Codable, Equatable {
 
         if let district {
             parts.append(district.title)
+        }
+        if !spots.isEmpty {
+            parts.append(spots.map { $0.title.lowercased() }.sorted().joined(separator: ", "))
         }
         if painLevel > 0 {
             parts.append("fastidio \(painLevel) su 10")

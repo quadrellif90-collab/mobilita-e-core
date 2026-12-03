@@ -101,6 +101,8 @@ struct DailyCheckin: Codable, Equatable {
     var needsPhysio: Bool = false
     /// Cosa vuoi segnare, in una riga.
     var note: String = ""
+    /// I piccoli muscoli con fastidio, scelti sulla figura.
+    var spotRaws: [String]?
     var createdAt: Date = Date()
 
     static let key = "dailyCheckin"
@@ -110,6 +112,11 @@ struct DailyCheckin: Codable, Equatable {
 
     var district: MuscleDistrict? {
         MuscleDistrict(rawValue: districtRaw)
+    }
+
+    /// I piccoli muscoli con fastidio, dentro la zona.
+    var spots: Set<MuscleSpot> {
+        Set((spotRaws ?? []).compactMap { MuscleSpot(rawValue: $0) })
     }
 
     var change: CheckinChange {
@@ -157,8 +164,12 @@ struct DailyCheckin: Codable, Equatable {
         var parts = [feelingTitle]
 
         if painLevel > 0 {
-            let pain = district.map { "fastidio \(painLevel) su 10: \($0.title.lowercased())" }
+            var pain = district.map { "fastidio \(painLevel) su 10: \($0.title.lowercased())" }
                 ?? "fastidio \(painLevel) su 10"
+
+            if !spots.isEmpty {
+                pain += " · \(spots.map { $0.title.lowercased() }.sorted().joined(separator: ", "))"
+            }
             parts.append(pain)
         }
         if change != .nessuno {

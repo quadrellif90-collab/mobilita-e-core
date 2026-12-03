@@ -595,6 +595,71 @@ struct DailyCheckinTests {
 
         #expect(DailyCheckin.load() == nil)
     }
+
+    @Test func smallMuscleShowsInTheSummary() {
+        let checkin = DailyCheckin(
+            feeling: 2,
+            painLevel: 5,
+            districtRaw: "ginocchia",
+            spotRaws: ["vasto-mediale"]
+        )
+
+        #expect(checkin.spots == [.vastoMediale])
+        #expect(checkin.summary.contains("vasto mediale"))
+    }
+}
+
+// MARK: - Piccoli muscoli
+
+struct MuscleSpotTests {
+    @Test func everySmallMuscleStaysInADistrict() {
+        for spot in MuscleSpot.allCases {
+            #expect(spot.district != .fullBody)
+            #expect(MuscleSpot.spots(for: spot.district).contains(spot))
+        }
+    }
+
+    @Test func everySmallMuscleHasAPositionOnTheFigure() {
+        for spot in MuscleSpot.allCases {
+            let parts = BodyMap.spotParts(for: spot, back: false)
+                + BodyMap.spotParts(for: spot, back: true)
+
+            #expect(!parts.isEmpty)
+        }
+    }
+
+    @Test func hiddenMusclesAreMarked() {
+        #expect(MuscleSpot.allCases.contains { $0.isDeep })
+        #expect(MuscleSpot.ischiocrurali.isDeep)
+        #expect(MuscleSpot.ischiocrurali.label.contains("nascosto"))
+        #expect(MuscleSpot.spots(for: .ginocchia).count >= 3)
+        #expect(MuscleSpot.spots(for: .fullBody).isEmpty)
+    }
+
+    @Test func clinicalPlanNamesTheSmallMuscle() {
+        let plan = ClinicalPlan(
+            districtRaw: "ginocchia",
+            painLevel: 4,
+            spotRaws: ["vasto-mediale"]
+        )
+
+        #expect(plan.spots == [.vastoMediale])
+        #expect(plan.isActive)
+        #expect(plan.summary.contains("Ginocchia"))
+        #expect(plan.summary.contains("vasto mediale"))
+    }
+
+    @Test func oldPlansStillDecodeWithoutTheSmallMuscles() throws {
+        let json = """
+        {"districtRaw":"ginocchia","painLevel":6,"doRaws":[],"avoidRaws":[],"note":"","createdAt":0}
+        """
+
+        let plan = try JSONDecoder().decode(ClinicalPlan.self, from: Data(json.utf8))
+
+        #expect(plan.district == .ginocchia)
+        #expect(plan.painLevel == 6)
+        #expect(plan.spots.isEmpty)
+    }
 }
 
 // MARK: - Traguardi

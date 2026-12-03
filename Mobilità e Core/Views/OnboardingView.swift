@@ -28,6 +28,8 @@ struct OnboardingView: View {
     @State private var profile = Profile.load()
     @State private var busy = false
     @State private var showEmpty = false
+    @State private var showPicker = false
+    @State private var protectionSpots: Set<MuscleSpot> = []
 
     private let totalSteps = 5
 
@@ -59,6 +61,16 @@ struct OnboardingView: View {
             Button("Torna indietro", role: .cancel) { }
         } message: {
             Text("Con gli attrezzi scelti non ci sono esercizi per questo obiettivo: cambia attrezzo qui, oppure genera la settimana più tardi da Schede.")
+        }
+        .sheet(isPresented: $showPicker) {
+            NavigationStack {
+                BodyZonePicker(
+                    selection: limitationSetBinding,
+                    spots: limitationSpotBinding,
+                    tint: Palette.rose,
+                    title: "Zone da proteggere"
+                )
+            }
         }
     }
 
@@ -303,6 +315,33 @@ struct OnboardingView: View {
                 title: "Cosa proteggere",
                 detail: "Infortuni, fastidi o zone appena tornate: il generatore le evita."
             )
+
+            Button {
+                showPicker = true
+            } label: {
+                HStack(spacing: 10) {
+                    IconBadge(symbol: "figure.stand", tint: Palette.rose, size: 30)
+
+                    VStack(alignment: .leading, spacing: 2) {
+                        Text("Scegli sulla figura")
+                            .font(.subheadline.weight(.semibold))
+                            .foregroundStyle(.primary)
+                        Text(profile.limitations.isEmpty
+                            ? "Nessuna zona: tocca il corpo per sceglierla"
+                            : "Da proteggere: \(profile.limitationsText)")
+                            .font(.caption)
+                            .foregroundStyle(.secondary)
+                            .fixedSize(horizontal: false, vertical: true)
+                    }
+
+                    Spacer(minLength: 0)
+
+                    Image(systemName: "chevron.right")
+                        .font(.caption.weight(.semibold))
+                        .foregroundStyle(.tertiary)
+                }
+            }
+            .buttonStyle(.plain)
 
             FlowLayout(spacing: 8) {
                 ForEach(MuscleDistrict.allCases.filter { $0 != .fullBody }) { district in
@@ -557,5 +596,22 @@ struct OnboardingView: View {
         } else {
             profile.limitations.append(district)
         }
+    }
+
+    private var limitationSetBinding: Binding<Set<MuscleDistrict>> {
+        Binding(
+            get: { profile.limitationsSet },
+            set: { districts in
+                profile.limitations = MuscleDistrict.allCases
+                    .filter { $0 != .fullBody && districts.contains($0) }
+            }
+        )
+    }
+
+    private var limitationSpotBinding: Binding<Set<MuscleSpot>> {
+        Binding(
+            get: { protectionSpots },
+            set: { protectionSpots = $0 }
+        )
     }
 }

@@ -16,6 +16,8 @@ struct ProfileView: View {
     private let health = HealthStore.shared
 
     @State private var profile = Profile.load()
+    @State private var showPicker = false
+    @State private var limitationSpots: Set<MuscleSpot> = []
 
     var body: some View {
         Form {
@@ -30,6 +32,16 @@ struct ProfileView: View {
         .navigationBarTitleDisplayMode(.inline)
         .onChange(of: profile) { _, value in
             value.save()
+        }
+        .sheet(isPresented: $showPicker) {
+            NavigationStack {
+                BodyZonePicker(
+                    selection: limitationSetBinding,
+                    spots: limitationSpotBinding,
+                    tint: Palette.rose,
+                    title: "Zone da proteggere"
+                )
+            }
         }
         .task {
             if health.isRequested {
@@ -120,6 +132,31 @@ struct ProfileView: View {
 
     private var limitationsSection: some View {
         Section {
+            Button {
+                showPicker = true
+            } label: {
+                HStack(spacing: 10) {
+                    IconBadge(symbol: "figure.stand", tint: Palette.rose, size: 30)
+
+                    VStack(alignment: .leading, spacing: 2) {
+                        Text("Scegli sulla figura")
+                            .font(.subheadline.weight(.semibold))
+                            .foregroundStyle(.primary)
+                        Text(limitationsFigureText)
+                            .font(.caption)
+                            .foregroundStyle(.secondary)
+                            .fixedSize(horizontal: false, vertical: true)
+                    }
+
+                    Spacer(minLength: 0)
+
+                    Image(systemName: "chevron.right")
+                        .font(.caption.weight(.semibold))
+                        .foregroundStyle(.tertiary)
+                }
+            }
+            .buttonStyle(.plain)
+
             FlowLayout(spacing: 8) {
                 ForEach(MuscleDistrict.allCases.filter { $0 != .fullBody }) { district in
                     FilterChip(
@@ -144,7 +181,7 @@ struct ProfileView: View {
         } header: {
             Text("Infortuni e limiti")
         } footer: {
-            Text("Gli esercizi che lavorano questi distretti restano fuori dalla settimana generata, tranne la mobilità dolce, e la prossima seduta consigliata li evita. In caso di dolore forte senti un professionista.")
+            Text("Gli esercizi che lavorano questi distretti restano fuori dalla settimana generata, tranne la mobilità dolce, e la prossima seduta consigliata li evita. Sulla figura puoi scegliere anche i piccoli muscoli, che tengono protetto il loro distretto. In caso di dolore forte senti un professionista.")
         }
     }
 
@@ -154,6 +191,30 @@ struct ProfileView: View {
         } else {
             profile.limitations.append(district)
         }
+    }
+
+    /// "Nessuna zona: tocca il corpo", oppure le zone da proteggere.
+    private var limitationsFigureText: String {
+        profile.limitations.isEmpty
+            ? "Nessuna zona: tocca il corpo per sceglierla"
+            : "Da proteggere: \(profile.limitationsText)"
+    }
+
+    private var limitationSetBinding: Binding<Set<MuscleDistrict>> {
+        Binding(
+            get: { profile.limitationsSet },
+            set: { districts in
+                profile.limitations = MuscleDistrict.allCases
+                    .filter { $0 != .fullBody && districts.contains($0) }
+            }
+        )
+    }
+
+    private var limitationSpotBinding: Binding<Set<MuscleSpot>> {
+        Binding(
+            get: { limitationSpots },
+            set: { limitationSpots = $0 }
+        )
     }
 
     // MARK: - Dati fisiologici

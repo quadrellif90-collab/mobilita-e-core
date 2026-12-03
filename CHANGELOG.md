@@ -4,6 +4,24 @@ Il workflow `.github/workflows/ipa.yml` prende da qui la sezione della build che
 pubblicando e la usa come note della release. Se la sezione di quella build non c'è,
 usa il messaggio dell'ultimo commit.
 
+## Build 57
+
+### La zona si sceglie sul corpo, fino ai piccoli muscoli
+
+- La zona si sceglie sulla figura del corpo, davanti e dietro, invece che da un
+  elenco: nei passi del primo avvio, nel Profilo, nelle indicazioni del
+  fisioterapista e in «come stai oggi».
+- Sulla figura ci sono anche i piccoli muscoli, uno per uno: i 36 più piccoli,
+  dai deltoidi ai vasti, fino a quelli nascosti sotto gli altri (sovraspinato,
+  ileopsoas, trasverso, soleo, plantare…), segnati come «nascosto».
+- I piccoli muscoli si toccano sulla figura e si scelgono anche per nome sotto
+  la figura: scegliendone uno resta scelta la sua zona, che è quella che conta
+  per schede, generatore e protezione.
+- Le indicazioni del fisioterapista e «come stai oggi» scrivono il piccolo
+  muscolo nel riepilogo («Ginocchia · vasto mediale · fastidio 6 su 10»): le
+  indicazioni già salvate restano, senza il piccolo muscolo.
+- «Fatto» chiude la figura e torna alla schermata, «Togli tutto» azzera la zona.
+
 ## Build 56
 
 ### Come stai oggi, prima di ogni seduta
