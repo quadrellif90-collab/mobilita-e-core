@@ -10,7 +10,14 @@ enum CloudSync {
     /// Contenitore iCloud dell'app, lo stesso dichiarato negli entitlement.
     static let containerIdentifier = "iCloud.com.organizationName.Mobilit--e-Core"
 
-    private static let storeName = "default.store"
+    /// Il nome del database. Cambiandolo l'app riparte da un archivio nuovo: un
+    /// archivio che una versione prima non riesce più ad aprire (per uno schema
+    /// cambiato) faceva chiudere l'app all'avvio, e su iOS il file vecchio viene
+    /// toccato solo da chi lo apre. I dati vecchi restano sul telefono, nel file
+    /// dell'archivio delle versioni prima.
+    private static let storeConfigurationName = "MobilitaECore2"
+
+    private static let storeName = "MobilitaECore2.store"
 
     static var schema: Schema {
         Schema(versionedSchema: SchemaV1.self)
@@ -30,6 +37,7 @@ enum CloudSync {
     static func makeContainer() -> ModelContainer {
         if allowsCloud {
             let cloudConfiguration = ModelConfiguration(
+                storeConfigurationName,
                 schema: schema,
                 cloudKitDatabase: .private(containerIdentifier)
             )
@@ -45,7 +53,11 @@ enum CloudSync {
             )
         }
 
-        let localConfiguration = ModelConfiguration(schema: schema, cloudKitDatabase: .none)
+        let localConfiguration = ModelConfiguration(
+            storeConfigurationName,
+            schema: schema,
+            cloudKitDatabase: .none
+        )
         if let container = try? ModelContainer(
             for: schema,
             configurations: [localConfiguration]
@@ -56,6 +68,7 @@ enum CloudSync {
         // Archivio scritto da una versione precedente: si riapre con lo schema
         // semplice, lasciando a SwiftData la migrazione leggera.
         let plainConfiguration = ModelConfiguration(
+            storeConfigurationName,
             schema: plainSchema,
             cloudKitDatabase: .none
         )
@@ -70,15 +83,20 @@ enum CloudSync {
         }
 
         // L'archivio non si apre: lo si mette da parte con la data nel nome e se
-        // ne crea uno nuovo, così l'app parte lo stesso. I dati vecchi restano
-        // accanto al nuovo, e si rimettono al loro posto dalle impostazioni.
+        // ne crea uno nuovo, così l'app parte lo stesso.
         if let aside = setAsideStore(),
            let container = try? ModelContainer(
                for: schema,
-               configurations: [localConfiguration]
+               configurations: [
+                   ModelConfiguration(
+                       storeConfigurationName,
+                       schema: schema,
+                       cloudKitDatabase: .none
+                   )
+               ]
            ) {
             CloudSyncMonitor.shared.reportContainerError(
-                "L'archivio non si apriva: l'ho messo da parte in «\(aside.lastPathComponent)» e ne ho creato uno nuovo. Da Impostazioni → iCloud puoi rimetterlo al suo posto."
+                "L'archivio non si apriva: l'ho messo da parte in «\(aside.lastPathComponent)» e ne ho creato uno nuovo. Da Impostazioni → Archivio puoi rimetterlo al suo posto."
             )
             return container
         }

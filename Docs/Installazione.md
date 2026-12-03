@@ -6,13 +6,13 @@ Cosa è cambiato in ogni versione è in [`CHANGELOG.md`](../CHANGELOG.md); il re
 
 **Aggiornare.** Aprendo Impostazioni (o con «Controlla aggiornamenti», al massimo una volta al giorno) l'app legge l'ultima release del repository pubblico e, se è più recente, lo segnala in fondo a Schede e in Impostazioni → Informazioni con il link per scaricare l'IPA. Il controllo non richiede un account e non manda nessun dato.
 
-Ci sono due strade.
-
 ## Se l'app non si apre
 
-1. Reinstalla l'IPA sopra la versione che hai: i dati restano.
-2. Se ancora non si apre, l'app mette da parte l'archivio che non si apre e ne crea uno nuovo: apri **Impostazioni → Archivio**, tocca **«Ripristina l'archivio messo da parte»** e riapri l'app.
-3. Se nemmeno così parte, l'app parte vuota: il file messo da parte resta sul telefono, e il problema si segnala senza dati personali.
+1. Reinstalla l'IPA sopra la versione che hai.
+2. Se ancora non si apre, l'app parte con un **archivio nuovo** (`MobilitaECore2`): quello delle versioni prima, che non si apriva più, resta sul telefono intatto.
+3. Il recupero dei dati dell'archivio vecchio arriva con la build dopo, da **Impostazioni → Archivio**. Se l'app parte vuota, non è un problema: schede, storico e misure sono nel file vecchio.
+
+Ci sono due strade.
 
 ## A. Link di installazione Milq (consigliata)
 

@@ -4,6 +4,16 @@ Il workflow `.github/workflows/ipa.yml` prende da qui la sezione della build che
 pubblicando e la usa come note della release. Se la sezione di quella build non c'è,
 usa il messaggio dell'ultimo commit.
 
+## Build 54
+
+### L'app parte con un archivio nuovo
+
+- Il database dell'app ha un nome nuovo (`MobilitaECore2`): l'archivio delle
+  versioni prima, che non si apriva più, non viene aperto all'avvio, quindi l'app
+  parte. Il file vecchio resta sul telefono, intatto, accanto a quello nuovo.
+- Il recupero dei dati dell'archivio vecchio arriva con la build dopo, da
+  Impostazioni → Archivio.
+
 ## Build 53
 
 ### L'archivio che non si apre non ferma l'app
