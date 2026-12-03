@@ -129,6 +129,8 @@ struct SettingsView: View {
         WeeklyProgram.clear()
         MonthlyPlan.clear()
         SessionCheckpointStore.clear()
+        ClinicalPlan.clear()
+        DailyCheckin.clear()
 
         let defaults = UserDefaults.standard
         defaults.removeObject(forKey: Profile.storageKey)

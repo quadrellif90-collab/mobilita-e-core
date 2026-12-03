@@ -25,6 +25,8 @@ usa il messaggio dell'ultimo commit.
   nello Storico: prima come stai, poi la seduta adatta; senza risposte non parte.
 - Con malattia la seduta di recupero è davvero di recupero: nel player porta
   l'obiettivo del recupero infortuni, non quello della mobilità.
+- «Elimina tutti i dati» azzera anche le indicazioni del fisioterapista e le
+  risposte di «come stai oggi», come il resto dei dati.
 
 ## Build 56
 
