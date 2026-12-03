@@ -9,8 +9,8 @@ import Foundation
 import SwiftData
 
 /// I modelli di oggi sono la versione 1 dello schema. Quando cambiano si
-/// aggiunge una versione nuova e uno stage di migrazione, così i dati sul
-/// telefono e su iCloud non si perdono.
+/// aggiunge una versione nuova; la migrazione la fa SwiftData da sola (un piano
+/// senza stage la bloccherebbe, e l'archivio non si aprirebbe più).
 enum SchemaV1: VersionedSchema {
     static var versionIdentifier: Schema.Version {
         Schema.Version(1, 0, 0)
@@ -24,16 +24,5 @@ enum SchemaV1: VersionedSchema {
             ProgressPhoto.self,
             BodyMeasurement.self
         ]
-    }
-}
-
-/// Il piano di migrazione dello schema.
-enum AppMigrationPlan: SchemaMigrationPlan {
-    static var schemas: [any VersionedSchema.Type] {
-        [SchemaV1.self]
-    }
-
-    static var stages: [MigrationStage] {
-        []
     }
 }

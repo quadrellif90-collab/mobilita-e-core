@@ -4,6 +4,19 @@ Il workflow `.github/workflows/ipa.yml` prende da qui la sezione della build che
 pubblicando e la usa come note della release. Se la sezione di quella build non c'è,
 usa il messaggio dell'ultimo commit.
 
+## Build 48
+
+### L'app si apre di nuovo
+
+- L'archivio non si apre più con un piano di migrazione vuoto: quel piano toglie
+  a SwiftData la migrazione leggera, e un archivio scritto da una versione
+  precedente dei modelli non si apriva, quindi l'app si chiudeva all'avvio.
+- Se l'archivio non si apre lo stesso, l'app prova lo schema semplice e poi un
+  archivio vuoto in memoria, e lo dice in Impostazioni → iCloud: meglio un'app
+  senza dati di un'app che non parte.
+- Il controllo degli aggiornamenti non parte più all'avvio: si fa aprendo
+  Impostazioni → Informazioni, o con «Controlla aggiornamenti».
+
 ## Build 47
 
 ### Il widget del recupero

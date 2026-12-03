@@ -565,6 +565,9 @@ struct SettingsView: View {
             .onAppear {
                 updateProgramReminders()
             }
+            .task {
+                await updates.check()
+            }
             .onChange(of: programReminder) { _, _ in
                 updateProgramReminders()
             }

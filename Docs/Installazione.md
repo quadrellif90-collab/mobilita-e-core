@@ -4,7 +4,7 @@ L'app non passa dall'App Store: si installa sul telefono e si aggiorna sopra la 
 
 Cosa è cambiato in ogni versione è in [`CHANGELOG.md`](../CHANGELOG.md); il resto dell'app è in [`README.md`](../README.md).
 
-**Aggiornare.** L'app si accorge delle build nuove: una volta al giorno legge l'ultima release del repository pubblico e, se è più recente, lo segnala in fondo a Schede e in Impostazioni → Informazioni con il link per scaricare l'IPA. Il controllo si può forzare da lì, non richiede un account e non manda nessun dato.
+**Aggiornare.** Aprendo Impostazioni (o con «Controlla aggiornamenti», al massimo una volta al giorno) l'app legge l'ultima release del repository pubblico e, se è più recente, lo segnala in fondo a Schede e in Impostazioni → Informazioni con il link per scaricare l'IPA. Il controllo non richiede un account e non manda nessun dato.
 
 Ci sono due strade.
 
