@@ -4,6 +4,16 @@ Il workflow `.github/workflows/ipa.yml` prende da qui la sezione della build che
 pubblicando e la usa come note della release. Se la sezione di quella build non c'è,
 usa il messaggio dell'ultimo commit.
 
+## Build 50
+
+### iCloud solo dove c'è
+
+- Sul simulatore l'app non chiede più il database iCloud, che lì non c'è: la
+  richiesta faceva fermare l'app prima di partire, e con lei i test in CI
+  finivano in errore. I dati restano nell'archivio locale del simulatore.
+- In CI girano solo i test dell'app, in variante SIDELOAD: quelli
+  dell'interfaccia chiedono un'app firmata e si fermavano prima di partire.
+
 ## Build 49
 
 ### Le indicazioni del fisioterapista

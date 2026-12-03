@@ -123,6 +123,9 @@ jobs:
       # I test vengono dopo la release: se qualcuno fallisce la build è già
       # pubblicata, ma il rosso resta visibile su GitHub. Lo schema condiviso
       # (xcshareddata) dichiara l'azione di test, che uno schema generato non ha.
+      # Girano solo i test dell'app, in variante SIDELOAD: i test dell'interfaccia
+      # chiedono un'app firmata e sul simulatore di CI si fermavano prima di
+      # partire (l'app non apriva un contenitore iCloud che non c'è).
       - name: Test dell'app
         run: |
           set -o pipefail
@@ -132,6 +135,8 @@ jobs:
             -scheme "Mobilità e Core" \
             -configuration Debug \
             -destination 'platform=iOS Simulator,name=iPhone 16' \
+            -only-testing:"Mobilità e CoreTests" \
             -derivedDataPath build-tests \
+            SWIFT_ACTIVE_COMPILATION_CONDITIONS=SIDELOAD \
             CODE_SIGNING_ALLOWED=NO \
             CODE_SIGNING_REQUIRED=NO

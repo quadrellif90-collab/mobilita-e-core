@@ -85,11 +85,21 @@ enum CloudSync {
 
     /// Nella variante per il sideload iCloud non c'è: il database sta solo sul
     /// telefono, così l'app non chiede un contenitore che non può esistere.
+    /// Anche sul simulatore iCloud non c'è, e chiederlo faceva chiudere l'app
+    /// (i test in CI si fermavano prima di partire).
     private static var allowsCloud: Bool {
 #if SIDELOAD
         return false
 #else
+        return !isSimulator
+#endif
+    }
+
+    private static var isSimulator: Bool {
+#if targetEnvironment(simulator)
         return true
+#else
+        return false
 #endif
     }
 }

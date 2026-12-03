@@ -208,6 +208,7 @@ Si importa da **Schede → + → Importa scheda**. Gli esercizi non più present
 - I dati stanno sul dispositivo e, se iCloud è attivo, nel **database privato** dell'utente: nessun server dell'app.
 - In Apple Salute le sessioni si scrivono come allenamento e il respiro guidato come minuti di consapevolezza, solo se dai il permesso; l'app legge battito a riposo, variabilità, sonno, allenamenti e peso, e nient'altro.
 - Il profilo (età, altezza, peso e infortuni) sta nelle preferenze del telefono e non passa da nessun server: generatore e consigli lo leggono senza uscire dal dispositivo.
+- Sul simulatore il database resta locale: iCloud lì non c'è, e l'app non lo chiede (chiederlo la faceva fermare prima di partire).
 - Le dimostrazioni online sono un catalogo pubblico di wger.de (CC BY-SA 4): l'immagine e il video arrivano da internet e la cache del catalogo resta sul telefono, fuori dal backup.
 - Nessun account, nessun tracciamento, nessuna pubblicità. Le GIF restano nell'archivio dell'app e viaggiano con la sincronizzazione.
 - Le notifiche sono locali: nessun server, si spengono dall'interruttore o dalle impostazioni di iOS.
@@ -226,7 +227,7 @@ Per installare su un dispositivo reale serve abilitare iCloud per l'App ID:
 
 **Build dell'IPA**: il workflow [`.github/workflows/ipa.yml`](.github/workflows/ipa.yml) compila per iPhone senza firma, crea `MobilitaECore.ipa`, lo allega alla release `ipa-build-…` con le note del file [`CHANGELOG.md`](CHANGELOG.md) e lo lascia anche come artefatto. Parte da solo a ogni push su `main` o a mano da **Actions → IPA → Run workflow**. Una sola run per volta: un push nuovo annulla quella rimasta in coda, così le richieste non si accumulano sui pochi runner macOS.
 
-**Test**: dopo la release, lo stesso job esegue `xcodebuild test` sul simulatore con lo schema condiviso in `xcshareddata/xcschemes/Mobilità e Core.xcscheme` (uno schema generato non avrebbe l'azione di test). La suite copre profilo, generatore, piano di quattro settimane, consigli di recupero, routine di oggi, ripresa della sessione, sforzo per esercizio, settimana alleggerita, traguardi, CSV e cache dei modelli. Se un test fallisce la build è già pubblicata, ma il rosso resta visibile su GitHub. Da Xcode: Product → Test.
+**Test**: dopo la release, lo stesso job esegue i test dell'app (`xcodebuild test` con `-only-testing` e variante `SIDELOAD`) sul simulatore, con lo schema condiviso in `xcshareddata/xcschemes/Mobilità e Core.xcscheme` (uno schema generato non avrebbe l'azione di test). La suite copre profilo, generatore, piano di quattro settimane, consigli di recupero, routine di oggi, ripresa della sessione, sforzo per esercizio, settimana alleggerita, traguardi, movimenti e fisioterapista, CSV e cache dei modelli. Se un test fallisce la build è già pubblicata, ma il rosso resta visibile su GitHub. I test dell'interfaccia non girano in CI: chiedono un'app firmata e si fermano prima di partire. Da Xcode: Product → Test.
 
 ---
 
