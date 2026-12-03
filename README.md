@@ -52,7 +52,7 @@ Vuoi compilarlo da te? Apri `Mobilità e Core.xcodeproj` in Xcode, scegli un sim
 | **Profilo** | Età, altezza e peso, esperienza, giorni e minuti, obiettivo e distretti da proteggere; da qui arrivano generatore e consigli |
 | **Libreria** | 114 esercizi con distretto, categoria, obiettivi e istruzioni, filtri, preferiti, «I miei attrezzi», esercizi tuoi, GIF, video |
 | **Dettaglio esercizio** | Tecnica, errori comuni, respiro, più facile e più difficile, dimostrazione online, progressi, la prossima volta, confronto |
-| **Player** | Countdown, intervalli lavoro/riposo, serie e ripetizioni, pausa, salto, beep, voce che guida, Live Activity, ripresa della sessione |
+| **Player** | Countdown, intervalli lavoro/riposo, serie e ripetizioni, pausa, salto, beep, voce che guida, Live Activity con i comandi, ripresa della sessione |
 | **Storico** | Sessioni per giorno, dettaglio, calendario, record, confronti, ripeti, esporta |
 | **Statistiche** | Grafici, distretti, obiettivi, attrezzi, report del mese, confronto mesi, il tuo anno, la costanza, la mappa del corpo |
 | **Impostazioni** | Player, profilo personale, primo avvio, promemoria, attrezzi che hai, backup, iCloud, integrazioni, aggiornamenti |
@@ -63,7 +63,7 @@ Vuoi compilarlo da te? Apri `Mobilità e Core.xcodeproj` in Xcode, scegli un sim
 - Voce che guida: dalle impostazioni un interruttore fa dire alla voce di sistema in italiano l'esercizio, la serie, il target e il recupero («Serie 2 di 3, 12 ripetizioni»), con la musica che si abbassa invece di fermarsi.
 - Schermo sempre acceso durante la sessione.
 - Sessione ripresa: se l'app si chiude a metà, il player ha già salvato il punto di ripresa a ogni passo e in Schede compare «Sessione interrotta» con «Riprendi», che riparte in pausa dallo stesso esercizio con serie e tempo già fatti.
-- Sessione in corso fuori dall'app: la schermata di blocco e la Dynamic Island mostrano fase, esercizio, serie e il tempo che scorre, con «In pausa» quando il player è fermo.
+- Sessione in corso fuori dall'app: la schermata di blocco e la Dynamic Island mostrano fase, esercizio, serie e il tempo che scorre, con «In pausa» quando il player è fermo e tre pulsanti — Pausa/Riprendi, Salta il passo e +15 s di recupero.
 - Allenamento libero: scegli gli esercizi al volo, imposta serie e recuperi, parti subito — senza creare una scheda.
 - Timer a intervalli: lavoro, recupero e giri senza esercizi, con lo stesso player e la sessione «Timer intervalli» nello storico.
 - Respiro guidato: schemi 4-4-4-4, 4-7-8 e 6-6 con cerchio che si allarga e si stringe e vibrazione a ogni cambio di fase.
@@ -260,6 +260,7 @@ Per installare su un dispositivo reale serve abilitare iCloud per l'App ID:
 - Traguardi: in «Il tuo anno» (da Statistiche) la card deve mostrare i dieci obiettivi e sbloccare «La prima volta» dopo la prima sessione.
 - Peso: con il peso registrato in Salute, apri Profilo e usa «Usa il peso di Salute»: il campo Peso deve aggiornarsi.
 - Fisioterapista: nel Profilo metti «Ginocchia», «trazione da fare» e «spinta da evitare», poi genera la settimana: gli esercizi di sola spinta devono restare fuori e quelli di trazione devono venire per primi; in Libreria il filtro «Trazione» deve dare i rematori.
+- Comandi nella Live Activity: avvia una scheda, blocca lo schermo e premi «Pausa»: il tempo nel player deve fermarsi; «+15 s» deve allungare il recupero e «Salta il passo» deve passare al successivo.
 - Profilo: metti «Ginocchia» fra i distretti da proteggere e genera la settimana: gli esercizi su quel distretto non devono comparire (tranne la mobilità), e i giorni devono partire dai valori del profilo.
 - Avvia una scheda: countdown, serie, recuperi, pausa, salto, riepilogo e voce nello Storico.
 - Cerca la dimostrazione online di un esercizio e salvala: deve comparire nel player.

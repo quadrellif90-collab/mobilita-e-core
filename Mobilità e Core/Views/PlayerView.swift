@@ -44,6 +44,26 @@ struct PlayerView: View {
             player.start()
             startLiveActivity()
         }
+        .task {
+            // I pulsanti della Live Activity lasciano un comando qui: si legge
+            // ogni quarto di secondo, senza aprire un'altra schermata.
+            while !Task.isCancelled {
+                try? await Task.sleep(for: .milliseconds(300))
+                guard !player.isFinished else { return }
+                guard let command = TodayWidgetStore.takeCommand() else { continue }
+
+                switch command {
+                case "togglePause":
+                    player.togglePause()
+                case "skipStep":
+                    player.skipCurrentStep()
+                case "longerRest":
+                    player.extend(by: 15)
+                default:
+                    break
+                }
+            }
+        }
         .onDisappear {
             UIApplication.shared.isIdleTimerDisabled = false
             player.stop()

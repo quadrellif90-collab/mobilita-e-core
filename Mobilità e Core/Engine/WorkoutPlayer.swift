@@ -480,6 +480,15 @@ final class WorkoutPlayer {
         goToNextStep()
     }
 
+    /// Allunga il passo in corso di qualche secondo: serve al recupero, dal
+    /// pulsante «+15 s» della Live Activity.
+    func extend(by seconds: Int) {
+        guard !isFinished, !isPaused, let step = currentStep else { return }
+        guard step.kind != .countdown, !step.isCountUp else { return }
+
+        remaining = max(0, remaining) + Double(max(0, seconds))
+    }
+
     func finish() {
         guard !isFinished else { return }
         isFinished = true

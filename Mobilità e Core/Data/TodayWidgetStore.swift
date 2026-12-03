@@ -43,6 +43,15 @@ enum TodayWidgetStore {
         WidgetCenter.shared.reloadAllTimelines()
     }
 
+    /// Prende il comando lasciato dai pulsanti della Live Activity, se c'è.
+    static func takeCommand() -> String? {
+        guard let defaults = UserDefaults(suiteName: suiteName) else { return nil }
+        guard let command = defaults.string(forKey: "activityCommand") else { return nil }
+
+        defaults.removeObject(forKey: "activityCommand")
+        return command
+    }
+
     /// "Martedì": il primo giorno con una scheda dopo oggi.
     private static func nextDay(program: [Int: UUID], workouts: [Workout]) -> String {
         let today = WeeklyProgram.todayIndex()

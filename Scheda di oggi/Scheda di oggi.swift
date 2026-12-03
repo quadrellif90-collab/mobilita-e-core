@@ -1,4 +1,5 @@
 import ActivityKit
+import AppIntents
 import WidgetKit
 import SwiftUI
 import UIKit
@@ -557,6 +558,36 @@ struct PlayerActivityLockView: View {
                     .foregroundStyle(.secondary)
                     .lineLimit(1)
             }
+
+            HStack(spacing: 8) {
+                Button(intent: TogglePauseLiveIntent()) {
+                    Label(
+                        state.isPaused ? "Riprendi" : "Pausa",
+                        systemImage: state.isPaused ? "play.fill" : "pause.fill"
+                    )
+                    .font(.caption.weight(.semibold))
+                    .frame(maxWidth: .infinity)
+                }
+                .buttonStyle(.borderedProminent)
+                .tint(activityTint)
+
+                Button(intent: SkipStepLiveIntent()) {
+                    Label("Salta", systemImage: "forward.fill")
+                        .font(.caption.weight(.semibold))
+                        .frame(maxWidth: .infinity)
+                }
+                .buttonStyle(.bordered)
+                .tint(activityTint)
+
+                Button(intent: LongerRestLiveIntent()) {
+                    Label("+15 s", systemImage: "plus")
+                        .font(.caption.weight(.semibold))
+                        .frame(maxWidth: .infinity)
+                }
+                .buttonStyle(.bordered)
+                .tint(activityTint)
+            }
+            .buttonBorderShape(.capsule)
         }
         .padding(14)
     }
@@ -587,5 +618,62 @@ struct PlayerActivityTimer: View {
                 .monospacedDigit()
                 .foregroundStyle(activityTint)
         }
+    }
+}
+
+
+
+// MARK: - I pulsanti della Live Activity
+
+/// I comandi che i pulsanti della Live Activity lasciano al player, che li legge
+/// dal suo archivio condiviso: pausa, salta e +15 secondi. Non serve aprire l'app.
+enum PlayerCommand: String {
+    case togglePause
+    case skipStep
+    case longerRest
+
+    static let key = "activityCommand"
+
+    /// Scrive il comando nell'archivio condiviso con l'app.
+    func post() {
+        guard let defaults = UserDefaults(suiteName: widgetGroup) else { return }
+
+        defaults.set(rawValue, forKey: PlayerCommand.key)
+        defaults.set(Date().timeIntervalSince1970, forKey: "activityCommandAt")
+
+        WidgetCenter.shared.reloadAllTimelines()
+    }
+}
+
+struct TogglePauseLiveIntent: LiveActivityIntent {
+    static var title: LocalizedStringResource = "Pausa o riprendi"
+    static var isDiscoverable: Bool { false }
+    static var openAppWhenRun: Bool { false }
+
+    func perform() async throws -> some IntentResult {
+        PlayerCommand.togglePause.post()
+        return .result()
+    }
+}
+
+struct SkipStepLiveIntent: LiveActivityIntent {
+    static var title: LocalizedStringResource = "Salta il passo"
+    static var isDiscoverable: Bool { false }
+    static var openAppWhenRun: Bool { false }
+
+    func perform() async throws -> some IntentResult {
+        PlayerCommand.skipStep.post()
+        return .result()
+    }
+}
+
+struct LongerRestLiveIntent: LiveActivityIntent {
+    static var title: LocalizedStringResource = "Allunga il recupero di 15 secondi"
+    static var isDiscoverable: Bool { false }
+    static var openAppWhenRun: Bool { false }
+
+    func perform() async throws -> some IntentResult {
+        PlayerCommand.longerRest.post()
+        return .result()
     }
 }

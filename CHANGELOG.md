@@ -4,6 +4,18 @@ Il workflow `.github/workflows/ipa.yml` prende da qui la sezione della build che
 pubblicando e la usa come note della release. Se la sezione di quella build non c'è,
 usa il messaggio dell'ultimo commit.
 
+## Build 51
+
+### I comandi nella Live Activity
+
+- La sessione in corso, nella schermata di blocco, ha tre pulsanti:
+  **Pausa/Riprendi**, **Salta il passo** e **+15 s** di recupero. Il comando
+  resta in un archivio condiviso e il player lo legge ogni quarto di secondo,
+  senza aprire un'altra schermata.
+- Se l'app è chiusa del tutto, i pulsanti la riaprono prima di eseguire il
+  comando; con lo schermo spento iOS può sospendere l'app, quindi conviene
+  provarli con l'app aperta o appena riportata in primo piano.
+
 ## Build 50
 
 ### iCloud solo dove c'è
