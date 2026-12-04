@@ -15,16 +15,9 @@ on:
         description: "Esegui anche i test dell'app"
         type: boolean
         default: true
-  push:
-    branches: [main]
-    # Un commit che tocca solo la documentazione non ha bisogno di una build:
-    # così i runner macOS restano liberi per le modifiche all'app.
-    paths-ignore:
-      - CHANGELOG.md
-      - README.md
-      - SECURITY.md
-      - LICENSE
-      - "Docs/**"
+  # Non parte più da solo: le Actions sono bloccate da un problema di
+  # fatturazione e ogni corsa rifiutata manda un'email. Si avvia a mano da
+  # **Actions → IPA → Run workflow**. Il resto del workflow resta uguale.
 
 permissions:
   contents: write

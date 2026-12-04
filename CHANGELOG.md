@@ -4,6 +4,24 @@ Il workflow `.github/workflows/ipa.yml` prende da qui la sezione della build che
 pubblicando e la usa come note della release. Se la sezione di quella build non c'è,
 usa il messaggio dell'ultimo commit.
 
+## Build 59
+
+### La build dell'IPA si avvia solo a mano
+
+- **Il difetto**: il workflow **IPA** partiva a ogni push su `main` (tranne i commit
+  di sola documentazione). GitHub rifiuta i job per un problema di fatturazione
+  dell'account e **ogni corsa rifiutata manda un'email**: con la fatturazione
+  bloccata, un push qualsiasi produceva solo errori e posta.
+- **Cosa ho cambiato**: tolto il trigger `push`; resta `workflow_dispatch`, quindi
+  il workflow si avvia a mano da **Actions → IPA → Run workflow** con `runner` e
+  `tests` come prima. Il resto del workflow è uguale, `README.md` e
+  `Docs/Installazione.md` lo dicono.
+- **Cosa non cambia per l'uso**: il file `.ipa` si produce come prima quando la
+  build è verde (release `ipa-build-…` e artefatto); i test dell'app girano nello
+  stesso job; i commit di sola documentazione non avevano build.
+- **Se le Actions vengono riaccese** (GitHub → Settings → Billing), rimettere
+  `push: branches: [main]` nel blocco `on:` riporta l'avvio automatico.
+
 ## Build 58
 
 ### I dischi sul bilanciere e il massimo stimato
@@ -20,6 +38,8 @@ usa il messaggio dell'ultimo commit.
 - Nei record, sotto il peso di ogni esercizio, «massimo stimato» stima il
   massimo per una ripetizione dal peso più alto fatto e dalle ripetizioni di
   quella volta: è una stima, non una prova massimale.
+- Nel dettaglio di una sessione la stessa stima compare sotto il peso migliore
+  di ogni esercizio, con le ripetizioni di quella sessione.
 
 ## Build 57
 
