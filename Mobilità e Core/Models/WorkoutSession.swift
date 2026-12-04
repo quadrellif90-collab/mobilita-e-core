@@ -83,6 +83,15 @@ struct ExerciseLog: Codable, Identifiable, Hashable {
     var bestWeightSource: Equipment? {
         setLogs.first { $0.equipment.usesWeight && $0.weightKg == bestWeightKg }?.equipment
     }
+
+    /// La stima del massimo per una ripetizione con il carico migliore delle
+    /// serie e le ripetizioni dell'esercizio: nil senza carico o in durata.
+    var oneMaxText: String? {
+        guard reps > 0, let weight = bestWeightKg, weight > 0 else { return nil }
+
+        let estimation = PlateCalculator.oneMax(weight: weight, reps: reps)
+        return "massimo stimato · \(PlateCalculator.oneMaxText(estimation))"
+    }
 }
 
 @Model

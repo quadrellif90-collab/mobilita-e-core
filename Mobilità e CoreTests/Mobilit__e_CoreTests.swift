@@ -409,6 +409,35 @@ struct ExerciseLogTests {
 
         #expect(restored.effort == 7)
     }
+
+    @Test func oneMaxUsesTheBestWeight() {
+        let log = ExerciseLog(
+            exerciseID: "ton-squat",
+            name: "Squat",
+            symbol: "figure",
+            sets: 3,
+            reps: 5,
+            seconds: 0,
+            setLogs: [SetLog(equipment: .manubri, weightKg: 100)]
+        )
+
+        #expect(log.bestWeightKg == 100)
+        #expect(log.oneMaxText == "massimo stimato · 116,5 kg")
+    }
+
+    @Test func noWeightMeansNoOneMax() {
+        let log = ExerciseLog(
+            exerciseID: "anca",
+            name: "Anca",
+            symbol: "figure",
+            sets: 2,
+            reps: 0,
+            seconds: 60,
+            setLogs: [SetLog(equipment: .corpoLibero, weightKg: 0)]
+        )
+
+        #expect(log.oneMaxText == nil)
+    }
 }
 
 // MARK: - CSV

@@ -255,6 +255,13 @@ struct SessionDetailView: View {
                         .font(.caption2)
                         .foregroundStyle(.secondary)
                 }
+                if let oneMax = entry.oneMaxText {
+                    Text(oneMax)
+                        .font(.caption2)
+                        .foregroundStyle(Palette.accent)
+                        .lineLimit(1)
+                        .minimumScaleFactor(0.8)
+                }
             }
 
             Spacer(minLength: 6)
