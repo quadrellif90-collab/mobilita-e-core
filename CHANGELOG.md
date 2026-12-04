@@ -22,6 +22,13 @@ usa il messaggio dell'ultimo commit.
 - **Se le Actions vengono riaccese** (GitHub → Settings → Billing), rimettere
   `push: branches: [main]` nel blocco `on:` riporta l'avvio automatico.
 
+### Il massimo stimato anche nel dettaglio della sessione
+
+- Nel dettaglio di una sessione la stessa stima compare sotto il peso migliore
+  di ogni esercizio, con le ripetizioni di quella sessione.
+- È la build 59 perché la 58 era già pubblicata senza questa riga: il numero
+  cresce a ogni rilascio, e la release `ipa-build-59` parte a mano.
+
 ## Build 58
 
 ### I dischi sul bilanciere e il massimo stimato
@@ -38,8 +45,6 @@ usa il messaggio dell'ultimo commit.
 - Nei record, sotto il peso di ogni esercizio, «massimo stimato» stima il
   massimo per una ripetizione dal peso più alto fatto e dalle ripetizioni di
   quella volta: è una stima, non una prova massimale.
-- Nel dettaglio di una sessione la stessa stima compare sotto il peso migliore
-  di ogni esercizio, con le ripetizioni di quella sessione.
 
 ## Build 57
 
