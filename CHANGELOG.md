@@ -4,6 +4,20 @@ Il workflow `.github/workflows/ipa.yml` prende da qui la sezione della build che
 pubblicando e la usa come note della release. Se la sezione di quella build non c'è,
 usa il messaggio dell'ultimo commit.
 
+## Build 58
+
+### I dischi sul bilanciere e il massimo stimato
+
+- Nel dettaglio di una scheda, sotto il peso, «Calcola i dischi» dice quanti
+  chili per lato servono: con il bilanciere scelto (olimpico, tecnico, EZ o
+  nessuno), i dischi che hai (25, 20, 15, 10, 5, 2,5, 1,25, 0,5) e il totale
+  con il bilanciere. Se il peso non si raggiunge lo dice, con quanti chili
+  restano fuori; «Usa questo peso» lo scrive nella scheda.
+- Nella stessa schermata il massimo per una ripetizione si stima da peso,
+  ripetizioni e ripetizioni in riserva (Epley), con le percentuali del massimo
+  e le ripetizioni che ci stanno a ogni gradino (100%…60%).
+- Il calcolo resta sul telefono e non cambia serie né recuperi: solo il peso.
+
 ## Build 57
 
 ### La zona si sceglie sul corpo, fino ai piccoli muscoli

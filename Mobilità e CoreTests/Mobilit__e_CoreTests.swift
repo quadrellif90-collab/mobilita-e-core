@@ -662,6 +662,71 @@ struct MuscleSpotTests {
     }
 }
 
+// MARK: - Calcolatore dischi
+
+struct PlateCalculatorTests {
+    @Test func hundredKilosAreAHundred() {
+        let result = PlateCalculator.loads(for: 100, bar: .olimpico)
+
+        #expect(result.plates == [25, 15])
+        #expect(result.leftover == 0)
+        #expect(PlateCalculator.total(result.plates, bar: .olimpico) == 100)
+    }
+
+    @Test func smallPlatesFillTheRest() {
+        let result = PlateCalculator.loads(for: 22.5, bar: .olimpico)
+
+        #expect(result.plates == [1.25])
+        #expect(result.leftover == 0)
+    }
+
+    @Test func halfKilosCount() {
+        let result = PlateCalculator.loads(for: 21, bar: .olimpico)
+
+        #expect(result.plates == [0.5])
+    }
+
+    @Test func unreachableWeightSaysHowMuchIsLeft() {
+        let result = PlateCalculator.loads(for: 20.5, bar: .olimpico)
+
+        #expect(result.plates.isEmpty)
+        #expect(result.leftover == 0.5)
+    }
+
+    @Test func lighterThanTheBarHasNoPlates() {
+        let result = PlateCalculator.loads(for: 17, bar: .olimpico)
+
+        #expect(result.plates.isEmpty)
+        #expect(result.leftover == 3)
+    }
+
+    @Test func onlyThePlatesYouHave() {
+        let result = PlateCalculator.loads(for: 100, bar: .olimpico, available: [20, 10])
+
+        #expect(result.plates == [20, 20])
+        #expect(result.leftover == 0)
+    }
+
+    @Test func oneMaxUsesEpley() {
+        #expect(PlateCalculator.oneMax(weight: 100, reps: 5) == 116.5)
+        #expect(PlateCalculator.oneMax(weight: 100, reps: 5, rir: 2) == 123.5)
+        #expect(PlateCalculator.oneMax(weight: 0, reps: 5) == 0)
+    }
+
+    @Test func percentagesFollowTheMax() {
+        #expect(PlateCalculator.steps.count == 9)
+        #expect(PlateCalculator.steps.first?.percent == 100)
+        #expect(PlateCalculator.steps.first?.reps == 1)
+    }
+
+    @Test func barNamesAndWeights() {
+        #expect(BarType.olimpico.kg == 20)
+        #expect(BarType.tecnico.kg == 15)
+        #expect(BarType.ez.kg == 10)
+        #expect(BarType.nessuno.kg == 0)
+    }
+}
+
 // MARK: - Traguardi
 
 struct AchievementTests {

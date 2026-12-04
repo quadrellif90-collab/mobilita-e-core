@@ -99,6 +99,13 @@ struct BlockSettingsView: View {
                             Text("kg")
                                 .foregroundStyle(.secondary)
                         }
+
+                        NavigationLink {
+                            PlateCalculatorView(weight: $weight)
+                        } label: {
+                            Label("Calcola i dischi", systemImage: "circle.grid.3x3")
+                                .font(.subheadline.weight(.semibold))
+                        }
                     }
                 }
 
