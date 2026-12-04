@@ -2,8 +2,29 @@ name: IPA
 
 on:
   workflow_dispatch:
+    inputs:
+      runner:
+        description: "Runner macOS da usare"
+        type: choice
+        default: macos-15
+        options:
+          - macos-15
+          - macos-26
+          - macos-15-intel
+      tests:
+        description: "Esegui anche i test dell'app"
+        type: boolean
+        default: true
   push:
     branches: [main]
+    # Un commit che tocca solo la documentazione non ha bisogno di una build:
+    # così i runner macOS restano liberi per le modifiche all'app.
+    paths-ignore:
+      - CHANGELOG.md
+      - README.md
+      - SECURITY.md
+      - LICENSE
+      - "Docs/**"
 
 permissions:
   contents: write
@@ -17,13 +38,18 @@ concurrency:
 
 jobs:
   ipa:
-    runs-on: macos-15
+    # Il runner standard macOS di un repository pubblico è gratuito e illimitato:
+    # la quota di 2.000 minuti al mese vale per i repository privati, non per
+    # questo. Se il runner scelto resta in coda troppo a lungo, lancia a mano
+    # «IPA → Run workflow» e scegli un'altra voce: le immagini macOS hanno code
+    # diverse, e una parte più volentieri dell'altra.
+    runs-on: ${{ inputs.runner || 'macos-15' }}
     timeout-minutes: 120
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
           persist-credentials: false
-          fetch-depth: 0
+          fetch-depth: 2
 
       - name: Versioni di Xcode disponibili
         run: |
@@ -49,6 +75,15 @@ jobs:
           <dict/>
           </plist>
           PLIST
+
+      # La compilazione riparte dai file già compilati della build prima:
+      # qualche minuto in meno a ogni run, con lo stesso risultato.
+      - name: Cache della compilazione
+        uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4
+        with:
+          path: build
+          key: derived-${{ runner.os }}-${{ hashFiles('Mobilità e Core.xcodeproj/project.pbxproj') }}
+          restore-keys: derived-${{ runner.os }}-
 
       - name: Compila per iPhone, senza firma
         run: |
@@ -106,7 +141,9 @@ jobs:
           name: MobilitaECore
           path: MobilitaECore.ipa
           if-no-files-found: error
-          retention-days: 30
+          # Una settimana basta: il file resta nella release, e l'archivio della
+          # run non occupa lo spazio degli artefatti per un mese intero.
+          retention-days: 7
 
       - name: Pubblica la release con le note
         env:
@@ -126,7 +163,9 @@ jobs:
       # Girano solo i test dell'app, in variante SIDELOAD: i test dell'interfaccia
       # chiedono un'app firmata e sul simulatore di CI si fermavano prima di
       # partire (l'app non apriva un contenitore iCloud che non c'è).
+      # Sui push girano da soli; lanciando a mano si possono saltare.
       - name: Test dell'app
+        if: ${{ github.event_name == 'push' || inputs.tests }}
         run: |
           set -o pipefail
           xcrun simctl list devices available | head -n 40 || true
