@@ -21,6 +21,8 @@ struct ExerciseRecord: Identifiable {
     let lastDate: Date
     let bestWeightKg: Double?
     let bestWeightEquipment: Equipment?
+    /// Le ripetizioni fatte con il peso più alto.
+    let bestWeightReps: Int
 
     var id: String { exerciseID }
 
@@ -45,6 +47,20 @@ struct ExerciseRecord: Identifiable {
         let name = bestWeightEquipment?.shortTitle ?? "Manubri"
         return "\(name) · \(BlockPlan.formattedWeight(weight)) kg"
     }
+
+    /// "massimo stimato · 116,5 kg" dal peso e dalle ripetizioni del record:
+    /// è una stima di Epley, non una prova massimale.
+    var oneMaxText: String? {
+        guard
+            !isDuration,
+            let weight = bestWeightKg,
+            weight > 0,
+            bestWeightReps > 0
+        else { return nil }
+
+        let estimation = PlateCalculator.oneMax(weight: weight, reps: bestWeightReps)
+        return "massimo stimato · \(PlateCalculator.oneMaxText(estimation))"
+    }
 }
 
 enum SessionAnalytics {
@@ -60,6 +76,20 @@ enum SessionAnalytics {
                 let exercise = library[entry.exerciseID]
                 let existing = builders[entry.exerciseID]
                 let isDuration = exercise?.mode == .durata || (entry.reps == 0 && entry.seconds > 0)
+
+                // Il peso più alto del record, con le ripetizioni fatte lì:
+                // la stima del massimo usa quelle, non le ripetizioni migliori.
+                let weight = entry.bestWeightKg ?? 0
+                let previous = existing?.bestWeightKg ?? 0
+                let weightReps: Int
+
+                if weight > previous {
+                    weightReps = entry.reps
+                } else if weight == previous {
+                    weightReps = max(existing?.bestWeightReps ?? 0, entry.reps)
+                } else {
+                    weightReps = existing?.bestWeightReps ?? 0
+                }
 
                 builders[entry.exerciseID] = ExerciseRecord(
                     exerciseID: entry.exerciseID,
@@ -78,7 +108,8 @@ enum SessionAnalytics {
                         existing?.bestWeightKg ?? 0,
                         entry.bestWeightKg ?? 0
                     ),
-                    bestWeightEquipment: existing?.bestWeightEquipment ?? entry.bestWeightSource
+                    bestWeightEquipment: existing?.bestWeightEquipment ?? entry.bestWeightSource,
+                    bestWeightReps: weightReps
                 )
             }
         }

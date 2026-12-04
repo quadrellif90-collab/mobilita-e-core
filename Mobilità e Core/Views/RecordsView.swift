@@ -212,6 +212,14 @@ struct RecordsView: View {
                     .foregroundStyle(.secondary)
                     .lineLimit(1)
                     .minimumScaleFactor(0.8)
+
+                    if let oneMax = record.oneMaxText {
+                        Text(oneMax)
+                            .font(.caption2)
+                            .foregroundStyle(Palette.accent)
+                            .lineLimit(1)
+                            .minimumScaleFactor(0.8)
+                    }
                 }
 
                 Spacer()

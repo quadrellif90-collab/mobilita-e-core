@@ -17,6 +17,9 @@ usa il messaggio dell'ultimo commit.
   ripetizioni e ripetizioni in riserva (Epley), con le percentuali del massimo
   e le ripetizioni che ci stanno a ogni gradino (100%…60%).
 - Il calcolo resta sul telefono e non cambia serie né recuperi: solo il peso.
+- Nei record, sotto il peso di ogni esercizio, «massimo stimato» stima il
+  massimo per una ripetizione dal peso più alto fatto e dalle ripetizioni di
+  quella volta: è una stima, non una prova massimale.
 
 ## Build 57
 
