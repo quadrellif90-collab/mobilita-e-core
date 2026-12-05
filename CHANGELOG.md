@@ -6,28 +6,30 @@ usa il messaggio dell'ultimo commit.
 
 ## Build 59
 
-### La build dell'IPA si avvia solo a mano
+### La build dell'IPA riparte a ogni push
 
-- **Il difetto**: il workflow **IPA** partiva a ogni push su `main` (tranne i commit
-  di sola documentazione). GitHub rifiuta i job per un problema di fatturazione
-  dell'account e **ogni corsa rifiutata manda un'email**: con la fatturazione
-  bloccata, un push qualsiasi produceva solo errori e posta.
-- **Cosa ho cambiato**: tolto il trigger `push`; resta `workflow_dispatch`, quindi
-  il workflow si avvia a mano da **Actions → IPA → Run workflow** con `runner` e
-  `tests` come prima. Il resto del workflow è uguale, `README.md` e
-  `Docs/Installazione.md` lo dicono.
-- **Cosa non cambia per l'uso**: il file `.ipa` si produce come prima quando la
-  build è verde (release `ipa-build-…` e artefatto); i test dell'app girano nello
-  stesso job; i commit di sola documentazione non avevano build.
-- **Se le Actions vengono riaccese** (GitHub → Settings → Billing), rimettere
-  `push: branches: [main]` nel blocco `on:` riporta l'avvio automatico.
+- Il workflow **IPA** si avvia di nuovo **da solo a ogni push** su `main`: il
+  repository è **pubblico**, e i runner standard macOS dei repository pubblici
+  sono gratuiti e illimitati, quindi le build non consumano la quota di 2.000
+  minuti (quella vale per i repository privati).
+- Restano le altre difese: un commit che tocca solo `CHANGELOG.md`, `README.md`,
+  `Docs/**`, `LICENSE` o `SECURITY.md` non avvia una build; una sola run per
+  volta (un push nuovo annulla quella in coda); la compilazione riparte dai file
+  già compilati; l'artefatto resta una settimana.
+- Sui push i test dell'app girano da soli, dopo la release; lanciando a mano
+  **Actions → IPA → Run workflow** si sceglie il runner macOS (`macos-15`,
+  `macos-26`, `macos-15-intel`) e si possono saltare i test.
+- Se GitHub rifiuta una run per la fatturazione o per un limite di spesa a zero,
+  la causa è l'account (Settings → Billing), non questo repository pubblico:
+  finché resta così, si avvia a mano e il file prodotto è identico.
 
 ### Il massimo stimato anche nel dettaglio della sessione
 
 - Nel dettaglio di una sessione la stessa stima compare sotto il peso migliore
   di ogni esercizio, con le ripetizioni di quella sessione.
 - È la build 59 perché la 58 era già pubblicata senza questa riga: il numero
-  cresce a ogni rilascio, e la release `ipa-build-59` parte a mano.
+  cresce a ogni rilascio, e la release `ipa-build-59` arriva da sola con il push
+  che la pubblica.
 
 ## Build 58
 

@@ -15,9 +15,16 @@ on:
         description: "Esegui anche i test dell'app"
         type: boolean
         default: true
-  # Non parte più da solo: le Actions sono bloccate da un problema di
-  # fatturazione e ogni corsa rifiutata manda un'email. Si avvia a mano da
-  # **Actions → IPA → Run workflow**. Il resto del workflow resta uguale.
+  push:
+    branches: [main]
+    # Un commit che tocca solo la documentazione non ha bisogno di una build:
+    # così i runner macOS restano liberi per le modifiche all'app.
+    paths-ignore:
+      - CHANGELOG.md
+      - README.md
+      - SECURITY.md
+      - LICENSE
+      - "Docs/**"
 
 permissions:
   contents: write
@@ -156,9 +163,10 @@ jobs:
       # Girano solo i test dell'app, in variante SIDELOAD: i test dell'interfaccia
       # chiedono un'app firmata e sul simulatore di CI si fermavano prima di
       # partire (l'app non apriva un contenitore iCloud che non c'è).
-      # Si lanciano a mano con «Esegui anche i test» attivo; si possono saltare.
+      # Sui push girano da soli, dopo la release; lanciando a mano «Esegui anche
+      # i test» decide, e si possono saltare.
       - name: Test dell'app
-        if: ${{ inputs.tests }}
+        if: ${{ github.event_name == 'push' || inputs.tests }}
         run: |
           set -o pipefail
           xcrun simctl list devices available | head -n 40 || true
