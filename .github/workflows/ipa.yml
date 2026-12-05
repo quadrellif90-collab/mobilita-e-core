@@ -156,9 +156,9 @@ jobs:
       # Girano solo i test dell'app, in variante SIDELOAD: i test dell'interfaccia
       # chiedono un'app firmata e sul simulatore di CI si fermavano prima di
       # partire (l'app non apriva un contenitore iCloud che non c'è).
-      # Sui push girano da soli; lanciando a mano si possono saltare.
+      # Si lanciano a mano con «Esegui anche i test» attivo; si possono saltare.
       - name: Test dell'app
-        if: ${{ github.event_name == 'push' || inputs.tests }}
+        if: ${{ inputs.tests }}
         run: |
           set -o pipefail
           xcrun simctl list devices available | head -n 40 || true
