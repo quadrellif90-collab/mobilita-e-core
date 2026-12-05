@@ -90,9 +90,10 @@ struct BlockPlan: Codable, Identifiable, Hashable {
         return parts.joined(separator: " · ")
     }
 
+    /// "22,5" con la virgola italiana, come i punteggi del fastidio.
     static func formattedWeight(_ value: Double) -> String {
         if value.rounded() == value { return String(format: "%.0f", value) }
-        return String(format: "%.1f", value)
+        return String(format: "%.1f", value).replacingOccurrences(of: ".", with: ",")
     }
 
     var estimatedSeconds: Int {
