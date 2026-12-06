@@ -51,6 +51,9 @@ struct ContentView: View {
             LibraryImporter.bootstrap(context: modelContext)
             LibraryImporter.deduplicate(context: modelContext)
             openRequestedToday()
+            // Le dimostrazioni di tutti gli esercizi arrivano da sole, al primo
+            // avvio: poi il giro si ripete una volta al mese.
+            Task { await DemoSync.runIfNeeded(context: modelContext) }
             // Il primo avvio si vede solo su un telefono ancora senza dati:
             // chi aggiorna da una build vecchia non perde il programma.
             showOnboarding = !didCompleteOnboarding

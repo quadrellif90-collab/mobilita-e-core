@@ -4,6 +4,17 @@ Il workflow `.github/workflows/ipa.yml` prende da qui la sezione della build che
 pubblicando e la usa come note della release. Se la sezione di quella build non c'è,
 usa il messaggio dell'ultimo commit.
 
+## Build 62
+
+### Le dimostrazioni arrivano da sole
+
+- Al primo avvio l'app cerca e salva da sola la dimostrazione di tutti gli
+  esercizi che non ce l'hanno, dal catalogo libero, prima in italiano e poi in
+  inglese: non serve premere niente, e dopo non serve internet.
+- Il giro si ripete da solo una volta al mese e parte in secondo piano dopo la
+  libreria; se l'app si chiude a metà, riprende al prossimo avvio.
+- In Impostazioni → Libreria resta «Scarica le dimostrazioni» per rifarlo subito.
+
 ## Build 61
 
 ### Le dimostrazioni di tutti gli esercizi in un tocco
