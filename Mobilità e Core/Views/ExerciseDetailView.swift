@@ -414,6 +414,20 @@ struct ExerciseDetailView: View {
 
             VideoPickerField(videoData: videoBinding)
 
+            if exercise.hasVideo {
+                NavigationLink {
+                    TechniqueCompareView(exercise: exercise)
+                } label: {
+                    Label("Confronta con la dimostrazione", systemImage: "rectangle.split.2x1")
+                        .font(.subheadline.weight(.semibold))
+                        .frame(maxWidth: .infinity)
+                }
+                .buttonStyle(.bordered)
+                .controlSize(.large)
+                .buttonBorderShape(.capsule)
+                .tint(Palette.accent)
+            }
+
             Text("Facoltativo: serve per un filmato tuo salvato su File, in alternativa alla GIF o al link di YouTube.")
                 .font(.footnote)
                 .foregroundStyle(.secondary)

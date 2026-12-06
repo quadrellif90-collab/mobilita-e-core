@@ -4,6 +4,18 @@ Il workflow `.github/workflows/ipa.yml` prende da qui la sezione della build che
 pubblicando e la usa come note della release. Se la sezione di quella build non c'è,
 usa il messaggio dell'ultimo commit.
 
+## Build 65
+
+### Il confronto della tecnica
+
+- Nel dettaglio dell'esercizio, sotto «Video dal dispositivo», «Confronta con la
+  dimostrazione» mette affiancati il tuo video breve e la dimostrazione:
+  partono insieme, e «Ricomincia entrambi» li fa ripartire insieme.
+- Se la dimostrazione non c'è, si può cercarla nel catalogo libero (prima in
+  italiano, poi in inglese) e resta nell'esercizio; se non c'è nemmeno lì, resta
+  la GIF che aggiungi dall'editor.
+- Tutto resta sul telefono: il confronto non carica niente e non serve internet.
+
 ## Build 64
 
 ### Il riepilogo della settimana

@@ -108,7 +108,7 @@ recupero senza toccare il telefono.
 | Idea | Impatto | Sforzo | Note |
 | --- | --- | --- | --- |
 | **Carico in kg dalla stima**: «la prossima volta 3×8 al 70% = 80 kg», usando 1RM e dischi | Alto | 2–3 giorni | Chiude il cerchio fra progressione, dischi e record, senza cloud |
-| **Confronto della tecnica**: registra il tuo video e affiancalo alla dimostrazione | Alto | 3–5 giorni | On-device, nessun server: è un differenziatore vero, non un clone |
+| **Confronto della tecnica**: registra il tuo video e affiancalo alla dimostrazione | Alto | fatto | Arrivato nella build 65: nel dettaglio dell'esercizio, «Confronta con la dimostrazione» |
 | **Riepilogo della settimana** la domenica: minuti, distretti, fastidio, come stai, aderenza | Alto | fatto | Arrivato nella build 64, in Statistiche |
 | **Ri-test del movimento** ogni quattro settimane con promemoria e confronto del punteggio | Medio | 1–2 giorni | Riusa `MovementScreen` e i promemoria locali |
 | **Ritorno al carico dopo l'infortunio**: tre tappe guidate dal fastidio e dalla zona protetta | Medio | 2–3 giorni | Riusa indicazioni del fisioterapista, check-in e diario del dolore |
