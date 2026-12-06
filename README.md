@@ -19,6 +19,7 @@
   <a href="https://github.com/quadrellif90-collab/mobilita-e-core/releases/latest">⬇ Scarica</a> ·
   <a href="Docs/Installazione.md">📲 Installazione</a> ·
   <a href="CHANGELOG.md">Note di ogni build</a> ·
+  <a href="Docs/Confronto-app.md">Confronto con le altre app</a> ·
   <a href="#funzioni">Funzioni</a> ·
   <a href="#struttura">Struttura</a> ·
   <a href="#dati-privacy-e-icloud">Privacy</a> ·
@@ -241,6 +242,7 @@ Per installare su un dispositivo reale serve abilitare iCloud per l'App ID:
 - [Note di ogni build](CHANGELOG.md): cosa è cambiato in ogni versione pubblicata.
 - [Licenza](LICENSE) e [regole su dati e segnalazioni](SECURITY.md).
 - [Esempio di scheda](Docs/Esempio-scheda.json): il file da importare in Schede.
+- [Confronto con le app del settore](Docs/Confronto-app.md): cosa hanno le altre nove app, cosa c'è qui e cosa resta da fare, con le idee per andare oltre.
 
 ---
 

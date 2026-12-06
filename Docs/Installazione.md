@@ -2,7 +2,7 @@
 
 L'app non passa dall'App Store: si installa sul telefono e si aggiorna sopra la versione che hai già, senza disinstallarla e senza perdere i dati (schede, esercizi personali, storico, misure, foto, chiave di Intervals).
 
-Cosa è cambiato in ogni versione è in [`CHANGELOG.md`](../CHANGELOG.md); il resto dell'app è in [`README.md`](../README.md).
+Cosa è cambiato in ogni versione è in [`CHANGELOG.md`](../CHANGELOG.md); il resto dell'app è in [`README.md`](../README.md), e il confronto con le altre app del settore è in [`Confronto-app.md`](Confronto-app.md).
 
 **Aggiornare.** Aprendo Impostazioni (o con «Controlla aggiornamenti», al massimo una volta al giorno) l'app legge l'ultima release del repository pubblico e, se è più recente, lo segnala in fondo a Schede e in Impostazioni → Informazioni con il link per scaricare l'IPA. Il controllo non richiede un account e non manda nessun dato.
 
