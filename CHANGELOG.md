@@ -4,6 +4,20 @@ Il workflow `.github/workflows/ipa.yml` prende da qui la sezione della build che
 pubblicando e la usa come note della release. Se la sezione di quella build non c'è,
 usa il messaggio dell'ultimo commit.
 
+## Build 61
+
+### Le dimostrazioni di tutti gli esercizi in un tocco
+
+- In Impostazioni → Libreria c'è **«Scarica le dimostrazioni»**: cerca nel
+  catalogo libero la dimostrazione di **tutti gli esercizi** che non ce l'hanno,
+  prima in italiano e poi in inglese, e la salva nell'esercizio (immagine o GIF).
+- Il giro dice quante ne ha trovate («Dimostrazioni salvate: 87 nuove su 114
+  esercizi senza»); una volta salvate non serve internet, e chi non ha una
+  corrispondenza nel catalogo resta con la ricerca online e con YouTube.
+- Le immagini sono di **wger.de (CC BY-SA 4)**, con autore e fonte: la nota in
+  Impostazioni → Libreria lo dice, e ogni esercizio può comunque avere la GIF
+  caricata dall'editor.
+
 ## Build 60
 
 ### La dimostrazione si cerca prima in italiano

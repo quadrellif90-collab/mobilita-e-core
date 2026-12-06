@@ -14,6 +14,8 @@ struct SettingsView: View {
     @Query private var exercises: [Exercise]
 
     @State private var libraryNote: String?
+    @State private var demoNote: String?
+    @State private var syncingDemos = false
 
     @AppStorage("playerSound") private var sound = true
     @AppStorage("playerHaptics") private var haptics = true
@@ -114,6 +116,46 @@ struct SettingsView: View {
             Link(title, destination: url)
         } else {
             Text(title)
+        }
+    }
+
+    /// Cerca e salva la dimostrazione di tutti gli esercizi che non ce l'hanno,
+    /// prima in italiano e poi in inglese, dal catalogo libero di wger.de.
+    private func syncDemos() {
+        guard !syncingDemos else { return }
+
+        syncingDemos = true
+        demoNote = "Cerco le dimostrazioni di \(exercises.count) esercizi nel catalogo libero…"
+
+        Task {
+            let missing = exercises.filter { $0.gifData == nil }
+
+            guard !missing.isEmpty else {
+                syncingDemos = false
+                demoNote = "Tutti gli esercizi hanno già la loro dimostrazione."
+                return
+            }
+
+            let found = await DemoLibrary.shared.matches(for: missing.map(\.name))
+            var saved = 0
+
+            for exercise in missing {
+                guard
+                    let demo = found[exercise.name],
+                    let url = demo.image,
+                    let (data, _) = try? await URLSession.shared.data(from: url)
+                else { continue }
+
+                exercise.gifData = data
+                ExerciseImageCache.clear(uid: exercise.uid)
+                saved += 1
+            }
+
+            try? modelContext.save()
+            syncingDemos = false
+            demoNote = saved == 0
+                ? "Nessuna dimostrazione nuova: i \(missing.count) esercizi senza non hanno una corrispondenza nel catalogo."
+                : "Dimostrazioni salvate: \(saved) nuove su \(missing.count) esercizi senza."
         }
     }
 
@@ -495,6 +537,28 @@ struct SettingsView: View {
                     } label: {
                         Label("Ricarica la libreria", systemImage: "arrow.clockwise")
                     }
+
+                    Button {
+                        syncDemos()
+                    } label: {
+                        Label(
+                            syncingDemos ? "Cerco le dimostrazioni…" : "Scarica le dimostrazioni",
+                            systemImage: "photo.on.rectangle.angled"
+                        )
+                    }
+                    .disabled(syncingDemos || exercises.isEmpty)
+
+                    if let demoNote {
+                        Text(demoNote)
+                            .font(.footnote)
+                            .foregroundStyle(.secondary)
+                            .fixedSize(horizontal: false, vertical: true)
+                    }
+
+                    Text("Le dimostrazioni arrivano dal catalogo libero wger.de (CC BY-SA 4, con autore e fonte): restano nell'esercizio, una volta scaricate non serve internet.")
+                        .font(.footnote)
+                        .foregroundStyle(.secondary)
+                        .fixedSize(horizontal: false, vertical: true)
 
                     if let libraryNote {
                         Text(libraryNote)

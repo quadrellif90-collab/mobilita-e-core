@@ -55,7 +55,7 @@ Vuoi compilarlo da te? Apri `Mobilità e Core.xcodeproj` in Xcode, scegli un sim
 | **Player** | Countdown, intervalli lavoro/riposo, serie e ripetizioni, pausa, salto, beep, voce che guida, Live Activity con i comandi, ripresa della sessione |
 | **Storico** | Sessioni per giorno, dettaglio con il massimo stimato, calendario, record con il massimo stimato, confronti, ripeti, esporta |
 | **Statistiche** | Grafici, distretti, obiettivi, attrezzi, report del mese, confronto mesi, il tuo anno, la costanza, la mappa del corpo |
-| **Impostazioni** | Player, profilo personale, primo avvio, promemoria, attrezzi che hai, backup, iCloud, integrazioni, aggiornamenti |
+| **Impostazioni** | Player, profilo personale, primo avvio, promemoria, attrezzi che hai, dimostrazioni degli esercizi, backup, iCloud, integrazioni, aggiornamenti |
 
 ### Allenamento
 
@@ -267,6 +267,7 @@ Per installare su un dispositivo reale serve abilitare iCloud per l'App ID:
 - Comandi nella Live Activity: avvia una scheda, blocca lo schermo e premi «Pausa»: il tempo nel player deve fermarsi; «+15 s» deve allungare il recupero e «Salta il passo» deve passare al successivo.
 - Profilo: metti «Ginocchia» fra i distretti da proteggere e genera la settimana: gli esercizi su quel distretto non devono comparire (tranne la mobilità), e i giorni devono partire dai valori del profilo.
 - Calcolo dischi: apri una scheda, tocca un esercizio con i pesi e «Calcola i dischi»: con il bilanciere olimpico e 100 kg deve dire «25 + 15 kg» per lato e 100 kg in tutto; con 100 kg × 5 ripetizioni il massimo stimato deve dire 116,5 kg e il 60% 69,9 kg; nei record la stima deve comparire sotto il peso più alto, e nel dettaglio di una sessione sotto il peso migliore di ogni esercizio.
+- Dimostrazioni: in Impostazioni → Libreria premi «Scarica le dimostrazioni»: dopo qualche minuto gli esercizi senza devono averla, e il dettaglio non deve più cercarla online. Chi non ha una corrispondenza nel catalogo la cerca online o la aggiunge dall'editor.
 - Zona sul corpo: in Profilo apri «Scegli sulla figura», passa a «Dietro» e tocca «Sovraspinato»: il riepilogo deve dire «Spalle», e con una scheda generata gli esercizi su quel distretto devono restare fuori.
 - Come stai oggi: premi «Inizia» sulla scheda di oggi e rispondi «stanco» con fastidio 5: la seduta deve partire con una serie in meno, la card in Schede deve riportare le risposte e «Cambia come stai» deve riaprire le domande; con «malattia» la seduta deve diventare di recupero.
 - Avvia una scheda: countdown, serie, recuperi, pausa, salto, riepilogo e voce nello Storico.

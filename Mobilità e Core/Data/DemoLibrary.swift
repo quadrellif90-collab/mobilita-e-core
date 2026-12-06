@@ -186,8 +186,33 @@ final class DemoLibrary {
         }
     }
 
+    /// Cerca la dimostrazione di tutti i nomi in una volta: è il giro che
+    /// riempie la libreria, prima in italiano e poi in inglese.
+    func matches(for names: [String]) async -> [String: RemoteDemo] {
+        guard !isDownloading else { return [:] }
+
+        var found: [String: RemoteDemo] = [:]
+        var downloaded: [RemoteDemo] = []
+
+        for language in Self.languages {
+            let items = await download(language: language)
+            downloaded.append(contentsOf: items)
+
+            for name in names where found[name] == nil {
+                if let demo = match(name, in: items) {
+                    found[name] = demo
+                }
+            }
+
+            if found.count == names.count { break }
+        }
+
+        merge(downloaded)
+        return found
+    }
+
     /// Scarica il catalogo di una lingua, pagina per pagina.
-    private func download(language: Int) async -> [RemoteDemo] {
+    func download(language: Int) async -> [RemoteDemo] {
         let decoder = JSONDecoder()
         decoder.keyDecodingStrategy = .convertFromSnakeCase
 
