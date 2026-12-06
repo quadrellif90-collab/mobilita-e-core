@@ -44,6 +44,11 @@ final class DemoLibrary {
     private static let pageSize = 100
     private static let pageLimit = 60
 
+    /// Le lingue del catalogo che si provano, in ordine: prima l'italiano (13),
+    /// poi l'inglese (2). Prima si cercava nell'inglese (2) e i nomi italiani
+    /// non trovavano quasi mai la loro dimostrazione.
+    private static let languages = [13, 2]
+
     private init() {
         let folder = FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask).first
             ?? FileManager.default.temporaryDirectory
@@ -75,8 +80,8 @@ final class DemoLibrary {
         }
     }
 
-    /// Cerca la dimostrazione pagina per pagina e si ferma alla prima che trova,
-    /// così non scarica tutto il catalogo se non serve.
+    /// Cerca la dimostrazione pagina per pagina e si ferma alla prima che trova:
+    /// prima nel catalogo italiano, poi in quello inglese.
     func find(_ query: String) async -> RemoteDemo? {
         if let cached = match(query) { return cached }
 
@@ -85,10 +90,22 @@ final class DemoLibrary {
         errorMessage = nil
         defer { isDownloading = false }
 
+        for language in Self.languages {
+            if let found = await search(query, language: language) {
+                return found
+            }
+        }
+
+        return nil
+    }
+
+    /// Cerca in una lingua, pagina per pagina, e si ferma alla prima che trova,
+    /// così non scarica tutto il catalogo se non serve.
+    private func search(_ query: String, language: Int) async -> RemoteDemo? {
         let decoder = JSONDecoder()
         decoder.keyDecodingStrategy = .convertFromSnakeCase
 
-        var address: String? = "https://wger.de/api/v2/exerciseinfo/?format=json&language=2&limit=\(Self.pageSize)"
+        var address: String? = "https://wger.de/api/v2/exerciseinfo/?format=json&language=\(language)&limit=\(Self.pageSize)"
         var total = 0
         var page = 0
         var items: [RemoteDemo] = []
@@ -112,9 +129,7 @@ final class DemoLibrary {
             }
 
             if let found = match(query, in: pageItems) {
-                catalog = items
-                updatedAt = Date()
-                save()
+                merge(items)
                 return found
             }
 
@@ -122,10 +137,20 @@ final class DemoLibrary {
             page += 1
         }
 
-        catalog = items
+        merge(items)
+        return nil
+    }
+
+    /// Tiene le dimostrazioni trovate, senza doppioni, per le ricerche dopo.
+    private func merge(_ items: [RemoteDemo]) {
+        var seen = Set(catalog.map(\.id))
+
+        for item in items where seen.insert(item.id).inserted {
+            catalog.append(item)
+        }
+
         updatedAt = Date()
         save()
-        return nil
     }
 
     /// Scarica il catalogo la prima volta, poi lo rinnova una volta al mese.
@@ -146,11 +171,28 @@ final class DemoLibrary {
         errorMessage = nil
         defer { isDownloading = false }
 
+        var items: [RemoteDemo] = []
+
+        for language in Self.languages {
+            items.append(contentsOf: await download(language: language))
+        }
+
+        catalog = items
+        updatedAt = Date()
+        save()
+
+        if items.isEmpty {
+            errorMessage = "La banca dati non ha risposto: riprova tra poco."
+        }
+    }
+
+    /// Scarica il catalogo di una lingua, pagina per pagina.
+    private func download(language: Int) async -> [RemoteDemo] {
         let decoder = JSONDecoder()
         decoder.keyDecodingStrategy = .convertFromSnakeCase
 
         var items: [RemoteDemo] = []
-        var address: String? = "https://wger.de/api/v2/exerciseinfo/?format=json&language=2&limit=\(Self.pageSize)"
+        var address: String? = "https://wger.de/api/v2/exerciseinfo/?format=json&language=\(language)&limit=\(Self.pageSize)"
         var total = 0
         var page = 0
 
@@ -172,17 +214,11 @@ final class DemoLibrary {
                 page += 1
             } catch {
                 errorMessage = "Non riesco a scaricare le dimostrazioni: \(error.localizedDescription)"
-                return
+                return items
             }
         }
 
-        catalog = items
-        updatedAt = Date()
-        save()
-
-        if items.isEmpty {
-            errorMessage = "La banca dati non ha risposto: riprova tra poco."
-        }
+        return items
     }
 
     private func load() {

@@ -89,7 +89,7 @@ Vuoi compilarlo da te? Apri `Mobilità e Core.xcodeproj` in Xcode, scegli un sim
 - 7 schede predefinite, una per obiettivo: mobilità, stabilità, core, recupero infortuni, prevenzione, tonificazione, cut.
 - 8 pacchetti per sport (corsa, calcio, tennis, nuoto, sci, ciclismo, snowboard, canottaggio) con riscaldamento, lavoro, defaticamento e stretching; ogni sport che non ha ancora il suo pacchetto lo riceve al primo avvio dopo un aggiornamento.
 - Tecnica per ogni esercizio: passi numerati, errori comuni, respiro, più facile e più difficile, scritti a mano per **tutti e 114** e modificabili dall'editor.
-- Dimostrazione online: se un esercizio non ha GIF né video, il dettaglio cerca la dimostrazione nel catalogo libero di **wger.de** (CC BY-SA 4, con autore e fonte) e, se non c'è, su YouTube: niente da caricare. La ricerca va pagina per pagina e si ferma alla prima che trova.
+- Dimostrazione online: se un esercizio non ha GIF né video, il dettaglio cerca la dimostrazione prima nel catalogo libero **italiano** di **wger.de** (CC BY-SA 4, con autore e fonte), poi in quello inglese e infine su YouTube: niente da caricare. La ricerca va pagina per pagina e si ferma alla prima che trova.
 - Impostazioni: la sezione **Libreria** mostra quanti esercizi e quante schede ci sono, con **«Ricarica la libreria»** che li ricarica e dice l'esito (o il problema, se i file della libreria non si leggono).
 - Esercizi personali: creazione, modifica, eliminazione, icona e GIF.
 - Esercizi preferiti e schede preferite: stella nella libreria e in Schede, sezione in cima e filtro dedicato.

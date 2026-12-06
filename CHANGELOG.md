@@ -4,6 +4,23 @@ Il workflow `.github/workflows/ipa.yml` prende da qui la sezione della build che
 pubblicando e la usa come note della release. Se la sezione di quella build non c'è,
 usa il messaggio dell'ultimo commit.
 
+## Build 60
+
+### La dimostrazione si cerca prima in italiano
+
+- Il catalogo libero di wger.de veniva interrogato in **inglese** (`language=2`):
+  i nomi italiani degli esercizi non trovavano quasi mai la loro dimostrazione,
+  e sembrava che non ce ne fossero. L'italiano nel catalogo è la lingua 13
+  (verificato su `wger.de/api/v2/language/`).
+- Ora si cerca prima nel catalogo **italiano** e, se non c'è, in quello inglese:
+  immagine, video, licenza e autore arrivano come prima, con l'attribuzione
+  nella card e nella pagina dell'esercizio.
+- Le dimostrazioni trovate restano in cache senza doppioni, e il catalogo si
+  rinnova da sé una volta al mese.
+- Le GIF non sono incluse nell'app: sono file da 0,1 a 15 MB ciascuno, con
+  licenza CC BY-SA 4 e attribuzione obbligatoria, quindi arrivano online dal
+  catalogo (o le aggiungi tu come GIF dell'esercizio).
+
 ## Build 59
 
 ### La build dell'IPA riparte a ogni push
