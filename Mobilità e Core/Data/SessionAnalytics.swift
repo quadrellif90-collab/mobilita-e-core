@@ -201,6 +201,8 @@ struct ExerciseAttempt: Hashable {
     let sets: Int
     let reps: Int
     let seconds: Int
+    /// Il peso migliore di quella volta, quando l'esercizio usa un carico.
+    let weight: Double?
 
     /// Ripetizioni, oppure secondi per gli esercizi a tempo.
     var value: Int {
@@ -254,6 +256,17 @@ struct ExerciseProgress {
     var firstDateText: String? {
         attempts.first?.date.formatted(.dateTime.day().month(.abbreviated))
     }
+
+    /// La stima del massimo per una ripetizione, dalla volta con la stima più
+    /// alta: nil senza carico o per gli esercizi a tempo.
+    var oneMax: Double? {
+        attempts
+            .compactMap { attempt -> Double? in
+                guard let weight = attempt.weight, weight > 0, attempt.reps > 0 else { return nil }
+                return PlateCalculator.oneMax(weight: weight, reps: attempt.reps)
+            }
+            .max()
+    }
 }
 
 extension SessionAnalytics {
@@ -268,7 +281,8 @@ extension SessionAnalytics {
                         date: session.startedAt,
                         sets: entry.sets,
                         reps: entry.reps,
-                        seconds: entry.seconds
+                        seconds: entry.seconds,
+                        weight: entry.bestWeightKg
                     )
                 )
             }

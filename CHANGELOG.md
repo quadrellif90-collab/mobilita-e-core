@@ -4,6 +4,19 @@ Il workflow `.github/workflows/ipa.yml` prende da qui la sezione della build che
 pubblicando e la usa come note della release. Se la sezione di quella build non c'è,
 usa il messaggio dell'ultimo commit.
 
+## Build 63
+
+### Il carico in chili per «la prossima volta»
+
+- Nel dettaglio dell'esercizio, quando lo storico ha un peso, sotto il consiglio
+  compare **«circa 80 kg · 25 + 5 + 2,5 kg per lato»**: il carico viene dalla
+  stima del massimo (Epley) e dalle ripetizioni della prossima volta, con le
+  percentuali (100%…60%), arrotondato in basso ai dischi del bilanciere
+  olimpico che si possono mettere davvero.
+- Chiude il cerchio fra stima del massimo, dischi e progressione: le serie e le
+  ripetizioni restano quelle del consiglio, il carico si aggiunge.
+- Senza un peso nello storico il consiglio resta come prima, senza carico.
+
 ## Build 62
 
 ### Le dimostrazioni arrivano da sole

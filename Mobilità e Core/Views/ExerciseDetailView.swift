@@ -703,6 +703,13 @@ struct ExerciseDetailView: View {
                         .foregroundStyle(.secondary)
                         .fixedSize(horizontal: false, vertical: true)
 
+                    if let load = advice.loadText {
+                        Label(load, systemImage: "scalemass")
+                            .font(.subheadline.weight(.semibold))
+                            .foregroundStyle(Palette.accent)
+                            .fixedSize(horizontal: false, vertical: true)
+                    }
+
                     if !plannedDays.isEmpty {
                         Button {
                             applyAdvice(advice)

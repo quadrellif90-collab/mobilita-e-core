@@ -377,6 +377,60 @@ struct ProgressionTests {
         #expect(updated.reps == 12)
         #expect(updated.workSeconds == 0)
     }
+
+    @Test func loadComesFromTheOneMaxAndTheTarget() {
+        #expect(ProgressionPlanner.load(for: 116.5, reps: 8)?.weightKg == 85)
+        #expect(ProgressionPlanner.load(for: 116.5, reps: 8)?.plates == [25, 5, 2.5])
+        #expect(ProgressionPlanner.load(for: 10, reps: 8) == nil)
+    }
+
+    @Test func adviceHasTheLoadFromTheHistory() {
+        let progress = ExerciseProgress(
+            exerciseID: "ton-squat",
+            isDuration: false,
+            attempts: [
+                ExerciseAttempt(date: Date(), sets: 3, reps: 5, seconds: 0, weight: 100)
+            ],
+            best: 5,
+            totalReps: 15,
+            totalSeconds: 0,
+            totalSets: 3,
+            count: 1
+        )
+
+        let advice = ProgressionPlanner.advice(
+            for: makeExercise("ton-squat", district: .ginocchia, category: .mobilita),
+            progress: progress,
+            effort: 8
+        )
+
+        #expect(advice?.weightKg == 80)
+        #expect(advice?.loadText?.contains("80 kg") == true)
+    }
+
+    @Test func adviceWithoutWeightHasNoLoad() {
+        let progress = ExerciseProgress(
+            exerciseID: "anca",
+            isDuration: false,
+            attempts: [
+                ExerciseAttempt(date: Date(), sets: 3, reps: 8, seconds: 0, weight: nil)
+            ],
+            best: 8,
+            totalReps: 24,
+            totalSeconds: 0,
+            totalSets: 3,
+            count: 1
+        )
+
+        let advice = ProgressionPlanner.advice(
+            for: makeExercise("anca", district: .anche, category: .mobilita),
+            progress: progress,
+            effort: 6
+        )
+
+        #expect(advice?.weightKg == nil)
+        #expect(advice?.loadText == nil)
+    }
 }
 
 // MARK: - Sforzo per esercizio
