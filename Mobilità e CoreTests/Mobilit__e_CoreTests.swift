@@ -327,6 +327,55 @@ struct WeekAdapterTests {
     }
 }
 
+// MARK: - La settimana
+
+struct WeekRecapTests {
+    @Test func recapCountsTheWeek() {
+        let session = WorkoutSession(
+            workoutID: UUID(),
+            workoutTitle: "Prova",
+            goal: .mobilita,
+            startedAt: Date(),
+            endedAt: Date(),
+            durationSeconds: 1800,
+            completedSets: 9,
+            completedReps: 0,
+            skippedSteps: 0,
+            entries: []
+        )
+
+        let recap = WeekRecapPlanner.recap(
+            sessions: [session],
+            exercises: [],
+            sessionGoal: 3,
+            minuteGoal: 60
+        )
+
+        #expect(recap.sessions.count == 1)
+        #expect(recap.minutes == 30)
+        #expect(recap.sets == 9)
+        #expect(recap.activeDayCount == 1)
+        #expect(recap.minuteProgress == 0.5)
+        #expect(recap.changeText == "30 min in più della settimana prima")
+        #expect(recap.verdict == "Una sola seduta")
+        #expect(recap.advice.contains("Mancano 30 minuti"))
+        #expect(recap.shareText.contains("30 minuti · 9 serie"))
+    }
+
+    @Test func anEmptyWeekAsksToRestart() {
+        let recap = WeekRecapPlanner.recap(
+            sessions: [],
+            exercises: [],
+            sessionGoal: 3,
+            minuteGoal: 60
+        )
+
+        #expect(recap.verdict == "Settimana di riposo")
+        #expect(recap.advice.contains("dieci minuti"))
+        #expect(recap.minutesChange == 0)
+    }
+}
+
 // MARK: - Progressione
 
 struct ProgressionTests {

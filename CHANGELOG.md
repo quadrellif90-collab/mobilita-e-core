@@ -4,6 +4,20 @@ Il workflow `.github/workflows/ipa.yml` prende da qui la sezione della build che
 pubblicando e la usa come note della release. Se la sezione di quella build non c'è,
 usa il messaggio dell'ultimo commit.
 
+## Build 64
+
+### Il riepilogo della settimana
+
+- In Statistiche c'è «La settimana»: sedute, minuti, serie, i sette giorni
+  allenati, i distretti più lavorati, il fastidio medio e il distretto con il
+  fastidio più alto, con il confronto ai minuti della settimana prima.
+- Due barre dicono quanto ti sei avvicinato agli obiettivi della settimana
+  (sedute e minuti); il verdetto e il consiglio per la settimana dopo stanno in
+  una riga («Obiettivo raggiunto: puoi salire di poco…»), e «Condividi» manda il
+  riepilogo come testo.
+- Le frecce in alto cambiano settimana, fino a quella di oggi: il calcolo resta
+  sul telefono e viene dalle sessioni e dagli obiettivi che hai.
+
 ## Build 63
 
 ### Il carico in chili per «la prossima volta»

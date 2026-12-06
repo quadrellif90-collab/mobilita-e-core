@@ -68,6 +68,7 @@ struct StatisticsView: View {
                     metricPicker
                     comparisonCard
                     consistencyCard
+                    recapCard
                     bodyMapCard
                     reportCard
                     monthsComparisonCard
@@ -142,6 +143,54 @@ struct StatisticsView: View {
         let current = Consistency.streak(sessions: sessions)
         guard current > 0 else { return "Nessun giorno di fila: basta un allenamento" }
         return "\(current) giorni di fila · record \(Consistency.bestStreak(sessions: sessions))"
+    }
+
+    // MARK: - La settimana
+
+    private var recapCard: some View {
+        NavigationLink {
+            WeekRecapView()
+        } label: {
+            VStack(alignment: .leading, spacing: 12) {
+                HStack(spacing: 12) {
+                    IconBadge(symbol: "calendar.badge.clock", tint: Palette.indigo, size: 42)
+
+                    VStack(alignment: .leading, spacing: 2) {
+                        Text("La settimana")
+                            .font(.title3.bold())
+                        Text(recapSubtitle)
+                            .font(.caption)
+                            .foregroundStyle(.secondary)
+                            .fixedSize(horizontal: false, vertical: true)
+                    }
+
+                    Spacer(minLength: 0)
+
+                    Image(systemName: "chevron.right")
+                        .font(.caption.weight(.semibold))
+                        .foregroundStyle(.tertiary)
+                }
+            }
+            .padding(18)
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .background(Palette.card, in: RoundedRectangle(cornerRadius: 22, style: .continuous))
+        }
+        .buttonStyle(.plain)
+    }
+
+    private var recapSubtitle: String {
+        let recap = WeekRecapPlanner.recap(
+            sessions: sessions,
+            exercises: exercises,
+            sessionGoal: UserDefaults.standard.object(forKey: "weeklySessionGoal") as? Int ?? 4,
+            minuteGoal: UserDefaults.standard.object(forKey: "weeklyMinuteGoal") as? Int ?? 240
+        )
+
+        guard !recap.sessions.isEmpty else {
+            return "Nessuna seduta questa settimana"
+        }
+
+        return "\(recap.sessions.count) sedute · \(recap.minutes) min · \(recap.verdict.lowercased())"
     }
 
     // MARK: - Mappa del corpo
