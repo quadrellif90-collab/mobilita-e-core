@@ -29,6 +29,9 @@ usa il messaggio dell'ultimo commit.
   di ogni esercizio, con le ripetizioni di quella sessione.
 - I pesi con i decimali si scrivono con la **virgola italiana** («22,5 kg»), come i
   punteggi del fastidio: prima usciva il punto («22.5 kg»).
+- Tolto `UIDeviceFamily` dall'`Info.plist`: iPhone e iPad li dichiara
+  `TARGETED_DEVICE_FAMILY` nel progetto, e la compilazione non stampa più
+  l'avviso «UIDeviceFamily key in the Info.plist will be overwritten».
 - È la build 59 perché la 58 era già pubblicata senza questa riga: il numero
   cresce a ogni rilascio, e la release `ipa-build-59` arriva da sola con il push
   che la pubblica.
