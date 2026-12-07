@@ -77,7 +77,7 @@ usa il messaggio dell'ultimo commit.
 ### Il carico in chili per «la prossima volta»
 
 - Nel dettaglio dell'esercizio, quando lo storico ha un peso, sotto il consiglio
-  compare **«circa 80 kg · 25 + 5 + 2,5 kg per lato»**: il carico viene dalla
+  compare **«circa 81 kg · 25 + 5 + 0,5 kg per lato»**: il carico viene dalla
   stima del massimo (Epley) e dalle ripetizioni della prossima volta, con le
   percentuali (100%…60%), arrotondato in basso ai dischi del bilanciere
   olimpico che si possono mettere davvero.

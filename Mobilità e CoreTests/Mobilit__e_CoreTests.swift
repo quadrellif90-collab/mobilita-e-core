@@ -428,8 +428,8 @@ struct ProgressionTests {
     }
 
     @Test func loadComesFromTheOneMaxAndTheTarget() {
-        #expect(ProgressionPlanner.load(for: 116.5, reps: 8)?.weightKg == 85)
-        #expect(ProgressionPlanner.load(for: 116.5, reps: 8)?.plates == [25, 5, 2.5])
+        #expect(ProgressionPlanner.load(for: 116.5, reps: 8)?.weightKg == 86)
+        #expect(ProgressionPlanner.load(for: 116.5, reps: 8)?.plates == [25, 5, 2.5, 0.5])
         #expect(ProgressionPlanner.load(for: 10, reps: 8) == nil)
     }
 
@@ -453,8 +453,8 @@ struct ProgressionTests {
             effort: 8
         )
 
-        #expect(advice?.weightKg == 80)
-        #expect(advice?.loadText?.contains("80 kg") == true)
+        #expect(advice?.weightKg == 81)
+        #expect(advice?.loadText?.contains("81 kg") == true)
     }
 
     @Test func adviceWithoutWeightHasNoLoad() {
