@@ -14,6 +14,9 @@ usa il messaggio dell'ultimo commit.
 - Il controllo vale per tutti i modi di scrivere un link (youtu.be, watch?v=,
   shorts, embed, live) e per il player, la copertina e «Apri su YouTube»: il testo
   incollato non può aggiungere pezzi all'indirizzo (correzione di sicurezza).
+- Corretto un errore di compilazione del consiglio con il carico su Xcode 26.4
+  (una variabile con lo stesso nome della funzione): la build 68 si pubblica come
+  prima, e il codice compila anche lì.
 
 ## Build 67
 

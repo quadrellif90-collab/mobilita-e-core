@@ -156,7 +156,7 @@ enum ProgressionPlanner {
         target: Int,
         rest: Int
     ) -> ProgressionAdvice {
-        let load = progress.oneMax.flatMap { load(for: $0, reps: target) }
+        let suggested = progress.oneMax.flatMap { load(for: $0, reps: target) }
 
         return ProgressionAdvice(
             kind: kind,
@@ -166,8 +166,8 @@ enum ProgressionPlanner {
             sets: sets,
             target: target,
             rest: rest,
-            weightKg: load?.weightKg,
-            plates: load?.plates ?? []
+            weightKg: suggested?.weightKg,
+            plates: suggested?.plates ?? []
         )
     }
 
