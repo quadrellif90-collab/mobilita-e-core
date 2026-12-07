@@ -25,7 +25,7 @@ enum YouTubeLink {
         guard !trimmed.isEmpty else { return nil }
 
         if trimmed.count == 11, !trimmed.contains("/"), !trimmed.contains(".") {
-            return trimmed
+            return clean(trimmed)
         }
 
         guard let url = URL(string: trimmed) else { return nil }
@@ -33,33 +33,47 @@ enum YouTubeLink {
         let parts = url.path.split(separator: "/").map(String.init)
 
         if host.contains("youtu.be") {
-            return parts.first
+            return parts.first.flatMap(clean)
         }
 
         if let components = URLComponents(url: url, resolvingAgainstBaseURL: false),
            let id = components.queryItems?.first(where: { $0.name == "v" })?.value,
            !id.isEmpty {
-            return id
+            return clean(id)
         }
 
         if let index = parts.firstIndex(where: { $0 == "embed" || $0 == "shorts" || $0 == "live" }),
            index + 1 < parts.count {
-            return parts[index + 1]
+            return clean(parts[index + 1])
         }
 
         return nil
     }
 
+    /// L'id di YouTube sono undici caratteri fra lettere, cifre, trattino e
+    /// trattino basso: il resto viene scartato, così il link resta quello giusto
+    /// e il testo incollato non può aggiungere pezzi all'indirizzo.
+    private static func clean(_ id: String) -> String? {
+        let allowed = CharacterSet(charactersIn: "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_")
+        guard id.count == 11, id.unicodeScalars.allSatisfy({ allowed.contains($0) }) else {
+            return nil
+        }
+        return id
+    }
+
     static func embedURL(for id: String) -> URL? {
-        URL(string: "https://www.youtube.com/embed/\(id)?playsinline=1&rel=0&modestbranding=1&mute=1&loop=1&playlist=\(id)")
+        guard let id = clean(id) else { return nil }
+        return URL(string: "https://www.youtube.com/embed/\(id)?playsinline=1&rel=0&modestbranding=1&mute=1&loop=1&playlist=\(id)")
     }
 
     static func watchURL(for id: String) -> URL? {
-        URL(string: "https://www.youtube.com/watch?v=\(id)")
+        guard let id = clean(id) else { return nil }
+        return URL(string: "https://www.youtube.com/watch?v=\(id)")
     }
 
     static func thumbnailURL(for id: String) -> URL? {
-        URL(string: "https://img.youtube.com/vi/\(id)/hqdefault.jpg")
+        guard let id = clean(id) else { return nil }
+        return URL(string: "https://img.youtube.com/vi/\(id)/hqdefault.jpg")
     }
 }
 

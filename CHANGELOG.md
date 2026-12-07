@@ -4,6 +4,17 @@ Il workflow `.github/workflows/ipa.yml` prende da qui la sezione della build che
 pubblicando e la usa come note della release. Se la sezione di quella build non c'è,
 usa il messaggio dell'ultimo commit.
 
+## Build 68
+
+### Il link di YouTube si controlla prima di usarlo
+
+- L'id di YouTube sono undici caratteri fra lettere, cifre, trattino e trattino
+  basso: un testo incollato con altri caratteri viene scartato, così l'indirizzo
+  del lettore e la copertina restano quelli giusti.
+- Il controllo vale per tutti i modi di scrivere un link (youtu.be, watch?v=,
+  shorts, embed, live) e per il player, la copertina e «Apri su YouTube»: il testo
+  incollato non può aggiungere pezzi all'indirizzo (correzione di sicurezza).
+
 ## Build 67
 
 ### Il ritorno al carico in tre tappe

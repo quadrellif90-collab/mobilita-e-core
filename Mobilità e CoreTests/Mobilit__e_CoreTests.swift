@@ -877,6 +877,28 @@ struct AchievementTests {
     }
 }
 
+// MARK: - Link di YouTube
+
+struct YouTubeLinkTests {
+    @Test func recognisesTheWaysOfWritingALink() {
+        #expect(YouTubeLink.videoID(from: "dQw4w9WgXcQ") == "dQw4w9WgXcQ")
+        #expect(YouTubeLink.videoID(from: "https://youtu.be/dQw4w9WgXcQ") == "dQw4w9WgXcQ")
+        #expect(
+            YouTubeLink.videoID(from: "https://www.youtube.com/watch?v=dQw4w9WgXcQ&t=10")
+                == "dQw4w9WgXcQ"
+        )
+        #expect(YouTubeLink.videoID(from: "https://www.youtube.com/shorts/dQw4w9WgXcQ") == "dQw4w9WgXcQ")
+    }
+
+    @Test func onlyElevenCleanCharactersMakeTheLink() {
+        #expect(YouTubeLink.videoID(from: "https://www.youtube.com/watch?v=dQw4w9WgXcQx") == nil)
+        #expect(YouTubeLink.videoID(from: "javascript:alert(1)") == nil)
+        #expect(YouTubeLink.embedURL(for: "dQw4w9WgXcQ&autoplay=1") == nil)
+        #expect(YouTubeLink.watchURL(for: "bravo") == nil)
+        #expect(YouTubeLink.thumbnailURL(for: "dQw4w9WgXcQ") != nil)
+    }
+}
+
 // MARK: - Ritorno al carico
 
 struct ReturnToLoadTests {

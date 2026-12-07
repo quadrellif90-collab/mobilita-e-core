@@ -95,6 +95,7 @@ Vuoi compilarlo da te? Apri `Mobilità e Core.xcodeproj` in Xcode, scegli un sim
 - Esercizi personali: creazione, modifica, eliminazione, icona e GIF.
 - Esercizi preferiti e schede preferite: stella nella libreria e in Schede, sezione in cima e filtro dedicato.
 - I miei attrezzi: corpo libero, elastici e manubri, con il filtro in Libreria e le voci da evitare segnate nel dettaglio.
+- Link di YouTube: in un esercizio incolla «https://youtu.be/dQw4w9WgXcQ»: il video deve comparire nel dettaglio; incolla un testo di dodici caratteri o un link con pezzi in più: non deve comparire nessun video.
 - Ricerca in Libreria e in Schede, per nome, istruzioni e titolo, con il messaggio quando non c'è nessun risultato.
 - Schede personalizzate: editor completo con fasi, riordino, serie, recuperi, attrezzi e carichi.
 - Modalità circuito: 2–6 giri con recupero tra i giri, e nel player «Giro 2 di 3».
