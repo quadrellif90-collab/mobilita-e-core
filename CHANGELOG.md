@@ -4,6 +4,19 @@ Il workflow `.github/workflows/ipa.yml` prende da qui la sezione della build che
 pubblicando e la usa come note della release. Se la sezione di quella build non c'è,
 usa il messaggio dell'ultimo commit.
 
+## Build 66
+
+### Il ri-test del movimento ogni quattro settimane
+
+- La valutazione del movimento ora tiene lo storico: quando completi i cinque
+  test, la volta resta salvata (una per giorno, le ultime otto), e in
+  Impostazioni → Dati si azzera con «Elimina tutti i dati».
+- Se l'ultima valutazione è più vecchia di quattro settimane, la schermata lo
+  dice con la data e la frase per rifare i test; «Ripeti i test» li svuota senza
+  perdere lo storico.
+- Sotto il punteggio compare il confronto con la volta prima («7 punti in più
+  rispetto a quattro settimane fa») e quante valutazioni sono salvate.
+
 ## Build 65
 
 ### Il confronto della tecnica

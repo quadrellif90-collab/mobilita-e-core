@@ -110,16 +110,18 @@ recupero senza toccare il telefono.
 | **Carico in kg dalla stima**: «la prossima volta 3×8 al 70% = 80 kg», usando 1RM e dischi | Alto | 2–3 giorni | Chiude il cerchio fra progressione, dischi e record, senza cloud |
 | **Confronto della tecnica**: registra il tuo video e affiancalo alla dimostrazione | Alto | fatto | Arrivato nella build 65: nel dettaglio dell'esercizio, «Confronta con la dimostrazione» |
 | **Riepilogo della settimana** la domenica: minuti, distretti, fastidio, come stai, aderenza | Alto | fatto | Arrivato nella build 64, in Statistiche |
-| **Ri-test del movimento** ogni quattro settimane con promemoria e confronto del punteggio | Medio | 1–2 giorni | Riusa `MovementScreen` e i promemoria locali |
+| **Ri-test del movimento** ogni quattro settimane con promemoria e confronto del punteggio | Medio | fatto | Arrivato nella build 66: storia delle valutazioni e confronto in «Valutazione» |
 | **Ritorno al carico dopo l'infortunio**: tre tappe guidate dal fastidio e dalla zona protetta | Medio | 2–3 giorni | Riusa indicazioni del fisioterapista, check-in e diario del dolore |
 | **Demo aggiornate**: gli esercizi nuovi hanno la dimostrazione al primo avvio | Basso | fatto | `DemoSync` lo fa già una volta al mese |
 
 ### Ordine consigliato
 
 1. Carico in kg dalla stima (chiude il cerchio dei carichi).
-2. Riepilogo della settimana (il momento in cui si guarda indietro).
-3. Confronto della tecnica (il differenziatore più forte, dopo i contenuti).
-4. Ri-test del movimento e ritorno al carico.
+2. Confronto della tecnica (il differenziatore più forte, dopo i contenuti).
+3. Ritorno al carico dopo l'infortunio in tre tappe.
+
+> Le idee della tabella sono tutte arrivate: video inclusi nell'app restano
+> l'unico divario di contenuti (licenze e peso dei file, non codice).
 
 ---
 

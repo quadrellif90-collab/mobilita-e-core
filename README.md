@@ -109,7 +109,7 @@ Vuoi compilarlo da te? Apri `Mobilità e Core.xcodeproj` in Xcode, scegli un sim
 - Esportazione: da Statistiche, un file di testo con tutte le sessioni oppure un **CSV** (una riga per esercizio, con attrezzi, peso e sforzi) per i fogli di calcolo.
 - Diario del dolore: fastidio da 0 a 10 per distretto, medie, grafico delle ultime quattro settimane e avviso medico.
 - Avviso di recupero: quando il fastidio delle ultime tre sessioni è alto, in cima a Schede compare «Oggi meglio recuperare».
-- Valutazione del movimento: cinque prove con punteggio, barra di ogni zona, piano per quattro settimane e condivisione.
+- Valutazione del movimento: cinque prove con punteggio, barra di ogni zona, piano per quattro settimane, il confronto con la volta prima e il ri-test ogni quattro settimane.
 - Foto dei progressi e misure del corpo, con confronto tra due mesi e variazione rispetto al mese prima.
 - Calendario mensile dei giorni allenati, record personali per esercizio, progressi per esercizio e la prossima volta.
 - Confronti: due esercizi, due mesi, due sessioni, con «Condividi» che esporta come testo.
@@ -269,6 +269,7 @@ Per installare su un dispositivo reale serve abilitare iCloud per l'App ID:
 - Comandi nella Live Activity: avvia una scheda, blocca lo schermo e premi «Pausa»: il tempo nel player deve fermarsi; «+15 s» deve allungare il recupero e «Salta il passo» deve passare al successivo.
 - Profilo: metti «Ginocchia» fra i distretti da proteggere e genera la settimana: gli esercizi su quel distretto non devono comparire (tranne la mobilità), e i giorni devono partire dai valori del profilo.
 - Calcolo dischi: apri una scheda, tocca un esercizio con i pesi e «Calcola i dischi»: con il bilanciere olimpico e 100 kg deve dire «25 + 15 kg» per lato e 100 kg in tutto; con 100 kg × 5 ripetizioni il massimo stimato deve dire 116,5 kg e il 60% 69,9 kg; nei record la stima deve comparire sotto il peso più alto, e nel dettaglio di una sessione sotto il peso migliore di ogni esercizio.
+- Valutazione del movimento: apri «Valutazione», segna i cinque punteggi e aspetta quattro settimane: deve comparire la frase per rifare i test; «Ripeti i test» li deve svuotare, e sotto il punteggio il confronto con la volta prima.
 - Confronto della tecnica: con un video tuo allegato, nel dettaglio dell'esercizio «Confronta con la dimostrazione» deve affiancare il tuo video e la dimostrazione e «Ricomincia entrambi» deve farli ripartire; senza dimostrazione deve comparire «Cerca la dimostrazione».
 - Riepilogo della settimana: in Statistiche apri «La settimana»: deve mostrare sedute, minuti, i sette giorni e i distretti; «Condividi» deve dare un testo con minuti e distretti.
 - Carico della prossima volta: con 100 kg × 5 in una sessione, apri l'esercizio che ha un carico: sotto il consiglio deve comparire «circa 80 kg» con i dischi per lato (bilanciere olimpico).

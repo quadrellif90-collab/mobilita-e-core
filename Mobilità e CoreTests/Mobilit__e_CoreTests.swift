@@ -877,6 +877,51 @@ struct AchievementTests {
     }
 }
 
+// MARK: - Ri-test del movimento
+
+struct MovementScreenHistoryTests {
+    @Test func aNewScreenKeepsTheOldOneForComparison() {
+        MovementScreenHistory.clear()
+        defer { MovementScreenHistory.clear() }
+
+        MovementScreenHistory.record(
+            [1, 1, 1, 1, 1],
+            date: Date().addingTimeInterval(-30 * 24 * 3600)
+        )
+        MovementScreenHistory.record([5, 5, 5, 5, 5], date: Date())
+
+        #expect(MovementScreenHistory.load().count == 2)
+
+        let previous = MovementScreenHistory.previous()
+        #expect(previous?.score == 20)
+        #expect(
+            MovementScreenHistory.changeText(from: previous!, to: [5, 5, 5, 5, 5])
+                == "80 punti in più rispetto a quattro settimane fa"
+        )
+    }
+
+    @Test func theSameDayReplacesTheScreen() {
+        MovementScreenHistory.clear()
+        defer { MovementScreenHistory.clear() }
+
+        MovementScreenHistory.record([3, 3, 3, 3, 3], date: Date())
+        MovementScreenHistory.record([4, 4, 4, 4, 4], date: Date())
+
+        #expect(MovementScreenHistory.load().count == 1)
+        #expect(MovementScreenHistory.load().last?.scores == [4, 4, 4, 4, 4])
+    }
+
+    @Test func onlyCompleteScreensAreKept() {
+        MovementScreenHistory.clear()
+        defer { MovementScreenHistory.clear() }
+
+        MovementScreenHistory.record([3, 0, 0, 0, 0], date: Date())
+
+        #expect(MovementScreenHistory.load().isEmpty)
+        #expect(MovementScreenHistory.previous() == nil)
+    }
+}
+
 // MARK: - Cache dei modelli
 
 struct ModelCacheTests {

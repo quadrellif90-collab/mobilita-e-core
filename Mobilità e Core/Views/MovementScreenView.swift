@@ -14,8 +14,19 @@ struct MovementScreenView: View {
     @AppStorage("movementScreenTimestamp") private var storedTimestamp = 0.0
 
     @State private var scores = Array(repeating: 0, count: MovementScreen.tests.count)
+    @State private var history: [MovementScreenRecord] = []
 
     private var isComplete: Bool { MovementScreen.isComplete(scores) }
+
+    /// "7 punti in più rispetto a quattro settimane fa", se c'è la volta prima.
+    private var comparison: String? {
+        guard let previous = MovementScreenHistory.previous() else { return nil }
+        return MovementScreenHistory.changeText(from: previous, to: scores)
+    }
+
+    private var needsRetest: Bool {
+        MovementScreen.needsRetest(storedTimestamp)
+    }
 
     private var score: Int { MovementScreen.score(scores) }
 
@@ -51,6 +62,10 @@ struct MovementScreenView: View {
         .navigationBarTitleDisplayMode(.inline)
         .onAppear {
             scores = MovementScreen.scores(from: storedScores)
+            history = MovementScreenHistory.load()
+        }
+        .onChange(of: storedTimestamp) { _, _ in
+            history = MovementScreenHistory.load()
         }
     }
 
@@ -76,6 +91,13 @@ struct MovementScreenView: View {
                 .font(.subheadline)
                 .foregroundStyle(.secondary)
                 .fixedSize(horizontal: false, vertical: true)
+
+            if needsRetest, let date = MovementScreen.date(from: storedTimestamp) {
+                Text("L'ultima valutazione è del \(date.formatted(date: .abbreviated, time: .omitted)) e sono passate più di quattro settimane: rifai i cinque test e guarda se il punteggio è salito.")
+                    .font(.footnote)
+                    .foregroundStyle(Palette.orange)
+                    .fixedSize(horizontal: false, vertical: true)
+            }
         }
         .padding(18)
         .frame(maxWidth: .infinity, alignment: .leading)
@@ -124,6 +146,7 @@ struct MovementScreenView: View {
                         storedScores = MovementScreen.stored(scores)
                         if MovementScreen.isComplete(scores) {
                             storedTimestamp = Date().timeIntervalSince1970
+                            MovementScreenHistory.record(scores)
                         }
                     } label: {
                         Text(MovementScreen.label(for: value))
@@ -166,10 +189,36 @@ struct MovementScreenView: View {
                 zoneBar(test)
             }
 
+            if let comparison {
+                Label(comparison, systemImage: "chart.line.uptrend.xyaxis")
+                    .font(.subheadline.weight(.semibold))
+                    .foregroundStyle(Palette.accent)
+                    .fixedSize(horizontal: false, vertical: true)
+            }
+
+            if !history.isEmpty {
+                Text("Valutazioni salvate: \(history.count) (l'ultima il \(history[history.count - 1].date.formatted(date: .abbreviated, time: .omitted))).")
+                    .font(.footnote)
+                    .foregroundStyle(.secondary)
+                    .fixedSize(horizontal: false, vertical: true)
+            }
+
             Text(MovementScreen.advice(scores))
                 .font(.subheadline)
                 .foregroundStyle(.secondary)
                 .fixedSize(horizontal: false, vertical: true)
+
+            Button {
+                restart()
+            } label: {
+                Label("Ripeti i test", systemImage: "arrow.clockwise")
+                    .font(.subheadline.weight(.semibold))
+                    .frame(maxWidth: .infinity)
+            }
+            .buttonStyle(.bordered)
+            .controlSize(.large)
+            .buttonBorderShape(.capsule)
+            .tint(Palette.accent)
 
             if !suggestions.isEmpty {
                 VStack(spacing: 0) {
@@ -243,6 +292,12 @@ struct MovementScreenView: View {
                 .monospacedDigit()
                 .frame(width: 28, alignment: .trailing)
         }
+    }
+
+    /// Svuota i punteggi per rifare i cinque test: lo storico resta.
+    private func restart() {
+        scores = Array(repeating: 0, count: MovementScreen.tests.count)
+        storedScores = ""
     }
 
     private func barTint(_ rating: Int) -> Color {

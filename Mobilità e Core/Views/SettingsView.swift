@@ -173,6 +173,7 @@ struct SettingsView: View {
         SessionCheckpointStore.clear()
         ClinicalPlan.clear()
         DailyCheckin.clear()
+        MovementScreenHistory.clear()
 
         let defaults = UserDefaults.standard
         defaults.removeObject(forKey: Profile.storageKey)
