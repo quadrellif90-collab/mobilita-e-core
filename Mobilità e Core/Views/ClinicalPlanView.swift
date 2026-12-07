@@ -31,6 +31,7 @@ struct ClinicalPlanView: View {
             wantedSection
             avoidedSection
             noteSection
+            returnSection
             summarySection
         }
         .navigationTitle("Fisioterapista")
@@ -207,6 +208,23 @@ struct ClinicalPlanView: View {
             .lineLimit(2...5)
         } header: {
             Text("Nota")
+        }
+    }
+
+    // MARK: - Dopo l'infortunio
+
+    /// Il ritorno al carico in tre tappe, guidato dal fastidio indicato.
+    private var returnSection: some View {
+        Section {
+            NavigationLink {
+                ReturnToLoadView()
+            } label: {
+                Label("Ritorno al carico in tre tappe", systemImage: "stairs")
+                    .font(.subheadline.weight(.semibold))
+            }
+            .disabled(!plan.isActive)
+        } footer: {
+            Text("Dal fastidio indicato: prima mobilità dolce, poi carico leggero, infine carico pieno, con la zona da proteggere che resta fuori fino all'ultima tappa.")
         }
     }
 

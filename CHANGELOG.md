@@ -4,6 +4,21 @@ Il workflow `.github/workflows/ipa.yml` prende da qui la sezione della build che
 pubblicando e la usa come note della release. Se la sezione di quella build non c'è,
 usa il messaggio dell'ultimo commit.
 
+## Build 67
+
+### Il ritorno al carico in tre tappe
+
+- Nelle indicazioni del fisioterapista c'è «Ritorno al carico in tre tappe»:
+  dal fastidio indicato si parte dalla **mobilità dolce** (sopra sette), dal
+  **carico leggero** (da quattro a sei) o dal **carico pieno** (sotto quattro),
+  con la zona da proteggere fuori fino all'ultima tappa.
+- «Inizia il ritorno» salva il giorno e la zona nelle preferenze; la card dice
+  da quante settimane va avanti e quando avanzare di una tappa (fastidio sotto
+  quattro per una settimana) o tornare indietro; «Ricomincia il ritorno» lo
+  azzera.
+- La scheda della settimana non cambia da sola: il ritorno dice cosa fare, e sei
+  tu a decidere quando avanzare.
+
 ## Build 66
 
 ### Il ri-test del movimento ogni quattro settimane

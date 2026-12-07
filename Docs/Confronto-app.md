@@ -111,17 +111,14 @@ recupero senza toccare il telefono.
 | **Confronto della tecnica**: registra il tuo video e affiancalo alla dimostrazione | Alto | fatto | Arrivato nella build 65: nel dettaglio dell'esercizio, «Confronta con la dimostrazione» |
 | **Riepilogo della settimana** la domenica: minuti, distretti, fastidio, come stai, aderenza | Alto | fatto | Arrivato nella build 64, in Statistiche |
 | **Ri-test del movimento** ogni quattro settimane con promemoria e confronto del punteggio | Medio | fatto | Arrivato nella build 66: storia delle valutazioni e confronto in «Valutazione» |
-| **Ritorno al carico dopo l'infortunio**: tre tappe guidate dal fastidio e dalla zona protetta | Medio | 2–3 giorni | Riusa indicazioni del fisioterapista, check-in e diario del dolore |
+| **Ritorno al carico dopo l'infortunio** in tre tappe guidate dal fastidio e dalla zona protetta | Medio | fatto | Arrivato nella build 67: «Ritorno al carico in tre tappe» nelle indicazioni del fisioterapista |
 | **Demo aggiornate**: gli esercizi nuovi hanno la dimostrazione al primo avvio | Basso | fatto | `DemoSync` lo fa già una volta al mese |
 
 ### Ordine consigliato
 
-1. Carico in kg dalla stima (chiude il cerchio dei carichi).
-2. Confronto della tecnica (il differenziatore più forte, dopo i contenuti).
-3. Ritorno al carico dopo l'infortunio in tre tappe.
-
-> Le idee della tabella sono tutte arrivate: video inclusi nell'app restano
-> l'unico divario di contenuti (licenze e peso dei file, non codice).
+> Tutte le idee della tabella sono arrivate, dalla build 63 alla 67. Resta solo
+> il divario dei **video inclusi per tutti gli esercizi**: non è codice, sono
+> contenuti da girare o licenziare, e il costo è in licenze e peso dei file.
 
 ---
 

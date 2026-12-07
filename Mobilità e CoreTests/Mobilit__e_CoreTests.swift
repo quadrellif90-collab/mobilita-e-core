@@ -877,6 +877,48 @@ struct AchievementTests {
     }
 }
 
+// MARK: - Ritorno al carico
+
+struct ReturnToLoadTests {
+    @Test func thePainChoosesTheStage() {
+        #expect(ReturnToLoadPlanner.stage(for: 8) == .mobilita)
+        #expect(ReturnToLoadPlanner.stage(for: 6) == .leggero)
+        #expect(ReturnToLoadPlanner.stage(for: 3) == .pieno)
+        #expect(ReturnToLoadPlanner.stage(for: 0) == .pieno)
+    }
+
+    @Test func thePlanSurvivesThePhone() {
+        ReturnToLoad.clear()
+        defer { ReturnToLoad.clear() }
+
+        #expect(ReturnToLoad.load() == nil)
+
+        let plan = ReturnToLoad(
+            stageRaw: ReturnStage.leggero.rawValue,
+            districtRaw: "ginocchia",
+            startedAt: Date()
+        )
+        plan.save()
+
+        #expect(ReturnToLoad.load()?.stage == .leggero)
+        #expect(ReturnToLoad.load()?.district == .ginocchia)
+        #expect(ReturnToLoad.load()?.summary.contains("Ginocchia") == true)
+        #expect(ReturnToLoad.load()?.weeks == 0)
+
+        ReturnToLoad.clear()
+        #expect(ReturnToLoad.load() == nil)
+    }
+
+    @Test func adviceFollowsTheStage() {
+        let high = ReturnToLoadPlanner.advice(.mobilita, district: .ginocchia)
+        let low = ReturnToLoadPlanner.advice(.pieno, district: nil)
+
+        #expect(high.contains("mobilità dolce"))
+        #expect(high.contains("ginocchia"))
+        #expect(low.contains("scheda come prima"))
+    }
+}
+
 // MARK: - Ri-test del movimento
 
 struct MovementScreenHistoryTests {
