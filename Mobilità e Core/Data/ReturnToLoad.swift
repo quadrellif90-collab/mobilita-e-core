@@ -57,11 +57,11 @@ struct ReturnToLoad: Codable, Equatable {
         MuscleDistrict(rawValue: districtRaw)
     }
 
-    /// "Il 9 nov, dalla mobilità dolce", oppure nil senza zona.
+    /// "Iniziato il 9 nov · carico leggero · Ginocchia", oppure senza zona.
     var summary: String {
         let date = startedAt.formatted(date: .abbreviated, time: .omitted)
-        let zone = district.map { " su \($0.title.lowercased())" } ?? ""
-        return "Dal \(date), dalla \(stage.title.lowercased())\(zone)"
+        let zone = district.map { " · \($0.title)" } ?? ""
+        return "Iniziato il \(date) · \(stage.title.lowercased())\(zone)"
     }
 
     /// Le settimane passate dall'inizio del ritorno.
