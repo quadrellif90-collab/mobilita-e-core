@@ -1,0 +1,13 @@
+# Aggiornamenti automatici delle azioni di GitHub usate nei workflow.
+# Il progetto non ha dipendenze di terze parti: qui si aggiornano solo
+# le azioni (checkout, cache, upload-artifact, codeql-action).
+version: 2
+updates:
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "monthly"
+    commit-message:
+      prefix: "chore(ci)"
+    labels:
+      - "dipendenze"

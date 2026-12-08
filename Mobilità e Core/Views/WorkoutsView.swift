@@ -328,6 +328,7 @@ struct WorkoutsView: View {
                     } label: {
                         Image(systemName: "gearshape")
                     }
+                    .accessibilityLabel("Impostazioni")
                 }
             }
             .sheet(item: $activeSheet, onDismiss: {

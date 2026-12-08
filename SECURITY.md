@@ -23,8 +23,20 @@
 | Dati del widget | App Group condiviso con l'estensione: solo titolo, minuti e stato della scheda di oggi |
 | Backup completo | File esportato dall'utente, dove decide di salvarlo |
 
-## Segnalare un problema
+L'app porta un **manifesto della privacy** (`Mobilità e Core/PrivacyInfo.xcprivacy`)
+che dichiara: nessun dato raccolto, nessun tracciamento, nessun dominio di
+tracciamento; le preferenze del telefono e le date dei file si usano solo per far
+funzionare l'app (motivi `CA92.1` e `C617.1` di Apple).
 
+## Controlli automatici
+
+- **CodeQL** analizza il codice Swift una volta a settimana e a mano
+  (`.github/workflows/codeql.yml`), con i risultati in **Security → Code scanning**.
+- **Dependabot** propone una volta al mese gli aggiornamenti delle azioni di
+  GitHub usate nei workflow (`.github/dependabot.yml`).
+- I test dell'app girano a ogni push su `main`, dopo la release.
+
+## Segnalare un problema
 Apri una issue **senza dati sensibili** (niente chiavi, token, dati di salute né
 screenshot con dati personali) oppure scrivi al proprietario del repository su
 GitHub. Se una chiave è stata esposta, revocala subito dal servizio che l'ha

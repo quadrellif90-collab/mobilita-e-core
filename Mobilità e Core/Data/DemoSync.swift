@@ -14,12 +14,21 @@ import SwiftData
 @MainActor
 enum DemoSync {
     private static let key = "demoSyncDate"
+    /// Vero quando l'ultimo giro non ha trovato niente: si riprova prima,
+    /// senza ripetere il catalogo a ogni avvio.
+    private static let emptyKey = "demoSyncEmpty"
+
+    private static let month: TimeInterval = 30 * 24 * 3600
+    private static let week: TimeInterval = 7 * 24 * 3600
 
     static func runIfNeeded(context: ModelContext) async {
         guard !DemoLibrary.shared.isDownloading else { return }
 
-        if let last = UserDefaults.standard.object(forKey: key) as? Date,
-           Date().timeIntervalSince(last) < 30 * 24 * 3600 {
+        let defaults = UserDefaults.standard
+        let wait = defaults.bool(forKey: emptyKey) ? week : month
+
+        if let last = defaults.object(forKey: key) as? Date,
+           Date().timeIntervalSince(last) < wait {
             return
         }
 
@@ -31,7 +40,7 @@ enum DemoSync {
         let missing = exercises.filter { $0.gifData == nil }
 
         guard !missing.isEmpty else {
-            UserDefaults.standard.set(Date(), forKey: key)
+            stamp(found: true)
             return
         }
 
@@ -50,9 +59,18 @@ enum DemoSync {
             saved += 1
         }
 
-        guard saved > 0 else { return }
+        if saved > 0 {
+            try? context.save()
+        }
 
-        try? context.save()
-        UserDefaults.standard.set(Date(), forKey: key)
+        // La data si scrive anche quando non si è trovato niente: senza, il
+        // catalogo intero tornerebbe a ogni avvio.
+        stamp(found: saved > 0)
+    }
+
+    private static func stamp(found: Bool) {
+        let defaults = UserDefaults.standard
+        defaults.set(Date(), forKey: key)
+        defaults.set(!found, forKey: emptyKey)
     }
 }

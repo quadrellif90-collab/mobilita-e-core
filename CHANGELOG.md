@@ -4,6 +4,27 @@ Il workflow `.github/workflows/ipa.yml` prende da qui la sezione della build che
 pubblicando e la usa come note della release. Se la sezione di quella build non c'è,
 usa il messaggio dell'ultimo commit.
 
+## Build 69
+
+### Pronto per distribuire
+
+- **Privacy manifest**: `PrivacyInfo.xcprivacy` dentro l'app dichiara che non si
+  raccoglie niente e non si traccia nessuno, e perché si usano le preferenze e le
+  date dei file. È il file che Apple chiede per l'App Store, e ora è nell'app.
+- **Analisi di sicurezza del codice**: CodeQL su Swift una volta a settimana e a
+  mano (`.github/workflows/codeql.yml`), gratis sul repository pubblico; non
+  parte a ogni push, così il runner macOS resta alla build dell'IPA.
+- **Aggiornamenti delle azioni**: Dependabot mensile su `checkout`, `cache`,
+  `upload-artifact` e `codeql-action`.
+- **Dimostrazioni**: il giro automatico non ripete il catalogo a ogni avvio
+  quando non ha trovato niente (riprova dopo una settimana), e scrive sempre la
+  data dell'ultimo tentativo.
+- **Accessibilità**: «Impostazioni» in Schede ha la sua etichetta per VoiceOver,
+  come le altre icone della barra.
+- Nuova guida [Distribuzione](Docs/Distribuzione.md): cosa manca per l'App Store
+  (99 $/anno), cosa serve per il sideload, le licenze e i servizi esterni usati,
+  tutti gratuiti.
+
 ## Build 68
 
 ### Il link di YouTube si controlla prima di usarlo

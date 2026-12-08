@@ -1,8 +1,11 @@
 .DS_Store
 xcuserdata/
 build/
+build-*/
+build-tests/
 DerivedData/
 Payload/
+.limbuild-sandbox/
 .swiftpm/
 *.ipa
 *.xcarchive

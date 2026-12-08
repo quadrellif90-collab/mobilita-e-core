@@ -1,0 +1,45 @@
+name: CodeQL
+
+# Analisi statica di sicurezza del codice Swift, gratis sui repository pubblici.
+# Non parte a ogni push: gira una volta a settimana e a mano, così non toglie
+# il runner macOS alla build dell'IPA.
+on:
+  schedule:
+    - cron: "0 4 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  security-events: write
+
+jobs:
+  analyze:
+    runs-on: macos-15
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+
+      - name: Prepara CodeQL
+        uses: github/codeql-action/init@v3
+        with:
+          languages: swift
+
+      - name: Compila per l'analisi
+        run: |
+          xcodebuild \
+            -project "Mobilità e Core.xcodeproj" \
+            -scheme "Mobilità e Core" \
+            -configuration Debug \
+            -sdk iphonesimulator \
+            -destination 'generic/platform=iOS Simulator' \
+            -derivedDataPath build-codeql \
+            CODE_SIGNING_ALLOWED=NO \
+            CODE_SIGNING_REQUIRED=NO \
+            build
+
+      - name: Analizza
+        uses: github/codeql-action/analyze@v3
+        with:
+          category: "/language:swift"

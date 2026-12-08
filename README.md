@@ -233,13 +233,14 @@ Per installare su un dispositivo reale serve abilitare iCloud per l'App ID:
 
 **Build dell'IPA**: il workflow [`.github/workflows/ipa.yml`](.github/workflows/ipa.yml) compila per iPhone senza firma, crea `MobilitaECore.ipa`, lo allega alla release `ipa-build-…` con le note del file [`CHANGELOG.md`](CHANGELOG.md) e lo lascia anche come artefatto. Parte **da solo a ogni push** su `main`, tranne quando il commit tocca solo la documentazione, o a mano da **Actions → IPA → Run workflow**, dove si sceglie il runner macOS (`macos-15`, `macos-26`, `macos-15-intel`) e si possono saltare i test. Una sola run per volta: un push nuovo annulla quella rimasta in coda, così le richieste non si accumulano sui pochi runner macOS. I runner standard macOS di un repository pubblico sono gratuiti e illimitati, quindi le build non consumano la quota di 2.000 minuti al mese (quella vale per i repository privati).
 
-**Test**: dopo la release, lo stesso job esegue i test dell'app (`xcodebuild test` con `-only-testing` e variante `SIDELOAD`) sul simulatore, con lo schema condiviso in `xcshareddata/xcschemes/Mobilità e Core.xcscheme` (uno schema generato non avrebbe l'azione di test). La suite copre profilo, generatore, piano di quattro settimane, consigli di recupero, routine di oggi, ripresa della sessione, sforzo per esercizio, settimana alleggerita, traguardi, movimenti e fisioterapista, piccoli muscoli, come stai oggi, calcolatore dischi, riepilogo della settimana, CSV e cache dei modelli. Se un test fallisce la build è già pubblicata, ma il rosso resta visibile su GitHub. I test dell'interfaccia non girano in CI: chiedono un'app firmata e si fermano prima di partire. Da Xcode: Product → Test.
+**Test**: dopo la release, lo stesso job esegue i test dell'app (`xcodebuild test` con `-only-testing` e variante `SIDELOAD`) sul simulatore, con lo schema condiviso in `xcshareddata/xcschemes/Mobilità e Core.xcscheme` (uno schema generato non avrebbe l'azione di test). La suite copre profilo, generatore, piano di quattro settimane, consigli di recupero, routine di oggi, ripresa della sessione, sforzo per esercizio, settimana alleggerita, traguardi, movimenti e fisioterapista, piccoli muscoli, come stai oggi, calcolatore dischi, riepilogo della settimana, ritorno al carico, link di YouTube, CSV e cache dei modelli. Se un test fallisce la build è già pubblicata, ma il rosso resta visibile su GitHub. I test dell'interfaccia non girano in CI: chiedono un'app firmata e si fermano prima di partire. Da Xcode: Product → Test.
 
 ---
 
 ## Documentazione
 
 - [Installazione](Docs/Installazione.md): l'IPA dalle release, SideStore, AltStore e Sideloadly, e cosa cambia con un Apple ID gratuito.
+- [Distribuzione](Docs/Distribuzione.md): cosa c'è già, cosa serve per l'App Store o il sideload, le licenze e i servizi esterni gratuiti.
 - [Note di ogni build](CHANGELOG.md): cosa è cambiato in ogni versione pubblicata.
 - [Licenza](LICENSE) e [regole su dati e segnalazioni](SECURITY.md).
 - [Esempio di scheda](Docs/Esempio-scheda.json): il file da importare in Schede.
